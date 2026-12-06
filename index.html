@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ASAX OMNI-I</title>
 <meta name="theme-color" content="#0c0d10">
-<link rel="icon" href="asax-omni-i.jpeg">
+<link rel="icon" href="asax-omni-i.jpeg"><link rel="apple-touch-icon" href="asax-omni-i.jpeg">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="OMNI-I">
 <script>try{var s=localStorage.getItem('omni_skin');if(['dark','oled','light','warm'].indexOf(s)>-1)document.documentElement.setAttribute('data-skin',s)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -149,6 +150,26 @@ body.drag::after{content:"Drop text files to attach";position:fixed;inset:12px;z
  body.cvo main{width:min(820px,calc(var(--L) - 28px));margin-left:max(14px,calc((var(--L) - 820px)/2));margin-right:0}
  body.cvo #dock,body.cvo header{left:calc(var(--L)/2);width:min(820px,calc(var(--L) - 24px))}}
 @media(max-width:900px){#cv{left:12px;width:auto;bottom:calc(132px + env(safe-area-inset-bottom,0px))}}
+/* v5: mobile */
+html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}button{touch-action:manipulation}
+@media(max-width:640px){
+ header{top:calc(10px + env(safe-area-inset-top,0px));height:50px;padding:0 6px 0 8px}
+ .right{gap:4px}.ib{width:36px;height:36px}.chip{padding:0 9px}
+ #island{top:calc(68px + env(safe-area-inset-top,0px))}
+ main{padding:84px 0 180px;width:calc(100% - 24px)}
+ .pn{top:calc(70px + env(safe-area-inset-top,0px));max-height:calc(100dvh - 90px - env(safe-area-inset-top,0px))}
+ .box{flex-wrap:wrap;padding:10px 10px 8px;gap:6px;border-radius:24px}
+ .box textarea{order:-1;flex:1 1 100%;padding:2px 6px 6px;margin:0}
+ .box .tk{height:38px;padding:0 11px}.box .tk.ic{width:38px;padding:0}.box .sd{width:40px;height:40px;margin-left:auto}
+ .hint{display:none}
+ .m.u .uw{max-width:92%}.mf{flex-wrap:wrap;gap:6px 14px}
+ .empty{padding-top:12px}.sg button{padding:14px 16px}
+ #dn{bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+ textarea,input,select{font-size:16px!important}
+ #cv{top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;border-radius:20px}
+ .cvh{flex-wrap:wrap}#cvT{flex:1 1 100%}.cvb{width:100%}.cvb .ib{margin-left:auto}
+ body.cvo #island{top:auto;bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 </head>
 <body>
@@ -253,7 +274,7 @@ function ctxMsgs(msgs){let out=[],n=0;for(let i=msgs.length-1;i>=0;i--){const mc
   if(S.cfg.canvas){const cc=chat().canvas,l=out[out.length-1];l.content+='\n\n['+CVP+(cc&&cc.x?' Current canvas "'+cc.t+'" (the user may have edited it):\n'+cc.x:'')+']'}
   if(S.cfg.think){const l=out[out.length-1];l.content+=' /think'}if(S.cfg.sys.trim())out.unshift({role:'system',content:S.cfg.sys});return out}
 function mark(a){const t=Date.now()-a.t0,e=a.ev,p=parts(a);if(e.first===undefined&&(a.content||a.th))e.first=t;if(e.think===undefined&&p.th)e.think=t;if(e.write===undefined&&p.out)e.write=t}
-function runIsl(){const el=$('#island');clearTimeout(tT);el.className='run';$('#isI').innerHTML='<i class="spn"></i>';$('#isT').textContent='OMNI-I · warming up';$('#isS').style.display='';$('#isS').textContent='Starting…';void el.offsetWidth;el.classList.add('show')}
+function runIsl(){if(innerWidth<=640)return;const el=$('#island');clearTimeout(tT);el.className='run';$('#isI').innerHTML='<i class="spn"></i>';$('#isT').textContent='OMNI-I · warming up';$('#isS').style.display='';$('#isS').textContent='Starting…';void el.offsetWidth;el.classList.add('show')}
 async function ask(){const c=chat(),a={role:'assistant',content:'',t0:Date.now(),ev:{},n:0,thk:!!S.cfg.think,model:S.cfg.model};c.msgs.push(a);busy=true;AC=new AbortController();setBtn();render();runIsl();
   a.wb=!!S.cfg.web;if(a.wb){const t=Date.now();try{a.web=await webCtx(c.msgs[c.msgs.length-2].content.slice(0,200))}catch(e){a.web=[];a.webErr=e.name==='TimeoutError'?'Search timed out':'Couldn\'t reach Wikipedia ('+(e.message||e.name)+')'}a.ev.web=Date.now()-t}
   const cm=ctxMsgs(c.msgs.slice(0,-1));if(a.web&&a.web.length){const lu=cm.slice().reverse().find(x=>x.role==='user');if(lu)lu.content+='\n\n[Web results from Wikipedia. Use them if relevant and mention the article title]\n'+a.web.map(x=>'- '+x.t+': '+x.x).join('\n')}
@@ -265,7 +286,7 @@ async function ask(){const c=chat(),a={role:'assistant',content:'',t0:Date.now()
       for(const l of ls2){if(!l.trim())continue;const j=JSON.parse(l);if(j.error)throw new Error(j.error);const mm=j.message;if(mm&&mm.thinking){a.th=(a.th||'')+mm.thinking;a.n++}if(mm&&mm.content){a.content+=mm.content;a.n++}
         if(j.done&&j.eval_count){a.tok=j.eval_count;a.tps=(j.eval_count/j.eval_duration*1e9).toFixed(1)}}mark(a);paintLast()}
   }catch(e){if(e.name!=='AbortError'){a.err=/fetch|network/i.test(e.message)?'Can\'t reach Ollama at '+S.cfg.url+'. Start it with ~/asax-omni/start.sh, then retry.':e.message;toast('err','Request failed',a.err)}else a.stop=true}
-  a.dur=Date.now()-a.t0;a.ev.end=a.dur;busy=false;AC=null;{const pc=parts(a);if(pc.cv){const z=S.chats.find(q=>q.id===S.cur);if(z)z.canvas={t:pc.cv.t,x:pc.cv.x};cvFill(pc.cv.t,pc.cv.x,false)}}if(!a.content&&!a.err)c.msgs.pop();save();setBtn();render();hist();
+  a.dur=Date.now()-a.t0;a.ev.end=a.dur;busy=false;AC=null;{const pc=parts(a);if(pc.cv){const z=S.chats.find(q=>q.id===S.cur);if(z)z.canvas={t:pc.cv.t,x:pc.cv.x};if(cvAuto!==a){cvAuto=a;cvOpen(true)}cvFill(pc.cv.t,pc.cv.x,false)}}if(!a.content&&!a.err)c.msgs.pop();save();setBtn();render();hist();
   if(!a.err){if(a.stop||!a.content)$('#island').classList.remove('show');else toast('ok','Reply ready',fmt(a.dur)+(a.tps?' · '+a.tps+' tok/s':''))}}
 /* live ticker: timer, status words, island */
 setInterval(()=>{if(!busy)return;const c=S.chats.find(x=>x.id===S.cur),m=c&&c.msgs[c.msgs.length-1],r=$('#log .m.a.live');if(!m||!r)return;upd(r,m,true);
@@ -311,7 +332,7 @@ $('#log').onclick=e=>{const s=e.target.closest('[data-sg]'),cp=e.target.closest(
   if(rg&&!busy){const c=chat();c.msgs.splice(+rg.dataset.rg);save();ask()}};
 $('#sd').onclick=()=>busy?AC&&AC.abort():send($('#in').value);
 $('#in').addEventListener('input',fit);
-$('#in').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send($('#in').value)}});
+$('#in').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();send($('#in').value)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(busy&&AC)AC.abort();else{pane('#set',false);pane('#hist',false)}}});
 addEventListener('pointerdown',e=>{if(!e.target.closest('.pn,#bS,#bH')){pane('#set',false);pane('#hist',false)}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)ping()});
@@ -321,7 +342,7 @@ function cvOpen(on){$('#cv').classList.toggle('hide',!on);document.body.classLis
 function cvFill(t,x,live){const E=$('#cvE'),T=$('#cvT');x=x||'';if(T!==document.activeElement)T.value=t||'';if(E.value!==x&&(live||E!==document.activeElement))E.value=x;E.readOnly=T.readOnly=!!live;if(live)E.scrollTop=E.scrollHeight;
   $('#cv').classList.toggle('live',!!live);$('#cvS').textContent=live?'writing…':x?x.split('\n').length+' lines · '+x.length+' chars':'empty';if(!$('#cvV').classList.contains('hide'))$('#cvV').innerHTML=md(x)}
 function cvSync(){const c=S.chats.find(z=>z.id===S.cur),k=c&&c.canvas;cvFill(k?k.t:'',k?k.x:'',false);if(!k&&!S.cfg.canvas)cvOpen(false)}
-function setCanvas(v,quiet){S.cfg.canvas=!!v;$('#cvt').classList.toggle('on',!!v);$('#cvt').setAttribute('aria-pressed',!!v);save();if(!quiet){if(v){cvSync();cvOpen(true);toast('ok','Canvas on','Ask for a doc or code, or type in the panel')}else{cvOpen(false);toast('ok','Canvas off')}}}
+function setCanvas(v,quiet){S.cfg.canvas=!!v;$('#cvt').classList.toggle('on',!!v);$('#cvt').setAttribute('aria-pressed',!!v);save();if(!quiet){if(v){cvSync();if(innerWidth>900)cvOpen(true);toast('ok','Canvas on','Ask for a doc or code, or type in the panel')}else{cvOpen(false);toast('ok','Canvas off')}}}
 $('#cvt').onclick=()=>setCanvas(!S.cfg.canvas);setCanvas(S.cfg.canvas,true);
 $('#cvX').onclick=()=>cvOpen(false);
 $('#cv').addEventListener('input',()=>{const c=chat();c.canvas={t:$('#cvT').value,x:$('#cvE').value};$('#cvS').textContent=c.canvas.x.split('\n').length+' lines · '+c.canvas.x.length+' chars';clearTimeout(cvSv);cvSv=setTimeout(save,400)});
