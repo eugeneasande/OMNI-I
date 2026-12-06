@@ -130,7 +130,7 @@ label{display:block;font:500 10.5px var(--mono);letter-spacing:.14em;text-transf
 #chips{display:flex;gap:2px;flex-wrap:wrap;margin:0 10px 6px}#chips:empty{display:none}
 .tk.ic{width:42px;padding:0;justify-content:center}
 #dn{position:fixed;left:50%;bottom:calc(128px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:55;width:38px;height:38px;border-radius:50%;border:1px solid var(--rim-hi);background:var(--surface);cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow);animation:rise .25s var(--ease)}
-body.drag::after{content:"Drop text files to attach";position:fixed;inset:12px;z-index:200;display:grid;place-items:center;border:2px dashed var(--rim-hi);border-radius:28px;background:color-mix(in srgb,var(--void) 80%,transparent);backdrop-filter:blur(6px);font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-2);pointer-events:none}
+body.drag::after{content:"Drop files to attach";position:fixed;inset:12px;z-index:200;display:grid;place-items:center;border:2px dashed var(--rim-hi);border-radius:28px;background:color-mix(in srgb,var(--void) 80%,transparent);backdrop-filter:blur(6px);font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-2);pointer-events:none}
 #hq{margin-bottom:10px}
 .box{padding-left:8px}.box textarea{margin-left:2px}a.fc{text-decoration:none}a.fc:hover{border-color:var(--text-3)}
 /* v4: message actions + canvas */
@@ -222,6 +222,8 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}button{touch-action:ma
   <label>System prompt (blank = model default)</label><textarea id="cSys" placeholder="Uses the prompt built into asax-omni-i"></textarea>
   <div class="r2"><div><label>Temp</label><input id="cTmp" type="number" step=".1" min="0" max="2"></div><div><label>Max out</label><input id="cPrd" type="number" step="64" min="32" placeholder="auto"></div><div><label>Context</label><input id="cCtx" type="number" step="512" min="512" placeholder="auto"></div></div>
   <div class="row"><span>Thinking mode (slower)</span><button class="tg" id="cThk" role="switch"><i></i></button></div>
+  <div class="row"><span>Send images to the model (vision models only)</span><button class="tg" id="cVis" role="switch"><i></i></button></div>
+  <p class="pnote">Off: text in pictures is read with OCR and works with any model. On: the picture itself is sent, which needs a vision model such as llava or qwen2.5vl (Ollama), or a vision model on Gemini, Groq or OpenRouter. Puter and On-device still use OCR text.</p>
   <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap"><button class="bt" id="bX">Export chat</button><button class="bt d" id="bC">Clear all chats</button></div>
 </aside>
 <aside id="cv" class="card hide"><div class="cvh"><span id="cvB" class="fb"></span><input id="cvT" placeholder="filename.ext" spellcheck="false"><div class="cvb"><button class="bt" id="cvC">Copy</button><button class="bt" id="cvD">Download</button><button class="ib" id="cvX" aria-label="Close canvas">✕</button></div></div>
@@ -233,7 +235,7 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}button{touch-action:ma
 <button id="dn" class="hide" aria-label="Jump to latest"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
 <div id="dock">
   <div id="chips"></div>
-  <div class="box"><button class="tk ic" id="att" type="button" title="Attach text files"><svg class="i" viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 01-7-7l8.5-8.5a3.3 3.3 0 014.7 4.7L9.5 17a1.7 1.7 0 01-2.4-2.4l7.5-7.5"/></svg></button><textarea id="in" rows="1" placeholder="Ask ASAX OMNI-I anything…" autofocus></textarea>
+  <div class="box"><button class="tk ic" id="att" type="button" title="Attach files: code, text, PDF, Word, Excel, PowerPoint, ZIP, images"><svg class="i" viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 01-7-7l8.5-8.5a3.3 3.3 0 014.7 4.7L9.5 17a1.7 1.7 0 01-2.4-2.4l7.5-7.5"/></svg></button><textarea id="in" rows="1" placeholder="Ask ASAX OMNI-I anything…" autofocus></textarea>
   <button class="tk ic" id="mic" type="button" title="Dictate"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
   <button class="tk" id="cvt" type="button" aria-pressed="false" title="Canvas: edit documents and code side by side"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M14 4v16"/></svg><span>Canvas</span></button>
   <button class="tk" id="web" type="button" aria-pressed="false" title="Search the web (Wikipedia)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><span>Web</span></button>
@@ -249,7 +251,7 @@ const DEF={url:'http://127.0.0.1:11434',model:'asax-omni-i',sys:'',temp:.7,pred:
 const SYS_DEFAULT='You are OMNI-I, the assistant for ASAX CLOUD (ASAX TECH, Nairobi, Kenya). Be concise for simple questions. For code, web pages and files, always output the COMPLETE working result with no placeholders and never stop early. Follow any canvas instructions exactly.';
 let S={chats:[],cur:null,cfg:Object.assign({},DEF)},busy=false,AC=null,models=[],loaded=[],raf=0;
 try{const d=JSON.parse(lg('omni_state')||'null');if(d){S.chats=d.chats||[];S.cur=d.cur;S.cfg=Object.assign({},DEF,d.cfg)}}catch(e){}
-const save=()=>ls('omni_state',JSON.stringify(S));
+const save=()=>ls('omni_state',JSON.stringify(S,(k,v)=>k==='img'?undefined:v));
 const uid=()=>Math.random().toString(36).slice(2,10);
 function chat(){let c=S.chats.find(x=>x.id===S.cur);if(!c){c={id:uid(),title:'New chat',msgs:[]};S.chats.unshift(c);S.cur=c.id}return c}
 /* island toast */
@@ -292,7 +294,7 @@ function upd(root,m,live){const a=root.querySelector('.act');if(!a)return;
   if(p.th){const rt=rs.querySelector('.rt');if(rt._t!==p.th){const stick=rt.scrollHeight-rt.scrollTop-rt.clientHeight<30;rt._t=p.th;rt.textContent=p.th;if(live&&stick)rt.scrollTop=rt.scrollHeight}}
   const n=m.tok||m.n||0,rate=m.tps||(live&&e.first!==undefined&&now-e.first>600?(m.n/((now-e.first)/1000)).toFixed(1):''),sr=a.querySelectorAll('.sr span');
   sr[0].textContent=n+' tokens';sr[1].textContent=(rate||'—')+' tok/s';sr[2].textContent=m.model||S.cfg.model}
-function msgHtml(m,i,last){if(m.role==='user')return '<div class="m u"><div class="uw"><div class="b">'+(m.att?m.att.map(f=>'<span class="fc">'+esc(f.n)+'</span>').join('')+'<br>':'')+esc(m.content)+'</div><div class="ma"><button data-ed="'+i+'">Edit</button><button data-dm="'+i+'">Delete</button></div></div></div>';
+function msgHtml(m,i,last){if(m.role==='user')return '<div class="m u"><div class="uw"><div class="b">'+(m.att?m.att.map(f=>(f.img?'<img src="'+f.img+'" alt="" style="max-height:120px;max-width:100%;border-radius:10px;display:block;margin:0 0 8px">':'')+'<span class="fc">'+esc(f.n)+'</span>').join('')+'<br>':'')+esc(m.content)+'</div><div class="ma"><button data-cp="'+i+'">Copy</button><button data-ed="'+i+'">Edit</button><button data-dm="'+i+'">Delete</button></div></div></div>';
   const live=busy&&last,p=parts(m);return '<div class="m a'+(live?' live':'')+'" data-i="'+i+'"><div class="w"><div class="who"><b>OMNI-I</b><i></i>'+(m.prov&&m.prov!=='ollama'?'<span class="fb" style="color:hsl('+(m.prov==='webllm'?150:200)+' 70% 60%)">'+(m.prov==='webllm'?'ON-DEVICE':'CLOUD')+' · '+esc((m.model||m.prov).replace(/-q\d.*$/,''))+'</span>':'')+'</div>'+act(m,i,live,p)+'<div class="b'+(live&&p.out?' cur':'')+'">'+(p.out?mdx(p,i,live):live?SKH:'')+'</div>'+(m.err?'<div class="er">'+esc(m.err)+'</div>':'')+(!live&&m.web&&m.web.length?'<div style="margin-top:8px">'+m.web.map(x=>'<a class="fc" href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a>').join('')+'</div>':'')
   +(live?'':'<div class="mf"><button data-cp="'+i+'">Copy</button>'+(window.speechSynthesis?'<button data-tts="'+i+'">Listen</button>':'')+'<button data-rg="'+i+'">Retry</button><button data-dm="'+i+'">Delete</button>'+(m.tps?'<span>'+m.tps+' tok/s · '+m.tok+' tokens</span>':'')+'</div>')+'</div></div>'}
 const SUG=[['Explain simply','What is a cloud dashboard, in plain words?'],['Draft a message','Write a short, polite payment reminder for a customer.'],['Clean up data','Turn this into JSON: John Otieno, 0712345678, 2 phones, KES 45,000'],['Plan something','Give me 5 features a small shop owner would want in a receipt system.']];
@@ -303,9 +305,10 @@ function render(){const c=S.chats.find(x=>x.id===S.cur),L=$('#log');cvSync();
 const scrollEnd=()=>{const n=document.documentElement;if(n.scrollHeight-scrollY-innerHeight<260)scrollTo(0,n.scrollHeight)};
 function paint(root,m,live){const b=root.querySelector('.b'),p=parts(m),h=p.out?mdx(p,root.dataset.i,live):live?SKH:'';if(b._h!==h){b._h=h;b.innerHTML=h}b.classList.toggle('cur',live&&!!p.out);upd(root,m,live);if(p.cv){const z=S.chats.find(q=>q.id===S.cur);if(z)z.canvas={files:p.cv.files};if(live){if(cvAuto!==m){cvAuto=m;cvOpen(true)}cvFill(p.cv.files,!p.cv.d)}}}
 function paintLast(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const c=chat(),m=c.msgs[c.msgs.length-1],r=$('#log .m.a:last-child');if(r&&m){paint(r,m,busy);scrollEnd()}})}
-function hist(){const q=$('#hq').value.toLowerCase();$('#hl').innerHTML=S.chats.filter(c=>!q||c.title.toLowerCase().includes(q)||c.msgs.some(m=>m.content.toLowerCase().includes(q))).map(c=>'<div class="hi'+(c.id===S.cur?' on':'')+'" data-id="'+c.id+'"><span>'+esc(c.title)+'</span><button data-del="'+c.id+'" aria-label="Delete">✕</button></div>').join('')||'<div class="hi">No chats yet</div>'}
+function hist(){const q=$('#hq').value.toLowerCase();$('#hl').innerHTML=S.chats.filter(c=>!q||c.title.toLowerCase().includes(q)||c.msgs.some(m=>m.content.toLowerCase().includes(q))).map(c=>'<div class="hi'+(c.id===S.cur?' on':'')+'" data-id="'+c.id+'"><span>'+esc(c.title)+'</span><button data-cpc="'+c.id+'" aria-label="Copy chat" title="Copy chat">Copy</button><button data-del="'+c.id+'" aria-label="Delete">✕</button></div>').join('')||'<div class="hi">No chats yet</div>'}
 /* talk to Ollama */
-function ctxMsgs(msgs){let out=[],n=0;for(let i=msgs.length-1;i>=0;i--){const mc=(msgs[i].role==='assistant'?msgs[i].content.replace(CVR,(_,t)=>'[canvas "'+(t||'Canvas')+'" shown in side panel]'):msgs[i].content)+(msgs[i].att?msgs[i].att.map(f=>'\n\n[File: '+f.n+']\n'+f.t).join(''):'');n+=mc.length;if(n>(({ollama:8000,webllm:6000})[S.cfg.prov]||30000)&&out.length)break;out.unshift({role:msgs[i].role,content:mc})}
+const attCap=t=>{const c=({ollama:12000,webllm:6000})[S.cfg.prov]||30000;return t.length>c?t.slice(0,c)+'\n[…truncated to fit this model]':t};
+function ctxMsgs(msgs){let out=[],n=0;for(let i=msgs.length-1;i>=0;i--){const mc=(msgs[i].role==='assistant'?msgs[i].content.replace(CVR,(_,t)=>'[canvas "'+(t||'Canvas')+'" shown in side panel]'):msgs[i].content)+(msgs[i].att?msgs[i].att.map(f=>f.img&&S.cfg.vision?'\n\n[Image attached: '+f.n+']':'\n\n[File: '+f.n+']\n'+attCap(f.t)).join(''):'');n+=mc.length;if(n>(({ollama:8000,webllm:6000})[S.cfg.prov]||30000)&&out.length)break;out.unshift(Object.assign({role:msgs[i].role,content:mc},i===msgs.length-1&&S.cfg.vision&&msgs[i].att&&msgs[i].att.some(f=>f.img)?{imgs:msgs[i].att.filter(f=>f.img).map(f=>f.img)}:{}))}
   if(S.cfg.canvas){const cc=cvGet(chat()),l=out[out.length-1];l.content+='\n\n['+CVP+(cc&&cc.files.some(f=>f.x)?' Current canvas files (the user may have edited them):\n'+cc.files.map(f=>'<canvas title="'+f.n+'">\n'+f.x+'\n</canvas>').join('\n'):'')+']'}
   if(S.cfg.think&&S.cfg.prov==='ollama'){const l=out[out.length-1];l.content+=' /think'}if(S.cfg.sys.trim())out.unshift({role:'system',content:S.cfg.sys});return out}
 function mark(a){const t=Date.now()-a.t0,e=a.ev,p=parts(a);if(e.first===undefined&&(a.content||a.th))e.first=t;if(e.think===undefined&&p.th)e.think=t;if(e.write===undefined&&p.out)e.write=t}
@@ -314,7 +317,7 @@ async function ask(){const c=chat(),a={role:'assistant',content:'',t0:Date.now()
   a.wb=!!S.cfg.web;if(a.wb){const t=Date.now();try{a.web=await webCtx(c.msgs[c.msgs.length-2].content.slice(0,200))}catch(e){a.web=[];a.webErr=e.name==='TimeoutError'?'Search timed out':'Couldn\'t reach Wikipedia ('+(e.message||e.name)+')'}a.ev.web=Date.now()-t}
   const cm=ctxMsgs(c.msgs.slice(0,-1));if(a.web&&a.web.length){const lu=cm.slice().reverse().find(x=>x.role==='user');if(lu)lu.content+='\n\n[Web results from Wikipedia. Use them if relevant and mention the article title]\n'+a.web.map(x=>'- '+x.t+': '+x.x).join('\n')}
   const o={temperature:+S.cfg.temp||0.7};if(S.cfg.pred)o.num_predict=+S.cfg.pred;if(S.cfg.ctx)o.num_ctx=+S.cfg.ctx;
-  try{if(S.cfg.prov==='puter')await puterStream(a,cm);else if(S.cfg.prov==='webllm')await wlStream(a,cm);else if(S.cfg.prov!=='ollama')await oaiStream(a,cm);else{const r=await fetch(S.cfg.url.replace(/\/$/,'')+'/api/chat',{method:'POST',signal:AC.signal,body:JSON.stringify({model:S.cfg.model,messages:cm,stream:true,think:!!S.cfg.think,keep_alive:'30m',options:o})});
+  try{if(S.cfg.prov==='puter')await puterStream(a,cm);else if(S.cfg.prov==='webllm')await wlStream(a,cm);else if(S.cfg.prov!=='ollama')await oaiStream(a,cm);else{const r=await fetch(S.cfg.url.replace(/\/$/,'')+'/api/chat',{method:'POST',signal:AC.signal,body:JSON.stringify({model:S.cfg.model,messages:cm.map(({imgs,...m})=>imgs?Object.assign(m,{images:imgs.map(d=>d.split(',')[1])}):m),stream:true,think:!!S.cfg.think,keep_alive:'30m',options:o})});
     if(!r.ok)throw new Error((await r.text()).slice(0,200)||('HTTP '+r.status));
     const rd=r.body.getReader(),dc=new TextDecoder();let buf='';
     for(;;){const x=await rd.read();if(x.done)break;buf+=dc.decode(x.value,{stream:true});const ls2=buf.split('\n');buf=ls2.pop();
@@ -341,18 +344,18 @@ function fillModels(){const s=$('#cMod'),l=models.length?models:[S.cfg.model];s.
 const SK=['dark','oled','light','warm'],TC={dark:'#0c0d10',oled:'#000',light:'#f3f4f8',warm:'#f7efe2'};
 function skin(s){document.documentElement.setAttribute('data-skin',s);ls('omni_skin',s);$('meta[name=theme-color]').setAttribute('content',TC[s])}
 const pane=(id,on)=>$(id).classList.toggle('hide',on===undefined?!$(id).classList.contains('hide'):!on);
-function loadCfg(){$('#cUrl').value=S.cfg.url;$('#cSys').value=S.cfg.sys;$('#cTmp').value=S.cfg.temp;$('#cPrd').value=S.cfg.pred;$('#cCtx').value=S.cfg.ctx;setThink(S.cfg.think,true);$('#cPm').value=S.cfg.pmodel||'';setProv(S.cfg.prov,true);fillModels()}
+function loadCfg(){$('#cVis').classList.toggle('on',!!S.cfg.vision);$('#cUrl').value=S.cfg.url;$('#cSys').value=S.cfg.sys;$('#cTmp').value=S.cfg.temp;$('#cPrd').value=S.cfg.pred;$('#cCtx').value=S.cfg.ctx;setThink(S.cfg.think,true);$('#cPm').value=S.cfg.pmodel||'';setProv(S.cfg.prov,true);fillModels()}
 function readCfg(){const c=S.cfg,u=$('#cUrl').value.trim()||DEF.url;const ch=u!==c.url;c.url=u;c.model=$('#cMod').value||c.model;c.sys=$('#cSys').value;c.temp=$('#cTmp').value||.7;c.pred=$('#cPrd').value;c.ctx=$('#cCtx').value;c.pmodel=$('#cPm').value.trim();c.pm=c.pm||{};c.pk=c.pk||{};if(!['ollama','puter','webllm'].includes(c.prov)){c.pm[c.prov]=$('#oaM').value.trim();c.pk[c.prov]=$('#oaK').value.trim();if(c.prov==='custom')c.cu=$('#oaU').value.trim()}save();if(ch||c.prov!=='ollama')ping()}
 $('#set').addEventListener('input',readCfg);$('#cMod').addEventListener('change',()=>{readCfg();ping()});
 function setThink(v,quiet){S.cfg.think=!!v;$('#cThk').classList.toggle('on',!!v);$('#tk').classList.toggle('on',!!v);$('#tk').setAttribute('aria-pressed',!!v);save();if(!quiet)toast('ok',v?'Thinking on':'Thinking off',v?'Better reasoning, slower replies':'Fast replies')}
-$('#cThk').onclick=()=>setThink(!S.cfg.think);$('#tk').onclick=()=>setThink(!S.cfg.think);
+$('#cVis').onclick=()=>{S.cfg.vision=!S.cfg.vision;$('#cVis').classList.toggle('on',S.cfg.vision);save();toast('ok',S.cfg.vision?'Image mode: model sees pictures':'Image mode: OCR text',S.cfg.vision?'Needs a vision model':'Works with any model')};$('#cThk').onclick=()=>setThink(!S.cfg.think);$('#tk').onclick=()=>setThink(!S.cfg.think);
 $('#bS').onclick=()=>{loadCfg();pane('#hist',false);pane('#set')};$('#bH').onclick=()=>{hist();pane('#set',false);pane('#hist')};
 $('#bK').onclick=()=>{const n=SK[(SK.indexOf(document.documentElement.getAttribute('data-skin'))+1)%4];skin(n);toast('ok','Look: '+n)};
 $('#bN').onclick=()=>{if(busy)return;const c=S.chats.find(x=>x.id===S.cur);if(c&&!c.msgs.length){$('#in').focus();return}S.cur=null;save();render();hist();$('#in').focus()};
 $('#bX').onclick=()=>{const c=S.chats.find(x=>x.id===S.cur);if(!c||!c.msgs.length)return toast('err','Nothing to export');
   const t=c.msgs.map(m=>(m.role==='user'?'**You**':'**ASAX OMNI-I**')+'\n\n'+m.content).join('\n\n---\n\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['# '+c.title+'\n\n'+t],{type:'text/markdown'}));a.download='omni-chat.md';a.click();toast('ok','Exported')};
 $('#bC').onclick=()=>{if(!confirm('Delete all chats on this device?'))return;S.chats=[];S.cur=null;save();render();hist();toast('ok','All chats cleared')};
-$('#hl').onclick=e=>{const d=e.target.closest('[data-del]');if(d){S.chats=S.chats.filter(c=>c.id!==d.dataset.del);if(S.cur===d.dataset.del)S.cur=null;save();render();hist();return}
+$('#hl').onclick=e=>{const k=e.target.closest('[data-cpc]');if(k){const c=S.chats.find(x=>x.id===k.dataset.cpc);if(c)navigator.clipboard.writeText('# '+c.title+'\n\n'+c.msgs.map(m=>(m.role==='user'?'You: ':'OMNI-I: ')+m.content).join('\n\n')).then(()=>toast('ok','Chat copied'));return}const d=e.target.closest('[data-del]');if(d){S.chats=S.chats.filter(c=>c.id!==d.dataset.del);if(S.cur===d.dataset.del)S.cur=null;save();render();hist();return}
   const h=e.target.closest('[data-id]');if(h&&!busy){S.cur=h.dataset.id;save();render();hist();pane('#hist',false)}};
 $('#log').onclick=e=>{const s=e.target.closest('[data-sg]'),cp=e.target.closest('[data-cp]'),rg=e.target.closest('[data-rg]'),ac=e.target.closest('[data-act]'),cc=e.target.closest('[data-cc]'),tt=e.target.closest('[data-tts]'),ed=e.target.closest('[data-ed]'),es=e.target.closest('[data-es]'),ec=e.target.closest('[data-ec]'),dm=e.target.closest('[data-dm]'),oc=e.target.closest('[data-ocv]');
   if(ed&&!busy){const m=chat().msgs[ed.dataset.ed],w=ed.closest('.m.u');w.innerHTML='<div class="ed"><textarea>'+esc(m.content)+'</textarea><div><button class="bt" data-ec="1">Cancel</button><button class="bt" data-es="'+ed.dataset.ed+'">Save &amp; resend</button></div></div>';const ta=w.querySelector('textarea');ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}
@@ -443,12 +446,14 @@ function isCl(p){return !!p&&p!=='ollama'&&p!=='webllm'}
 function pName(p){return(PV[p]||{}).n||p}
 function curModel(){const p=S.cfg.prov;return p==='puter'?S.cfg.pmodel:p==='ollama'?S.cfg.model:((S.cfg.pm||{})[p]||(PV[p]||{}).m||'')}
 function heroTxt(){const p=S.cfg.prov;return isCl(p)?'Cloud mode: replies come from '+pName(p)+', so your messages leave this machine. Switch to Local or On-device in Settings for private chats.':p==='webllm'?'On-device mode: the model runs inside this browser tab, so nothing leaves your device.':'Your private assistant for ASAX CLOUD. It runs on this machine, so nothing leaves it.'}
+const noImg=cm=>cm.map(({imgs,...m})=>m);
+const oaMsgs=cm=>withSys(cm).map(({imgs,...m})=>imgs?Object.assign(m,{content:[{type:'text',text:m.content}].concat(imgs.map(u=>({type:'image_url',image_url:{url:u}})))}):m);
 const withSys=cm=>(cm.some(x=>x.role==='system')?[]:[{role:'system',content:S.cfg.sys.trim()||SYS_DEFAULT}]).concat(cm);
 const oaBase=()=>((S.cfg.prov==='custom'?S.cfg.cu:PV[S.cfg.prov].url)||'').replace(/\/$/,'');
 async function oaModels(v){const P=PV[v],b=(v==='custom'?S.cfg.cu:P.url)||'',k=(S.cfg.pk||{})[v];if(!b)return;try{const r=await fetch(b.replace(/\/$/,'')+'/models',{headers:k?{Authorization:'Bearer '+k}:{}}),j=await r.json();let l=(j.data||j.models||[]).map(x=>typeof x==='string'?x:x.id||x.name).filter(Boolean);if(P.free)l=l.filter(x=>P.free.test(x));if(S.cfg.prov===v)$('#oal').innerHTML=l.slice(0,300).map(x=>'<option value="'+esc(x)+'">').join('')}catch(e){}}
 async function oaiStream(a,cm){const v=S.cfg.prov,P=PV[v],base=oaBase(),key=((S.cfg.pk||{})[v]||'').trim(),model=((S.cfg.pm||{})[v]||P.m||'').trim();
   if(!base)throw new Error('Add the API address in Settings.');if(!model)throw new Error('Pick a model in Settings.');if(P.key==='req'&&!key)throw new Error(P.n+' needs an API key. Add it in Settings.');
-  const body={model,messages:withSys(cm),stream:true};body.max_tokens=+S.cfg.pred||4096;let r;
+  const body={model,messages:oaMsgs(cm),stream:true};body.max_tokens=+S.cfg.pred||4096;let r;
   try{r=await fetch(base+'/chat/completions',{method:'POST',signal:AC.signal,headers:Object.assign({'Content-Type':'application/json'},key?{Authorization:'Bearer '+key}:{}),body:JSON.stringify(body)})}
   catch(e){if(AC.signal.aborted)throw e;throw new Error('Could not reach '+P.n+'. It may be offline, or your browser blocked the request.')}
   if(!r.ok){let t='';try{t=(await r.text()).slice(0,160)}catch(e){}throw new Error(P.n+' error '+r.status+(r.status===401||r.status===403?' (key missing or invalid)':r.status===429?' (rate limit, wait a little and retry)':'')+(t?': '+t:''))}
@@ -472,7 +477,7 @@ async function wlEngine(onp){if(!navigator.gpu)throw new Error('This browser has
   const L=await wlList();let m=(S.cfg.pm||{}).webllm;if(!m||!L.all.includes(m)){m=L.def;S.cfg.pm=S.cfg.pm||{};S.cfg.pm.webllm=m;save()}
   if(WL&&WLm===m)return WL;const w=await wlLib();WL=null;WL=await w.CreateMLCEngine(m,{initProgressCallback:onp});WLm=m;return WL}
 async function wlStream(a,cm){const eng=await wlEngine(p=>{a.load=Math.round((p.progress||0)*100)+'% · '+String(p.text||'').slice(0,70)});a.load=null;
-  const o={messages:withSys(cm),stream:true,temperature:+S.cfg.temp||0.7};if(S.cfg.pred)o.max_tokens=+S.cfg.pred;
+  const o={messages:noImg(withSys(cm)),stream:true,temperature:+S.cfg.temp||0.7};if(S.cfg.pred)o.max_tokens=+S.cfg.pred;
   const st=await eng.chat.completions.create(o),stop=()=>{try{eng.interruptGenerate()}catch(e){}};AC.signal.addEventListener('abort',stop);
   for await(const c of st){const d=c.choices&&c.choices[0]&&c.choices[0].delta;if(d&&d.content){a.content+=d.content;a.n++}mark(a);paintLast()}
   if(AC.signal.aborted)a.stop=true;a.tok=a.n;a.tps=(a.n/(Math.max(1,Date.now()-a.t0-(a.ev.first||0))/1000)).toFixed(1)}
@@ -485,7 +490,7 @@ async function puterModels(){try{await puterLoad();const r=await puter.ai.listMo
 const fillPm=()=>puterModels().then(l=>{$('#pml').innerHTML=l.map(m=>'<option value="'+esc(m)+'">').join('')});
 async function puterStream(a,cm){await puterLoad();
   const opt={stream:true,signal:AC.signal,fallback:false};if(S.cfg.pmodel)opt.model=S.cfg.pmodel;opt.max_tokens=+S.cfg.pred||4096;
-  const msgs=(cm.some(x=>x.role==='system')?[]:[{role:'system',content:S.cfg.sys.trim()||SYS_DEFAULT}]).concat(cm);
+  const msgs=(cm.some(x=>x.role==='system')?[]:[{role:'system',content:S.cfg.sys.trim()||SYS_DEFAULT}]).concat(noImg(cm));
   try{const st=await puter.ai.chat(msgs,opt);
     for await(const ch of st){if(ch.type==='error')throw new Error(ch.message||'Puter returned an error');
       if(ch.type==='text'&&ch.text){a.content+=ch.text;a.n++}
@@ -513,8 +518,48 @@ $('#cPm').addEventListener('focus',()=>{if(S.cfg.prov==='puter'&&!$('#pml').chil
 /* v3: attachments, dictation, shortcuts, search, jump-to-latest */
 const hello=()=>{const h=new Date().getHours();return h<12?'Good morning':h<18?'Good afternoon':'Good evening'};
 let pend=[];const chips=()=>{$('#chips').innerHTML=pend.map((f,i)=>'<span class="fc">'+esc(f.n)+'<button data-rm="'+i+'" aria-label="Remove">✕</button></span>').join('')};
-async function addFiles(fl){for(const f of fl){if(f.size>400000){toast('err','File too big',f.name+' (text files up to ~400 KB)');continue}try{const t=await f.text();if(t.slice(0,2000).indexOf('\u0000')>-1)throw 0;pend.push({n:f.name,t:t.slice(0,12000)})}catch(e){toast('err','Text files only',f.name)}}chips();$('#in').focus()}
-$('#att').onclick=()=>$('#fi').click();$('#fi').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+const CDN='https://cdnjs.cloudflare.com/ajax/libs/',JL={},MAXA=30000;
+const jsLoad=u=>JL[u]||(JL[u]=new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{delete JL[u];no(new Error('Could not load the file reader. Connect to the internet once.'))};document.head.appendChild(e)}));
+const BIN=/\.(png|jpe?g|gif|webp|bmp|ico|svgz|pdf|zip|gz|tar|7z|rar|mp[34]|wav|ogg|webm|mov|avi|woff2?|ttf|otf|eot|exe|dll|so|dylib|bin|class|jar|pyc|psd|db|sqlite|lock)$/i;
+const isBin=t=>t.slice(0,2000).indexOf('\u0000')>-1;
+let pdfW=null;
+async function readPdf(f){await jsLoad(CDN+'pdf.js/3.11.174/pdf.min.js');if(!pdfW)pdfW=URL.createObjectURL(new Blob([await (await fetch(CDN+'pdf.js/3.11.174/pdf.worker.min.js')).text()],{type:'text/javascript'}));pdfjsLib.GlobalWorkerOptions.workerSrc=pdfW;
+  const d=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let o='';for(let i=1;i<=d.numPages&&o.length<MAXA;i++){const tc=await (await d.getPage(i)).getTextContent();o+='\n[Page '+i+']\n'+tc.items.map(x=>x.str).join(' ')}
+  if(!o.replace(/\[Page \d+\]|\s/g,''))throw new Error('This PDF is scanned (images only), so there is no text to read');return o}
+async function readDocx(f){await jsLoad(CDN+'mammoth/1.6.0/mammoth.browser.min.js');return(await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value}
+async function readSheet(f){await jsLoad(CDN+'xlsx/0.18.5/xlsx.full.min.js');const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});return wb.SheetNames.map(n=>'[Sheet: '+n+']\n'+XLSX.utils.sheet_to_csv(wb.Sheets[n])).join('\n\n')}
+async function readPptx(f){await jsLoad(CDN+'jszip/3.10.1/jszip.min.js');const z=await JSZip.loadAsync(await f.arrayBuffer()),ks=Object.keys(z.files).filter(k=>/^ppt\/slides\/slide\d+\.xml$/.test(k)).sort((x,y)=>parseInt(x.replace(/\D/g,''))-parseInt(y.replace(/\D/g,'')));let o='';
+  for(const k of ks){const x=await z.files[k].async('string');o+='\n[Slide '+parseInt(k.replace(/\D/g,''))+']\n'+[...x.matchAll(/<a:t>([^<]*)<\/a:t>/g)].map(m=>m[1]).join(' ')}return o}
+async function readZip(f){await jsLoad(CDN+'jszip/3.10.1/jszip.min.js');const z=await JSZip.loadAsync(await f.arrayBuffer());let o='',n=0,skip=0;
+  for(const k of Object.keys(z.files).sort()){const e=z.files[k];if(e.dir)continue;if(BIN.test(k)||/(^|\/)(node_modules|\.git|__pycache__|dist|build)\//.test(k)){skip++;continue}
+    const t=await e.async('string');if(isBin(t)||t.length>150000){skip++;continue}o+='\n=== '+k+' ===\n'+t;n++;if(o.length>MAXA)break}
+  return '[Archive: '+n+' text files'+(skip?', '+skip+' skipped (binary, large or vendor)':'')+']'+o}
+async function readAny(f){const ext=(f.name.split('.').pop()||'').toLowerCase();
+  if(ext==='pdf')return readPdf(f);
+  if(ext==='docx')return readDocx(f);
+  if(['xlsx','xlsm','xls','ods'].includes(ext))return readSheet(f);
+  if(ext==='pptx')return readPptx(f);
+  if(['zip','jar'].includes(ext)&&ext==='zip')return readZip(f);
+  if(/^image\//.test(f.type)||/^(png|jpe?g|gif|webp|bmp|ico)$/.test(ext))throw new Error('Images are not supported by this text model');
+  if(BIN.test(f.name))throw new Error('Binary file type, cannot be read as text');
+  if(f.size>400000)throw new Error('Too big (text and code files up to ~400 KB)');
+  let t=await f.text();if(isBin(t))throw new Error('Binary file, cannot be read as text');
+  if(ext==='ipynb'){try{t=JSON.parse(t).cells.map(c=>'['+c.cell_type+']\n'+(Array.isArray(c.source)?c.source.join(''):c.source||'')).join('\n\n')}catch(e){}}
+  else if(ext==='rtf')t=t.replace(/\\par[d]?/g,'\n').replace(/\{\\\*[^}]*\}/g,'').replace(/\\'[0-9a-f]{2}/gi,'').replace(/\\[a-z]+-?\d* ?/gi,'').replace(/[{}]/g,'');
+  return t}
+const isImg=f=>/^image\/(png|jpe?g|gif|webp|bmp)$/.test(f.type)||/\.(png|jpe?g|gif|webp|bmp)$/i.test(f.name);
+async function shrink(f){const u=URL.createObjectURL(f);try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('Could not open this image'));i.src=u});const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85)}finally{URL.revokeObjectURL(u)}}
+async function ocr(d){await jsLoad(CDN+'tesseract.js/5.1.0/tesseract.min.js');return((await Tesseract.recognize(d,'eng')).data.text||'').trim()}
+async function addFiles(fl){for(const f of fl){if(f.size>15e6){toast('err','File too big',f.name+' (up to 15 MB)');continue}
+  try{if(isImg(f)){toast('ok','Reading '+f.name,S.cfg.vision?'Preparing image…':'Finding text in the image (first time downloads the reader)…');const img=await shrink(f);let t='';
+      if(!S.cfg.vision){try{t=await ocr(img)}catch(e){toast('err','Text reading failed',e.message)}t=t?'[Text found in image "'+f.name+'"]\n'+t.slice(0,MAXA):'[Image "'+f.name+'": no readable text found. This model cannot see pictures. Turn on "Send images to the model" in Settings if you use a vision model.]'}
+      else t='[Image "'+f.name+'" attached]';pend.push({n:f.name,t,img});continue}
+    const bin=/\.(pdf|docx|xlsx|xlsm|xls|ods|pptx|zip)$/i.test(f.name);if(bin)toast('ok','Reading '+f.name,'Extracting text…');
+    let t=(await readAny(f)).replace(/\n{3,}/g,'\n\n').trim();if(!t)throw new Error('No readable text found');
+    if(t.length>MAXA)t=t.slice(0,MAXA)+'\n[…file truncated at '+MAXA+' characters]';pend.push({n:f.name,t})}
+  catch(e){toast('err','Cannot read '+f.name,e.message||'Unsupported file')}}
+  chips();$('#in').focus()}
+$('#att').onclick=()=>$('#fi').click();$('#in').addEventListener('paste',e=>{const fs=[...(e.clipboardData&&e.clipboardData.files||[])];if(fs.length){e.preventDefault();addFiles(fs)}});$('#fi').onchange=e=>{addFiles(e.target.files);e.target.value=''};
 $('#chips').onclick=e=>{const r=e.target.closest('[data-rm]');if(r){pend.splice(+r.dataset.rm,1);chips()}};
 let dg=0;addEventListener('dragenter',e=>{e.preventDefault();dg++;document.body.classList.add('drag')});addEventListener('dragleave',()=>{if(--dg<=0){dg=0;document.body.classList.remove('drag')}});addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',e=>{e.preventDefault();dg=0;document.body.classList.remove('drag');if(e.dataTransfer&&e.dataTransfer.files.length)addFiles(e.dataTransfer.files)});
