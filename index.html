@@ -246,6 +246,7 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}button{touch-action:ma
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ls=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const DEF={url:'http://127.0.0.1:11434',model:'asax-omni-i',sys:'',temp:.7,pred:'',ctx:'',think:false,prov:'ollama',pmodel:'',pm:{},pk:{},cu:''};
+const SYS_DEFAULT='You are OMNI-I, the assistant for ASAX CLOUD (ASAX TECH, Nairobi, Kenya). Be concise for simple questions. For code, web pages and files, always output the COMPLETE working result with no placeholders and never stop early. Follow any canvas instructions exactly.';
 let S={chats:[],cur:null,cfg:Object.assign({},DEF)},busy=false,AC=null,models=[],loaded=[],raf=0;
 try{const d=JSON.parse(lg('omni_state')||'null');if(d){S.chats=d.chats||[];S.cur=d.cur;S.cfg=Object.assign({},DEF,d.cfg)}}catch(e){}
 const save=()=>ls('omni_state',JSON.stringify(S));
@@ -304,7 +305,7 @@ function paint(root,m,live){const b=root.querySelector('.b'),p=parts(m),h=p.out?
 function paintLast(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const c=chat(),m=c.msgs[c.msgs.length-1],r=$('#log .m.a:last-child');if(r&&m){paint(r,m,busy);scrollEnd()}})}
 function hist(){const q=$('#hq').value.toLowerCase();$('#hl').innerHTML=S.chats.filter(c=>!q||c.title.toLowerCase().includes(q)||c.msgs.some(m=>m.content.toLowerCase().includes(q))).map(c=>'<div class="hi'+(c.id===S.cur?' on':'')+'" data-id="'+c.id+'"><span>'+esc(c.title)+'</span><button data-del="'+c.id+'" aria-label="Delete">✕</button></div>').join('')||'<div class="hi">No chats yet</div>'}
 /* talk to Ollama */
-function ctxMsgs(msgs){let out=[],n=0;for(let i=msgs.length-1;i>=0;i--){const mc=(msgs[i].role==='assistant'?msgs[i].content.replace(CVR,(_,t)=>'[canvas "'+(t||'Canvas')+'" shown in side panel]'):msgs[i].content)+(msgs[i].att?msgs[i].att.map(f=>'\n\n[File: '+f.n+']\n'+f.t).join(''):'');n+=mc.length;if(n>(({ollama:2000,webllm:6000})[S.cfg.prov]||30000)&&out.length)break;out.unshift({role:msgs[i].role,content:mc})}
+function ctxMsgs(msgs){let out=[],n=0;for(let i=msgs.length-1;i>=0;i--){const mc=(msgs[i].role==='assistant'?msgs[i].content.replace(CVR,(_,t)=>'[canvas "'+(t||'Canvas')+'" shown in side panel]'):msgs[i].content)+(msgs[i].att?msgs[i].att.map(f=>'\n\n[File: '+f.n+']\n'+f.t).join(''):'');n+=mc.length;if(n>(({ollama:8000,webllm:6000})[S.cfg.prov]||30000)&&out.length)break;out.unshift({role:msgs[i].role,content:mc})}
   if(S.cfg.canvas){const cc=cvGet(chat()),l=out[out.length-1];l.content+='\n\n['+CVP+(cc&&cc.files.some(f=>f.x)?' Current canvas files (the user may have edited them):\n'+cc.files.map(f=>'<canvas title="'+f.n+'">\n'+f.x+'\n</canvas>').join('\n'):'')+']'}
   if(S.cfg.think&&S.cfg.prov==='ollama'){const l=out[out.length-1];l.content+=' /think'}if(S.cfg.sys.trim())out.unshift({role:'system',content:S.cfg.sys});return out}
 function mark(a){const t=Date.now()-a.t0,e=a.ev,p=parts(a);if(e.first===undefined&&(a.content||a.th))e.first=t;if(e.think===undefined&&p.th)e.think=t;if(e.write===undefined&&p.out)e.write=t}
@@ -318,8 +319,9 @@ async function ask(){const c=chat(),a={role:'assistant',content:'',t0:Date.now()
     const rd=r.body.getReader(),dc=new TextDecoder();let buf='';
     for(;;){const x=await rd.read();if(x.done)break;buf+=dc.decode(x.value,{stream:true});const ls2=buf.split('\n');buf=ls2.pop();
       for(const l of ls2){if(!l.trim())continue;const j=JSON.parse(l);if(j.error)throw new Error(j.error);const mm=j.message;if(mm&&mm.thinking){a.th=(a.th||'')+mm.thinking;a.n++}if(mm&&mm.content){a.content+=mm.content;a.n++}
-        if(j.done&&j.eval_count){a.tok=j.eval_count;a.tps=(j.eval_count/j.eval_duration*1e9).toFixed(1)}}mark(a);paintLast()}}
+        if(j.done&&j.done_reason==='length')a.cut='length';if(j.done&&j.eval_count){a.tok=j.eval_count;a.tps=(j.eval_count/j.eval_duration*1e9).toFixed(1)}}mark(a);paintLast()}}
   }catch(e){if(e.name!=='AbortError'){a.err=S.cfg.prov==='ollama'&&/fetch|network/i.test(e.message)?'Can\'t reach Ollama at '+S.cfg.url+'. Start it with ~/asax-omni/start.sh, then retry.':e.message;toast('err','Request failed',a.err)}else a.stop=true}
+  if(a.cut&&!a.err&&!a.stop){const op=(a.content.match(/<canvas[\s>]/g)||[]).length,cl=(a.content.match(/<\/canvas>/g)||[]).length;if(op>cl)a.content+='\n</canvas>';a.content+='\n\n*[Reply hit the token limit. Send "continue" to resume.]*'}
   a.dur=Date.now()-a.t0;a.ev.end=a.dur;busy=false;AC=null;{const pc=parts(a);if(pc.cv){const z=S.chats.find(q=>q.id===S.cur);if(z)z.canvas={files:pc.cv.files};if(cvAuto!==a){cvAuto=a;cvOpen(true)}cvPick(pc.cv.files);cvFill(pc.cv.files,false)}}if(!a.content&&!a.err)c.msgs.pop();save();setBtn();render();hist();
   if(!a.err){if(a.stop||!a.content)$('#island').classList.remove('show');else toast('ok','Reply ready',fmt(a.dur)+(a.tps?' · '+a.tps+' tok/s':''))}}
 /* live ticker: timer, status words, island */
@@ -441,16 +443,16 @@ function isCl(p){return !!p&&p!=='ollama'&&p!=='webllm'}
 function pName(p){return(PV[p]||{}).n||p}
 function curModel(){const p=S.cfg.prov;return p==='puter'?S.cfg.pmodel:p==='ollama'?S.cfg.model:((S.cfg.pm||{})[p]||(PV[p]||{}).m||'')}
 function heroTxt(){const p=S.cfg.prov;return isCl(p)?'Cloud mode: replies come from '+pName(p)+', so your messages leave this machine. Switch to Local or On-device in Settings for private chats.':p==='webllm'?'On-device mode: the model runs inside this browser tab, so nothing leaves your device.':'Your private assistant for ASAX CLOUD. It runs on this machine, so nothing leaves it.'}
-const withSys=cm=>(cm.some(x=>x.role==='system')?[]:[{role:'system',content:S.cfg.sys.trim()||'You are OMNI-I, the assistant for ASAX CLOUD. Be clear, helpful and concise.'}]).concat(cm);
+const withSys=cm=>(cm.some(x=>x.role==='system')?[]:[{role:'system',content:S.cfg.sys.trim()||SYS_DEFAULT}]).concat(cm);
 const oaBase=()=>((S.cfg.prov==='custom'?S.cfg.cu:PV[S.cfg.prov].url)||'').replace(/\/$/,'');
 async function oaModels(v){const P=PV[v],b=(v==='custom'?S.cfg.cu:P.url)||'',k=(S.cfg.pk||{})[v];if(!b)return;try{const r=await fetch(b.replace(/\/$/,'')+'/models',{headers:k?{Authorization:'Bearer '+k}:{}}),j=await r.json();let l=(j.data||j.models||[]).map(x=>typeof x==='string'?x:x.id||x.name).filter(Boolean);if(P.free)l=l.filter(x=>P.free.test(x));if(S.cfg.prov===v)$('#oal').innerHTML=l.slice(0,300).map(x=>'<option value="'+esc(x)+'">').join('')}catch(e){}}
 async function oaiStream(a,cm){const v=S.cfg.prov,P=PV[v],base=oaBase(),key=((S.cfg.pk||{})[v]||'').trim(),model=((S.cfg.pm||{})[v]||P.m||'').trim();
   if(!base)throw new Error('Add the API address in Settings.');if(!model)throw new Error('Pick a model in Settings.');if(P.key==='req'&&!key)throw new Error(P.n+' needs an API key. Add it in Settings.');
-  const body={model,messages:withSys(cm),stream:true};if(S.cfg.pred)body.max_tokens=+S.cfg.pred;let r;
+  const body={model,messages:withSys(cm),stream:true};body.max_tokens=+S.cfg.pred||4096;let r;
   try{r=await fetch(base+'/chat/completions',{method:'POST',signal:AC.signal,headers:Object.assign({'Content-Type':'application/json'},key?{Authorization:'Bearer '+key}:{}),body:JSON.stringify(body)})}
   catch(e){if(AC.signal.aborted)throw e;throw new Error('Could not reach '+P.n+'. It may be offline, or your browser blocked the request.')}
   if(!r.ok){let t='';try{t=(await r.text()).slice(0,160)}catch(e){}throw new Error(P.n+' error '+r.status+(r.status===401||r.status===403?' (key missing or invalid)':r.status===429?' (rate limit, wait a little and retry)':'')+(t?': '+t:''))}
-  if((r.headers.get('content-type')||'').includes('application/json')){const j=await r.json(),c=j.choices&&j.choices[0]&&j.choices[0].message;a.content=(c&&c.content)||'';a.n=1;mark(a);paintLast()}
+  if((r.headers.get('content-type')||'').includes('application/json')){const j=await r.json(),c=j.choices&&j.choices[0]&&j.choices[0].message;a.content=(c&&c.content)||'';a.n=1;if(j.choices&&j.choices[0]&&j.choices[0].finish_reason==='length')a.cut='length';mark(a);paintLast()}
   else{const rd=r.body.getReader(),dc=new TextDecoder();let buf='';
     for(;;){const x=await rd.read();if(x.done)break;buf+=dc.decode(x.value,{stream:true});const ls=buf.split('\n');buf=ls.pop();
       for(const l of ls){const t=l.trim();if(t.indexOf('data:')!==0)continue;const d=t.slice(5).trim();if(d==='[DONE]')continue;let j;try{j=JSON.parse(d)}catch(e){continue}
@@ -482,8 +484,8 @@ let PP=null;const puterLoad=()=>window.puter?Promise.resolve():(PP=PP||new Promi
 async function puterModels(){try{await puterLoad();const r=await puter.ai.listModels();let a=[];if(Array.isArray(r))a=r.map(x=>typeof x==='string'?x:x&&(x.id||x.name));else if(r&&typeof r==='object')a=Object.values(r).flat().map(x=>typeof x==='string'?x:x&&(x.id||x.name));return [...new Set(a.filter(Boolean))].slice(0,800)}catch(e){return[]}}
 const fillPm=()=>puterModels().then(l=>{$('#pml').innerHTML=l.map(m=>'<option value="'+esc(m)+'">').join('')});
 async function puterStream(a,cm){await puterLoad();
-  const opt={stream:true,signal:AC.signal,fallback:false};if(S.cfg.pmodel)opt.model=S.cfg.pmodel;if(S.cfg.pred)opt.max_tokens=+S.cfg.pred;
-  const msgs=(cm.some(x=>x.role==='system')?[]:[{role:'system',content:S.cfg.sys.trim()||'You are OMNI-I, the assistant for ASAX CLOUD. Be clear, helpful and concise.'}]).concat(cm);
+  const opt={stream:true,signal:AC.signal,fallback:false};if(S.cfg.pmodel)opt.model=S.cfg.pmodel;opt.max_tokens=+S.cfg.pred||4096;
+  const msgs=(cm.some(x=>x.role==='system')?[]:[{role:'system',content:S.cfg.sys.trim()||SYS_DEFAULT}]).concat(cm);
   try{const st=await puter.ai.chat(msgs,opt);
     for await(const ch of st){if(ch.type==='error')throw new Error(ch.message||'Puter returned an error');
       if(ch.type==='text'&&ch.text){a.content+=ch.text;a.n++}
@@ -498,7 +500,7 @@ function setProv(v,quiet){if(!PV[v])v='ollama';S.cfg.prov=v;const P=PV[v],oa=!['
   $('#gOl').classList.toggle('hide',v!=='ollama');$('#gPu').classList.toggle('hide',v!=='puter');$('#gWl').classList.toggle('hide',v!=='webllm');$('#gOa').classList.toggle('hide',!oa);
   if(oa){$('#oaNote').textContent=P.note||'';$('#oaM').value=(S.cfg.pm||{})[v]||P.m||'';$('#oaK').value=(S.cfg.pk||{})[v]||'';$('#oaKw').classList.toggle('hide',!P.key);$('#oaUw').classList.toggle('hide',v!=='custom');$('#oaU').value=S.cfg.cu||'';$('#oaKl').textContent=P.key==='req'?'API key (required)':'API key (optional)';$('#oal').innerHTML=''}
   if(v==='webllm')$('#wlM').innerHTML='<option>'+esc((S.cfg.pm||{}).webllm||'Choose a model')+'</option>';
-  $('#hn').textContent=v==='ollama'?'Runs on your own machine.':v==='webllm'?'On-device in your browser.':'Cloud mode ('+pName(v)+').';$('#cSys').placeholder=v==='ollama'?'Uses the prompt built into asax-omni-i':'Blank = a short default OMNI-I prompt';save();
+  $('#hn').textContent=v==='ollama'?'Runs on your own machine.':v==='webllm'?'On-device in your browser.':'Cloud mode ('+pName(v)+').';$('#cSys').placeholder=v==='ollama'?'Uses the prompt built into asax-omni-i':'Blank = the built-in OMNI-I prompt';save();
   if(quiet)return;ping();
   if(v==='puter'){toast('ok','Puter AI on','Cloud: your messages leave this machine');puterLoad().then(()=>{try{if(!puter.auth.isSignedIn())puter.auth.signIn()}catch(e){}return fillPm()}).catch(e=>toast('err','Puter unavailable',e.message))}
   else if(oa){toast('ok',P.n,P.key==='req'?'Needs a key. Your messages leave this machine':'No sign-in. Your messages leave this machine');oaModels(v)}
