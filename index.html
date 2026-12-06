@@ -167,9 +167,28 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}button{touch-action:ma
  #dn{bottom:calc(140px + env(safe-area-inset-bottom,0px))}
  textarea,input,select{font-size:16px!important}
  #cv{top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;border-radius:20px}
- .cvh{flex-wrap:wrap}#cvT{flex:1 1 100%}.cvb{width:100%}.cvb .ib{margin-left:auto}
+ .cvh{flex-wrap:wrap}#cvT{flex:1 1 0}.cvb{width:100%}.cvb .ib{margin-left:auto}
  body.cvo #island{top:auto;bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 }
+/* v6: typed multi-file canvas */
+:root{--hk:#9db4ff;--hs:#9be6b4;--hn:#f2b36b;--ht:#ff9bb0;--ha:#e6c07b}
+[data-skin=light],[data-skin=warm]{--hk:#3b55c9;--hs:#1b7a43;--hn:#b4590a;--ht:#c2324f;--ha:#8a6a12}
+.hc{color:var(--text-3);font-style:italic}.hs{color:var(--hs)}.hn{color:var(--hn)}.hk{color:var(--hk)}.ht{color:var(--ht)}.ha{color:var(--ha)}
+.fb{flex:none;font:600 9.5px var(--mono);letter-spacing:.08em;padding:3px 6px;border-radius:6px;border:1px solid var(--rim-hi);background:var(--gl)}
+.cvf2{display:flex;gap:6px;padding:8px 12px 0;overflow-x:auto;scrollbar-width:none}.cvf2::-webkit-scrollbar{display:none}
+.ft{flex:none;display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:10px 10px 0 0;border:1px solid transparent;border-bottom:0;background:none;cursor:pointer;color:var(--text-3);font-size:12.5px;max-width:190px}
+.ft.on{background:var(--gl);border-color:var(--rim);color:var(--text)}.ft .fn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ft i{font-style:normal;opacity:.6;padding:0 2px}.ft i:hover{opacity:1}
+.cvm{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--rim);border-top:1px solid var(--rim)}
+.seg{display:flex;border:1px solid var(--rim-hi);border-radius:999px;padding:2px}.seg button{background:none;border:0;padding:5px 13px;border-radius:999px;cursor:pointer;color:var(--text-3);font:500 12.5px var(--sans)}.seg button.on{background:var(--rim-hi);color:var(--text)}.seg button:disabled{opacity:.4;cursor:default}
+#cvR{padding:5px 10px;font-size:13px}
+#cvBody{flex:1;min-height:0;display:flex;flex-direction:column}
+#cvK{flex:1;min-height:0;overflow:auto;font:12.5px/1.65 var(--mono)}.cvk{display:flex;min-width:max-content}
+.cvk pre{margin:0;padding:14px 0;font:inherit;white-space:pre;border:0;border-radius:0;background:none;overflow:visible}.cvk .gut{position:sticky;left:0;padding:14px 10px 14px 14px;text-align:right;color:var(--text-3);opacity:.7;background:var(--surface);user-select:none}.cvk .src{padding-left:12px;padding-right:18px;flex:1}
+#cvV{flex:1;min-height:0;overflow:auto}#cvV.pf{padding:0;overflow:hidden}#cvV iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.svgp{display:grid;place-items:center;min-height:100%;background:#fff;padding:12px}.svgp img{max-width:100%;max-height:100%}
+.tw{overflow:auto}.tbl{border-collapse:collapse;font-size:13px}.tbl th,.tbl td{border:1px solid var(--rim);padding:6px 10px;text-align:left;white-space:nowrap}.tbl th{background:var(--rim)}
+.pseg{display:flex;border:1px solid var(--rim-hi);border-radius:14px;padding:3px;gap:3px}.pseg button{flex:1;background:none;border:0;padding:9px 8px;border-radius:11px;cursor:pointer;color:var(--text-3);font:500 12.5px var(--sans)}.pseg button.on{background:var(--rim-hi);color:var(--text)}
+.pnote{font-size:12px;color:var(--text-3);line-height:1.5;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -181,20 +200,28 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}button{touch-action:ma
     <button class="ib" id="bH" title="Chats" aria-label="Chats"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
     <button class="ib" id="bN" title="New chat" aria-label="New chat"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
     <button class="ib" id="bK" title="Change look" aria-label="Change look"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 000-17z" style="fill:currentColor"/></svg></button>
-    <button class="ib" id="bS" title="Settings" aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></button>
+    <button class="ib" id="bS" title="Settings" aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
   </div>
 </header>
 <aside id="hist" class="pn card hide"><h3>Chats</h3><input id="hq" placeholder="Search chats…" spellcheck="false"><div id="hl"></div></aside>
 <aside id="set" class="pn card hide">
   <h3>Settings</h3>
-  <label>Ollama address</label><input id="cUrl" placeholder="http://127.0.0.1:11434" spellcheck="false">
-  <label>Model</label><select id="cMod"></select>
+  <label>AI provider</label><div class="pseg" id="cProv"><button data-p="ollama">Local · Ollama</button><button data-p="puter">Cloud · Puter AI</button></div>
+  <div id="gOl"><label>Ollama address</label><input id="cUrl" placeholder="http://127.0.0.1:11434" spellcheck="false">
+  <label>Model</label><select id="cMod"></select></div>
+  <div id="gPu" class="hide"><label>Puter model (blank = Puter default)</label><input id="cPm" list="pml" placeholder="e.g. gpt-5.4-nano" spellcheck="false" autocomplete="off"><datalist id="pml"></datalist>
+  <button class="bt" id="bPs" type="button" style="margin-top:10px">Sign in to Puter</button>
+  <p class="pnote">Cloud mode sends your messages (and any attached files) to Puter and the model provider. Use Local mode for private chats. Puter bills usage to your own Puter account.</p></div>
   <label>System prompt (blank = model default)</label><textarea id="cSys" placeholder="Uses the prompt built into asax-omni-i"></textarea>
   <div class="r2"><div><label>Temp</label><input id="cTmp" type="number" step=".1" min="0" max="2"></div><div><label>Max out</label><input id="cPrd" type="number" step="64" min="32" placeholder="auto"></div><div><label>Context</label><input id="cCtx" type="number" step="512" min="512" placeholder="auto"></div></div>
   <div class="row"><span>Thinking mode (slower)</span><button class="tg" id="cThk" role="switch"><i></i></button></div>
   <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap"><button class="bt" id="bX">Export chat</button><button class="bt d" id="bC">Clear all chats</button></div>
 </aside>
-<aside id="cv" class="card hide"><div class="cvh"><input id="cvT" placeholder="Untitled canvas" spellcheck="false"><div class="cvb"><button class="bt" id="cvP">Preview</button><button class="bt" id="cvC">Copy</button><button class="bt" id="cvD">Download</button><button class="ib" id="cvX" aria-label="Close canvas">✕</button></div></div><textarea id="cvE" spellcheck="false" placeholder="Ask OMNI-I to write a document or code, or just type here. Your edits are sent with your next message."></textarea><div id="cvV" class="b hide"></div><div class="cvf"><span id="cvS" class="mono"></span></div></aside>
+<aside id="cv" class="card hide"><div class="cvh"><span id="cvB" class="fb"></span><input id="cvT" placeholder="filename.ext" spellcheck="false"><div class="cvb"><button class="bt" id="cvC">Copy</button><button class="bt" id="cvD">Download</button><button class="ib" id="cvX" aria-label="Close canvas">✕</button></div></div>
+<div id="cvF" class="cvf2"></div>
+<div class="cvm"><div class="seg"><button data-m="preview">Preview</button><button data-m="code">Code</button><button data-m="edit">Edit</button></div><button class="bt" id="cvR" title="Reload preview">↻</button></div>
+<div id="cvBody"><div id="cvK" class="hide"></div><textarea id="cvE" class="hide" spellcheck="false" placeholder="Type here. Your edits are sent with your next message."></textarea><div id="cvV" class="b"></div></div>
+<div class="cvf"><span id="cvS" class="mono"></span></div></aside>
 <main id="log"></main>
 <button id="dn" class="hide" aria-label="Jump to latest"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
 <div id="dock">
@@ -206,12 +233,12 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}button{touch-action:ma
   <button class="tk" id="tk" type="button" aria-pressed="false" title="Thinking mode"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg><span>Think</span></button>
   <button class="sd" id="sd" aria-label="Send"><svg class="i" viewBox="0 0 24 24" id="sdI"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
   <input type="file" id="fi" multiple hidden>
-  <div class="hint">Runs on your own machine. Enter to send · Shift+Enter new line · Esc stop · Ctrl+K new chat · / focus</div>
+  <div class="hint"><span id="hn">Runs on your own machine.</span> Enter to send · Shift+Enter new line · Esc stop · Ctrl+K new chat · / focus</div>
 </div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ls=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-const DEF={url:'http://127.0.0.1:11434',model:'asax-omni-i',sys:'',temp:.7,pred:'',ctx:'',think:false};
+const DEF={url:'http://127.0.0.1:11434',model:'asax-omni-i',sys:'',temp:.7,pred:'',ctx:'',think:false,prov:'ollama',pmodel:''};
 let S={chats:[],cur:null,cfg:Object.assign({},DEF)},busy=false,AC=null,models=[],loaded=[],raf=0;
 try{const d=JSON.parse(lg('omni_state')||'null');if(d){S.chats=d.chats||[];S.cur=d.cur;S.cfg=Object.assign({},DEF,d.cfg)}}catch(e){}
 const save=()=>ls('omni_state',JSON.stringify(S));
@@ -225,9 +252,9 @@ const md=t=>t.split('```').map((s,i)=>i%2?'<div class="cb"><div class="ch"><span
 const LOGO=`<img src="asax-omni-i.jpeg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/asax-omni-i.jpeg'}else{var q=this.parentNode;q.textContent='O'}">`;
 const fmt=ms=>{const s=ms/1000;return s<10?s.toFixed(1)+'s':s<60?Math.round(s)+'s':Math.floor(s/60)+'m '+Math.round(s%60)+'s'};
 const CVR1=/<canvas(?:\s+title="([^"]*)")?\s*>([\s\S]*?)(<\/canvas>|$)/,CVR=/<canvas(?:\s+title="([^"]*)")?\s*>[\s\S]*?(<\/canvas>|$)/g,PL='\u27e6CV\u27e7';
-const CVP='Canvas mode is ON. When the user wants a document, essay, plan, email, or code to build or edit, put the COMPLETE content inside <canvas title="Short title"> ... </canvas> tags (plain text, markdown or code, no code fences around it) and keep your chat reply to one or two sentences. When revising, output the full updated canvas, never a diff. Small questions get a normal reply with no canvas.';
-const mdx=(p,i,live)=>md(p.out).replace(PL,()=>p.cv?'<button type="button" class="cvc'+(live&&!p.cv.d?' w':'')+'" data-ocv="'+i+'"><span class="cvi"></span><span><b>'+esc(p.cv.t)+'</b><small>'+(live&&!p.cv.d?'Writing in canvas…':'Open in canvas · '+p.cv.x.split('\n').length+' lines')+'</small></span></button>':'');
-function parts(m){let t=(m.th?'<think>'+m.th+'</think>':'')+(m.content||''),th='';const x=/<think>([\s\S]*?)(<\/think>|$)/.exec(t);if(x){th=x[1].trim();t=t.replace(x[0],'').trim()}let cv=null;const y=CVR1.exec(t);if(y){cv={t:y[1]||'Canvas',x:y[2].replace(/^\n/,''),d:!!y[3]};t=t.replace(y[0],PL).trim()}return{th,out:t,cv}}
+const CVP='Canvas mode is ON. When the user wants a document, web page, app, script, data or any file, put the COMPLETE file inside <canvas title="filename.ext"> ... </canvas> tags (no code fences inside). Always use a real filename with an extension: index.html, style.css, script.js, app.py, notes.md, data.csv, logo.svg. A web page must be previewable: either one self-contained HTML file, or separate files that the HTML links by name (style.css, script.js). Use one canvas block per file. Keep your chat reply to one or two sentences. When revising, output ALL the files in full, never a diff. Small questions get a normal reply with no canvas.';
+const mdx=(p,i,live)=>md(p.out).replace(PL,()=>{if(!p.cv)return'';const F=p.cv.files,w=live&&!p.cv.d;return '<button type="button" class="cvc'+(w?' w':'')+'" data-ocv="'+i+'"><span class="cvi"></span><span><b>'+esc(F.length>1?F.length+' files':F[0].n)+'</b><small>'+(w?'Writing in canvas…':F.length>1?esc(F.map(f=>f.n).join(', ')):'Open in canvas · '+TY[ftype(F[0].n,F[0].x)][0])+'</small></span></button>'});
+function parts(m){let t=(m.th?'<think>'+m.th+'</think>':'')+(m.content||''),th='';const x=/<think>([\s\S]*?)(<\/think>|$)/.exec(t);if(x){th=x[1].trim();t=t.replace(x[0],'').trim()}let cv=null;const fs=[];t=t.replace(CVRG,(a,n,x,d)=>{fs.push({n:(n||'Canvas').trim(),x:x.replace(/^\s*```[\w-]*\n/,'').replace(/\n```\s*$/,'').replace(/^\n/,''),d:!!d});return fs.length===1?PL:''}).trim();if(fs.length)cv={files:fs,d:fs.every(f=>f.d)};return{th,out:t,cv}}
 const WORDS={wait:['Waking OMNI-I','Loading the model','Warming up'],think:['Thinking','Reasoning it through','Weighing options','Connecting the dots'],write:['Writing the reply','Putting it together','Choosing the words']},PH={wait:'warming up',think:'thinking',write:'writing'};
 const RING='<i class="ring"></i><i class="core"></i>',ORB={wait:RING,think:RING,write:RING,
   done:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',err:'<svg class="i" viewBox="0 0 24 24"><path d="M12 7v6M12 17v.5"/></svg>',stop:'<svg class="i" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" style="fill:currentColor"/></svg>'};
@@ -237,7 +264,7 @@ function steps(m,live,now){const e=m.ev||{},p=parts(m),end=live?now:(m.dur||now)
   L.push({s:'done',n:'Read your message',d:'Sent to '+mod,t:fmt(0)});
   if(m.wb)L.push({s:m.web===undefined?(live?'run':'stop'):'done',n:'Searched the web',d:m.web===undefined?'Looking on Wikipedia…':m.web.length?m.web.map(x=>x.t).join(' · '):(m.webErr||'No matching articles found'),t:e.web!==undefined?fmt(e.web):live?fmt(now):''});
   const lo=e.first!==undefined;
-  L.push({s:lo?'done':live?(m.wb&&m.web===undefined?'wait':'run'):'stop',n:lo?'Model ready':'Loading model',d:lo?(e.first-(e.ev_w||e.web||0)<1500?'Already warm, instant start':'Cold start, loaded into memory'):'Waking '+mod+'…',t:lo?fmt(e.first):live?fmt(now):''});
+  L.push({s:lo?'done':live?(m.wb&&m.web===undefined?'wait':'run'):'stop',n:lo?'Model ready':'Loading model',d:m.prov==='puter'?(lo?'Cloud reply started':'Contacting Puter…'):lo?(e.first-(e.ev_w||e.web||0)<1500?'Already warm, instant start':'Cold start, loaded into memory'):'Waking '+mod+'…',t:lo?fmt(e.first):live?fmt(now):''});
   if(e.think!==undefined||(live&&m.thk)){const st=e.think===undefined?'wait':e.write!==undefined?'done':live?'run':'stop',te=e.write!==undefined?e.write:end,w=p.th?p.th.split(/\s+/).length:0;
     L.push({s:st,n:'Reasoning',d:w?'≈ '+w+' words of thought':'Queued',t:e.think!==undefined?fmt(Math.max(0,te-e.think)):''})}
   L.push({s:e.write===undefined?(live?'wait':'stop'):live?'run':'done',n:'Writing reply',d:e.write!==undefined?((m.tok||m.n||0)+' tokens'):'',t:e.write!==undefined?fmt(Math.max(0,end-e.write)):''});
@@ -258,35 +285,35 @@ function upd(root,m,live){const a=root.querySelector('.act');if(!a)return;
   const n=m.tok||m.n||0,rate=m.tps||(live&&e.first!==undefined&&now-e.first>600?(m.n/((now-e.first)/1000)).toFixed(1):''),sr=a.querySelectorAll('.sr span');
   sr[0].textContent=n+' tokens';sr[1].textContent=(rate||'—')+' tok/s';sr[2].textContent=m.model||S.cfg.model}
 function msgHtml(m,i,last){if(m.role==='user')return '<div class="m u"><div class="uw"><div class="b">'+(m.att?m.att.map(f=>'<span class="fc">'+esc(f.n)+'</span>').join('')+'<br>':'')+esc(m.content)+'</div><div class="ma"><button data-ed="'+i+'">Edit</button><button data-dm="'+i+'">Delete</button></div></div></div>';
-  const live=busy&&last,p=parts(m);return '<div class="m a'+(live?' live':'')+'" data-i="'+i+'"><div class="w"><div class="who"><b>OMNI-I</b><i></i></div>'+act(m,i,live,p)+'<div class="b'+(live&&p.out?' cur':'')+'">'+(p.out?mdx(p,i,live):live?SKH:'')+'</div>'+(m.err?'<div class="er">'+esc(m.err)+'</div>':'')+(!live&&m.web&&m.web.length?'<div style="margin-top:8px">'+m.web.map(x=>'<a class="fc" href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a>').join('')+'</div>':'')
+  const live=busy&&last,p=parts(m);return '<div class="m a'+(live?' live':'')+'" data-i="'+i+'"><div class="w"><div class="who"><b>OMNI-I</b><i></i>'+(m.prov==='puter'?'<span class="fb" style="color:hsl(200 70% 60%)">CLOUD · '+esc((m.model||'puter').split('/').pop())+'</span>':'')+'</div>'+act(m,i,live,p)+'<div class="b'+(live&&p.out?' cur':'')+'">'+(p.out?mdx(p,i,live):live?SKH:'')+'</div>'+(m.err?'<div class="er">'+esc(m.err)+'</div>':'')+(!live&&m.web&&m.web.length?'<div style="margin-top:8px">'+m.web.map(x=>'<a class="fc" href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a>').join('')+'</div>':'')
   +(live?'':'<div class="mf"><button data-cp="'+i+'">Copy</button>'+(window.speechSynthesis?'<button data-tts="'+i+'">Listen</button>':'')+'<button data-rg="'+i+'">Retry</button><button data-dm="'+i+'">Delete</button>'+(m.tps?'<span>'+m.tps+' tok/s · '+m.tok+' tokens</span>':'')+'</div>')+'</div></div>'}
 const SUG=[['Explain simply','What is a cloud dashboard, in plain words?'],['Draft a message','Write a short, polite payment reminder for a customer.'],['Clean up data','Turn this into JSON: John Otieno, 0712345678, 2 phones, KES 45,000'],['Plan something','Give me 5 features a small shop owner would want in a receipt system.']];
 function render(){const c=S.chats.find(x=>x.id===S.cur),L=$('#log');cvSync();
-  if(!c||!c.msgs.length){L.innerHTML='<div class="empty"><div class="orbit big"><div class="lg">'+LOGO+'</div></div><div class="mono" style="margin-bottom:10px">'+hello()+'</div><h1>ASAX OMNI-I</h1><p>Your private assistant for ASAX CLOUD. It runs on this machine, so nothing leaves it.</p></div><div class="sg">'+SUG.map((s,i)=>'<button data-sg="'+i+'"><b>'+s[0]+'</b><span>'+esc(s[1])+'</span></button>').join('')+'</div>';return}
+  if(!c||!c.msgs.length){L.innerHTML='<div class="empty"><div class="orbit big"><div class="lg">'+LOGO+'</div></div><div class="mono" style="margin-bottom:10px">'+hello()+'</div><h1>ASAX OMNI-I</h1><p>'+(S.cfg.prov==='puter'?'Cloud mode: replies come from Puter AI, so your messages leave this machine. Switch back to Local in Settings for private chats.':'Your private assistant for ASAX CLOUD. It runs on this machine, so nothing leaves it.')+'</p></div><div class="sg">'+SUG.map((s,i)=>'<button data-sg="'+i+'"><b>'+s[0]+'</b><span>'+esc(s[1])+'</span></button>').join('')+'</div>';return}
   L.innerHTML=c.msgs.map((m,i)=>msgHtml(m,i,i===c.msgs.length-1)).join('');
   L.querySelectorAll('.m.a').forEach(r=>{const i=+r.dataset.i;upd(r,c.msgs[i],busy&&i===c.msgs.length-1)});scrollEnd()}
 const scrollEnd=()=>{const n=document.documentElement;if(n.scrollHeight-scrollY-innerHeight<260)scrollTo(0,n.scrollHeight)};
-function paint(root,m,live){const b=root.querySelector('.b'),p=parts(m),h=p.out?mdx(p,root.dataset.i,live):live?SKH:'';if(b._h!==h){b._h=h;b.innerHTML=h}b.classList.toggle('cur',live&&!!p.out);upd(root,m,live);if(p.cv){const z=S.chats.find(q=>q.id===S.cur);if(z)z.canvas={t:p.cv.t,x:p.cv.x};if(live){if(cvAuto!==m){cvAuto=m;cvOpen(true)}cvFill(p.cv.t,p.cv.x,!p.cv.d)}}}
+function paint(root,m,live){const b=root.querySelector('.b'),p=parts(m),h=p.out?mdx(p,root.dataset.i,live):live?SKH:'';if(b._h!==h){b._h=h;b.innerHTML=h}b.classList.toggle('cur',live&&!!p.out);upd(root,m,live);if(p.cv){const z=S.chats.find(q=>q.id===S.cur);if(z)z.canvas={files:p.cv.files};if(live){if(cvAuto!==m){cvAuto=m;cvOpen(true)}cvFill(p.cv.files,!p.cv.d)}}}
 function paintLast(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const c=chat(),m=c.msgs[c.msgs.length-1],r=$('#log .m.a:last-child');if(r&&m){paint(r,m,busy);scrollEnd()}})}
 function hist(){const q=$('#hq').value.toLowerCase();$('#hl').innerHTML=S.chats.filter(c=>!q||c.title.toLowerCase().includes(q)||c.msgs.some(m=>m.content.toLowerCase().includes(q))).map(c=>'<div class="hi'+(c.id===S.cur?' on':'')+'" data-id="'+c.id+'"><span>'+esc(c.title)+'</span><button data-del="'+c.id+'" aria-label="Delete">✕</button></div>').join('')||'<div class="hi">No chats yet</div>'}
 /* talk to Ollama */
-function ctxMsgs(msgs){let out=[],n=0;for(let i=msgs.length-1;i>=0;i--){const mc=(msgs[i].role==='assistant'?msgs[i].content.replace(CVR,(_,t)=>'[canvas "'+(t||'Canvas')+'" shown in side panel]'):msgs[i].content)+(msgs[i].att?msgs[i].att.map(f=>'\n\n[File: '+f.n+']\n'+f.t).join(''):'');n+=mc.length;if(n>2000&&out.length)break;out.unshift({role:msgs[i].role,content:mc})}
-  if(S.cfg.canvas){const cc=chat().canvas,l=out[out.length-1];l.content+='\n\n['+CVP+(cc&&cc.x?' Current canvas "'+cc.t+'" (the user may have edited it):\n'+cc.x:'')+']'}
-  if(S.cfg.think){const l=out[out.length-1];l.content+=' /think'}if(S.cfg.sys.trim())out.unshift({role:'system',content:S.cfg.sys});return out}
+function ctxMsgs(msgs){let out=[],n=0;for(let i=msgs.length-1;i>=0;i--){const mc=(msgs[i].role==='assistant'?msgs[i].content.replace(CVR,(_,t)=>'[canvas "'+(t||'Canvas')+'" shown in side panel]'):msgs[i].content)+(msgs[i].att?msgs[i].att.map(f=>'\n\n[File: '+f.n+']\n'+f.t).join(''):'');n+=mc.length;if(n>(S.cfg.prov==='puter'?30000:2000)&&out.length)break;out.unshift({role:msgs[i].role,content:mc})}
+  if(S.cfg.canvas){const cc=cvGet(chat()),l=out[out.length-1];l.content+='\n\n['+CVP+(cc&&cc.files.some(f=>f.x)?' Current canvas files (the user may have edited them):\n'+cc.files.map(f=>'<canvas title="'+f.n+'">\n'+f.x+'\n</canvas>').join('\n'):'')+']'}
+  if(S.cfg.think&&S.cfg.prov!=='puter'){const l=out[out.length-1];l.content+=' /think'}if(S.cfg.sys.trim())out.unshift({role:'system',content:S.cfg.sys});return out}
 function mark(a){const t=Date.now()-a.t0,e=a.ev,p=parts(a);if(e.first===undefined&&(a.content||a.th))e.first=t;if(e.think===undefined&&p.th)e.think=t;if(e.write===undefined&&p.out)e.write=t}
 function runIsl(){if(innerWidth<=640)return;const el=$('#island');clearTimeout(tT);el.className='run';$('#isI').innerHTML='<i class="spn"></i>';$('#isT').textContent='OMNI-I · warming up';$('#isS').style.display='';$('#isS').textContent='Starting…';void el.offsetWidth;el.classList.add('show')}
-async function ask(){const c=chat(),a={role:'assistant',content:'',t0:Date.now(),ev:{},n:0,thk:!!S.cfg.think,model:S.cfg.model};c.msgs.push(a);busy=true;AC=new AbortController();setBtn();render();runIsl();
+async function ask(){const c=chat(),a={role:'assistant',content:'',t0:Date.now(),ev:{},n:0,thk:!!S.cfg.think,model:S.cfg.prov==='puter'?(S.cfg.pmodel||'puter-default'):S.cfg.model,prov:S.cfg.prov};c.msgs.push(a);busy=true;AC=new AbortController();setBtn();render();runIsl();
   a.wb=!!S.cfg.web;if(a.wb){const t=Date.now();try{a.web=await webCtx(c.msgs[c.msgs.length-2].content.slice(0,200))}catch(e){a.web=[];a.webErr=e.name==='TimeoutError'?'Search timed out':'Couldn\'t reach Wikipedia ('+(e.message||e.name)+')'}a.ev.web=Date.now()-t}
   const cm=ctxMsgs(c.msgs.slice(0,-1));if(a.web&&a.web.length){const lu=cm.slice().reverse().find(x=>x.role==='user');if(lu)lu.content+='\n\n[Web results from Wikipedia. Use them if relevant and mention the article title]\n'+a.web.map(x=>'- '+x.t+': '+x.x).join('\n')}
   const o={temperature:+S.cfg.temp||0.7};if(S.cfg.pred)o.num_predict=+S.cfg.pred;if(S.cfg.ctx)o.num_ctx=+S.cfg.ctx;
-  try{const r=await fetch(S.cfg.url.replace(/\/$/,'')+'/api/chat',{method:'POST',signal:AC.signal,body:JSON.stringify({model:S.cfg.model,messages:cm,stream:true,think:!!S.cfg.think,keep_alive:'30m',options:o})});
+  try{if(S.cfg.prov==='puter')await puterStream(a,cm);else{const r=await fetch(S.cfg.url.replace(/\/$/,'')+'/api/chat',{method:'POST',signal:AC.signal,body:JSON.stringify({model:S.cfg.model,messages:cm,stream:true,think:!!S.cfg.think,keep_alive:'30m',options:o})});
     if(!r.ok)throw new Error((await r.text()).slice(0,200)||('HTTP '+r.status));
     const rd=r.body.getReader(),dc=new TextDecoder();let buf='';
     for(;;){const x=await rd.read();if(x.done)break;buf+=dc.decode(x.value,{stream:true});const ls2=buf.split('\n');buf=ls2.pop();
       for(const l of ls2){if(!l.trim())continue;const j=JSON.parse(l);if(j.error)throw new Error(j.error);const mm=j.message;if(mm&&mm.thinking){a.th=(a.th||'')+mm.thinking;a.n++}if(mm&&mm.content){a.content+=mm.content;a.n++}
-        if(j.done&&j.eval_count){a.tok=j.eval_count;a.tps=(j.eval_count/j.eval_duration*1e9).toFixed(1)}}mark(a);paintLast()}
-  }catch(e){if(e.name!=='AbortError'){a.err=/fetch|network/i.test(e.message)?'Can\'t reach Ollama at '+S.cfg.url+'. Start it with ~/asax-omni/start.sh, then retry.':e.message;toast('err','Request failed',a.err)}else a.stop=true}
-  a.dur=Date.now()-a.t0;a.ev.end=a.dur;busy=false;AC=null;{const pc=parts(a);if(pc.cv){const z=S.chats.find(q=>q.id===S.cur);if(z)z.canvas={t:pc.cv.t,x:pc.cv.x};if(cvAuto!==a){cvAuto=a;cvOpen(true)}cvFill(pc.cv.t,pc.cv.x,false)}}if(!a.content&&!a.err)c.msgs.pop();save();setBtn();render();hist();
+        if(j.done&&j.eval_count){a.tok=j.eval_count;a.tps=(j.eval_count/j.eval_duration*1e9).toFixed(1)}}mark(a);paintLast()}}
+  }catch(e){if(e.name!=='AbortError'){a.err=S.cfg.prov!=='puter'&&/fetch|network/i.test(e.message)?'Can\'t reach Ollama at '+S.cfg.url+'. Start it with ~/asax-omni/start.sh, then retry.':e.message;toast('err','Request failed',a.err)}else a.stop=true}
+  a.dur=Date.now()-a.t0;a.ev.end=a.dur;busy=false;AC=null;{const pc=parts(a);if(pc.cv){const z=S.chats.find(q=>q.id===S.cur);if(z)z.canvas={files:pc.cv.files};if(cvAuto!==a){cvAuto=a;cvOpen(true)}cvPick(pc.cv.files);cvFill(pc.cv.files,false)}}if(!a.content&&!a.err)c.msgs.pop();save();setBtn();render();hist();
   if(!a.err){if(a.stop||!a.content)$('#island').classList.remove('show');else toast('ok','Reply ready',fmt(a.dur)+(a.tps?' · '+a.tps+' tok/s':''))}}
 /* live ticker: timer, status words, island */
 setInterval(()=>{if(!busy)return;const c=S.chats.find(x=>x.id===S.cur),m=c&&c.msgs[c.msgs.length-1],r=$('#log .m.a.live');if(!m||!r)return;upd(r,m,true);
@@ -295,7 +322,7 @@ function send(t){t=(t||'').trim();if(!t||busy)return;const c=chat();c.msgs.push(
 function setBtn(){$('.box').classList.toggle('run',busy);$('#sdI').innerHTML=busy?'<rect x="6.5" y="6.5" width="11" height="11" rx="2.5" style="fill:currentColor"/>':'<path d="M12 19V5M5 12l7-7 7 7"/>'}
 const fit=()=>{const t=$('#in');t.style.height='auto';t.style.height=Math.min(160,t.scrollHeight)+'px'};
 /* connection status + models */
-async function ping(){const u=S.cfg.url.replace(/\/$/,'');try{const j=await fetch(u+'/api/tags').then(r=>r.json());models=(j.models||[]).map(m=>m.name);
+async function ping(){if(S.cfg.prov==='puter'){$('#st').classList.add('on');$('#stT').textContent='Puter AI · cloud'+(S.cfg.pmodel?' · '+S.cfg.pmodel.split('/').pop():'');return}const u=S.cfg.url.replace(/\/$/,'');try{const j=await fetch(u+'/api/tags').then(r=>r.json());models=(j.models||[]).map(m=>m.name);
     try{loaded=((await fetch(u+'/api/ps').then(r=>r.json())).models||[]).map(m=>m.name)}catch(e){loaded=[]}
     if(models.length&&!models.includes(S.cfg.model)){const g=models.find(m=>/asax/i.test(m))||models[0];S.cfg.model=g;save()}
     $('#st').classList.add('on');$('#stT').textContent=S.cfg.model.split(':')[0]+(loaded.includes(S.cfg.model)?' · loaded':' · idle')}
@@ -305,8 +332,8 @@ function fillModels(){const s=$('#cMod'),l=models.length?models:[S.cfg.model];s.
 const SK=['dark','oled','light','warm'],TC={dark:'#0c0d10',oled:'#000',light:'#f3f4f8',warm:'#f7efe2'};
 function skin(s){document.documentElement.setAttribute('data-skin',s);ls('omni_skin',s);$('meta[name=theme-color]').setAttribute('content',TC[s])}
 const pane=(id,on)=>$(id).classList.toggle('hide',on===undefined?!$(id).classList.contains('hide'):!on);
-function loadCfg(){$('#cUrl').value=S.cfg.url;$('#cSys').value=S.cfg.sys;$('#cTmp').value=S.cfg.temp;$('#cPrd').value=S.cfg.pred;$('#cCtx').value=S.cfg.ctx;setThink(S.cfg.think,true);fillModels()}
-function readCfg(){const c=S.cfg,u=$('#cUrl').value.trim()||DEF.url;const ch=u!==c.url;c.url=u;c.model=$('#cMod').value||c.model;c.sys=$('#cSys').value;c.temp=$('#cTmp').value||.7;c.pred=$('#cPrd').value;c.ctx=$('#cCtx').value;save();if(ch)ping()}
+function loadCfg(){$('#cUrl').value=S.cfg.url;$('#cSys').value=S.cfg.sys;$('#cTmp').value=S.cfg.temp;$('#cPrd').value=S.cfg.pred;$('#cCtx').value=S.cfg.ctx;setThink(S.cfg.think,true);$('#cPm').value=S.cfg.pmodel||'';setProv(S.cfg.prov,true);fillModels()}
+function readCfg(){const c=S.cfg,u=$('#cUrl').value.trim()||DEF.url;const ch=u!==c.url;c.url=u;c.model=$('#cMod').value||c.model;c.sys=$('#cSys').value;c.temp=$('#cTmp').value||.7;c.pred=$('#cPrd').value;c.ctx=$('#cCtx').value;c.pmodel=$('#cPm').value.trim();save();if(ch||c.prov==='puter')ping()}
 $('#set').addEventListener('input',readCfg);$('#cMod').addEventListener('change',()=>{readCfg();ping()});
 function setThink(v,quiet){S.cfg.think=!!v;$('#cThk').classList.toggle('on',!!v);$('#tk').classList.toggle('on',!!v);$('#tk').setAttribute('aria-pressed',!!v);save();if(!quiet)toast('ok',v?'Thinking on':'Thinking off',v?'Better reasoning, slower replies':'Fast replies')}
 $('#cThk').onclick=()=>setThink(!S.cfg.think);$('#tk').onclick=()=>setThink(!S.cfg.think);
@@ -323,12 +350,12 @@ $('#log').onclick=e=>{const s=e.target.closest('[data-sg]'),cp=e.target.closest(
   if(ec)render();
   if(es&&!busy){const c=chat(),i=+es.dataset.es,t=es.closest('.ed').querySelector('textarea').value.trim();if(t){c.msgs[i].content=t;c.msgs.splice(i+1);if(i===0)c.title=t.slice(0,42);save();hist();ask()}}
   if(dm&&!busy){const c=chat(),i=+dm.dataset.dm,k=c.msgs[i].role==='user'&&c.msgs[i+1]&&c.msgs[i+1].role==='assistant'?2:1;c.msgs.splice(i,k);save();render();hist();toast('ok','Deleted')}
-  if(oc){const k=parts(chat().msgs[oc.dataset.ocv]).cv;if(k){cvFill(k.t,k.x,false);cvOpen(true)}}
+  if(oc){const k=parts(chat().msgs[oc.dataset.ocv]).cv;if(k){chat().canvas={files:k.files};cvPick(k.files);cvFill(k.files,false);cvOpen(true)}}
   if(cc)navigator.clipboard.writeText(cc.closest('.cb').querySelector('pre').textContent).then(()=>{cc.textContent='Copied';setTimeout(()=>cc.textContent='Copy',1400)});
   if(tt){const sp=speechSynthesis;if(sp.speaking){sp.cancel();document.querySelectorAll('[data-tts]').forEach(b=>b.textContent='Listen');return}const u=new SpeechSynthesisUtterance(parts(chat().msgs[tt.dataset.tts]).out.replace(PL,'').replace(/[`*#]/g,''));u.onend=()=>{tt.textContent='Listen'};tt.textContent='Stop';sp.speak(u)};
   if(ac){const m=chat().msgs[ac.dataset.act],box=ac.closest('.act'),o=!box.classList.contains('open');box.classList.toggle('open',o);ac.setAttribute('aria-expanded',o);if(m){m.open=o;save()}}
   if(s)send(SUG[s.dataset.sg][1]);
-  if(cp){const m=chat().msgs[cp.dataset.cp];navigator.clipboard.writeText((p=>p.out.replace(PL,()=>p.cv?p.cv.x:''))(parts(m))).then(()=>toast('ok','Copied'))}
+  if(cp){const m=chat().msgs[cp.dataset.cp];navigator.clipboard.writeText((p=>p.out.replace(PL,()=>p.cv?p.cv.files.map(f=>f.x).join('\n\n'):''))(parts(m))).then(()=>toast('ok','Copied'))}
   if(rg&&!busy){const c=chat();c.msgs.splice(+rg.dataset.rg);save();ask()}};
 $('#sd').onclick=()=>busy?AC&&AC.abort():send($('#in').value);
 $('#in').addEventListener('input',fit);
@@ -336,19 +363,89 @@ $('#in').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isCo
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(busy&&AC)AC.abort();else{pane('#set',false);pane('#hist',false)}}});
 addEventListener('pointerdown',e=>{if(!e.target.closest('.pn,#bS,#bH')){pane('#set',false);pane('#hist',false)}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)ping()});
-/* v4: canvas */
-let cvAuto=null,cvSv;
+/* canvas engine: typed files, code/preview, html sandbox */
+const TY={html:['HTML','html',1,18],svg:['SVG','svg',1,330],md:['MD','md',1,270],csv:['CSV','csv',1,160],json:['JSON','json',0,90],css:['CSS','css',0,205],js:['JS','js',0,50],ts:['TS','ts',0,215],py:['PY','py',0,140],sh:['SH','sh',0,120],sql:['SQL','sql',0,190],yaml:['YAML','yml',0,340],xml:['XML','xml',0,25],java:['JAVA','java',0,10],c:['C','c',0,225],cpp:['C++','cpp',0,235],go:['GO','go',0,185],rs:['RUST','rs',0,15],php:['PHP','php',0,245],text:['TXT','txt',0,0]};
+const EX={htm:'html',markdown:'md',mjs:'js',jsx:'js',tsx:'ts',yml:'yaml',bash:'sh',zsh:'sh',h:'c',cc:'cpp',cs:'java',kt:'java',rb:'py',txt:'text',log:'text',tsv:'csv'};
+const KW='function|const|let|var|return|if|else|for|while|do|class|import|from|export|default|new|async|await|try|catch|finally|throw|def|elif|None|True|False|lambda|with|as|pass|raise|yield|in|is|not|and|or|public|private|protected|static|void|int|float|double|bool|boolean|string|char|true|false|null|undefined|this|self|switch|case|break|continue|typeof|extends|implements|interface|type|enum|fn|mut|use|pub|struct|impl|package|func|go|defer|select|where|join|group|order|by|insert|into|values|update|delete|create|table|limit|echo|then|fi|done|print',KWS={css:'important|none|auto|inherit'},CMT={py:'#[^\\n]*',sh:'#[^\\n]*',yaml:'#[^\\n]*',sql:'--[^\\n]*',css:'\\/\\*[\\s\\S]*?\\*\\/'},CMD='\\/\\*[\\s\\S]*?\\*\\/|\\/\\/[^\\n]*';
+const CVRG=/<canvas(?:\s+title="([^"]*)")?\s*>([\s\S]*?)(<\/canvas>|$)/g;
+function ftype(n,x){const m=/\.([a-z0-9]+)$/i.exec(n||'');if(m){const e=m[1].toLowerCase(),t=EX[e]||e;if(TY[t])return t}
+  const h=(x||'').trimStart(),l=h.slice(0,400);
+  if(/^(<!doctype html|<html|<head|<body)/i.test(l))return'html';if(/^(<svg|<\?xml)/i.test(l)&&/<svg/i.test(l))return'svg';
+  if(/^[\[{]/.test(h)){try{JSON.parse(h);return'json'}catch(e){}}
+  const ls=h.split('\n');if(ls.length>1&&ls[0].split(',').length>1&&ls[0].split(',').length===ls[1].split(',').length&&!/[.!?]\s/.test(ls[0]))return'csv';
+  if(/^#!.*sh\b/.test(l))return'sh';if(/^(const|let|var|function|import|export|class)\s/m.test(l)&&/[;{}()]/.test(l))return'js';
+  if(/^(def |import \w+|from \w+ import |class \w+[:(])/m.test(l)&&!/[;{}]/.test(ls[0]))return'py';
+  if(/^\s*(select|insert|create|update|delete)\s/i.test(l))return'sql';if(/^[^\n{]+\{[^}]*:[^}]*\}/.test(l))return'css';
+  return'md'}
+function hl(x,t){if(x.length>80000)return esc(x);let re,cl;
+  if(t==='html'||t==='xml'||t==='svg'){re=/(<!--[\s\S]*?-->)|(<\/?[a-zA-Z][\w:-]*|\/?>)|("[^"]*"|'[^']*')|(\s[a-zA-Z:@-][\w:.-]*(?==))/g;cl=['hc','ht','hs','ha']}
+  else{re=new RegExp('('+(CMT[t]||CMD)+')|("(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])*\'|`[^`]*`)|(\\b\\d+(?:\\.\\d+)?\\b)|\\b('+(KWS[t]||KW)+')\\b','g');cl=['hc','hs','hn','hk']}
+  let o='',i=0,m;while((m=re.exec(x))){o+=esc(x.slice(i,m.index))+'<i class="'+cl[m[1]?0:m[2]?1:m[3]?2:3]+'">'+esc(m[0])+'</i>';i=re.lastIndex;if(!m[0])re.lastIndex++}return o+esc(x.slice(i))}
+function bundle(h,F){const g=n=>F.find(f=>f.n.split('/').pop()===n.split('/').pop());
+  return h.replace(/<link[^>]*href=["']([^"']+)["'][^>]*>/gi,(a,u)=>{const f=/stylesheet/i.test(a)&&g(u);return f?'<style>'+f.x+'</style>':a}).replace(/<script([^>]*?)src=["']([^"']+)["']([^>]*)>\s*<\/script>/gi,(a,p1,u,p2)=>{const f=g(u);return f?'<script'+p1+p2+'>'+f.x.replace(/<\/script/gi,'<\\/script')+'<\/script>':a})}
+function csvRows(x){const sep=x.split('\n')[0].includes('\t')?'\t':',';return x.trim().split('\n').slice(0,300).map(l=>{const r=[];let c='',q=0;for(const ch of l){if(ch==='"')q=!q;else if(ch===sep&&!q){r.push(c);c=''}else c+=ch}r.push(c);return r})}
+let cvAuto=null,cvSv,cvF=[{n:'',x:''}],cvA=0,cvM='',cvLiveF=false,cvId=null;
+const cvGet=c=>{const k=c&&c.canvas;if(k&&!k.files&&k.x!==undefined)k.files=[{n:k.t||'Canvas',x:k.x}];return k&&k.files&&k.files.length?k:null};
+const cvSave=()=>{const c=chat();c.canvas={files:cvF};clearTimeout(cvSv);cvSv=setTimeout(save,400)};
+function cvPick(F){const h=F.findIndex(g=>TY[ftype(g.n,g.x)][2]);cvA=h>=0?h:0;cvM=''}
 function cvOpen(on){$('#cv').classList.toggle('hide',!on);document.body.classList.toggle('cvo',on)}
-function cvFill(t,x,live){const E=$('#cvE'),T=$('#cvT');x=x||'';if(T!==document.activeElement)T.value=t||'';if(E.value!==x&&(live||E!==document.activeElement))E.value=x;E.readOnly=T.readOnly=!!live;if(live)E.scrollTop=E.scrollHeight;
-  $('#cv').classList.toggle('live',!!live);$('#cvS').textContent=live?'writing…':x?x.split('\n').length+' lines · '+x.length+' chars':'empty';if(!$('#cvV').classList.contains('hide'))$('#cvV').innerHTML=md(x)}
-function cvSync(){const c=S.chats.find(z=>z.id===S.cur),k=c&&c.canvas;cvFill(k?k.t:'',k?k.x:'',false);if(!k&&!S.cfg.canvas)cvOpen(false)}
-function setCanvas(v,quiet){S.cfg.canvas=!!v;$('#cvt').classList.toggle('on',!!v);$('#cvt').setAttribute('aria-pressed',!!v);save();if(!quiet){if(v){cvSync();if(innerWidth>900)cvOpen(true);toast('ok','Canvas on','Ask for a doc or code, or type in the panel')}else{cvOpen(false);toast('ok','Canvas off')}}}
+function cvStat(){const f=cvF[cvA]||{n:'',x:''};$('#cvS').textContent=cvLiveF?'writing…':f.x?f.x.split('\n').length+' lines · '+f.x.length+' chars · '+TY[ftype(f.n,f.x)][0]:'empty'}
+function cvDraw(){const f=cvF[cvA]||(cvF[cvA]={n:'',x:''}),t=ftype(f.n,f.x),ty=TY[t],pv=!!ty[2];
+  const m=cvLiveF?'code':(cvM==='edit'||cvM==='code'||(cvM==='preview'&&pv))?cvM:(pv?'preview':'code');
+  const B=$('#cvB'),T=$('#cvT'),F=$('#cvF'),E=$('#cvE'),V=$('#cvV'),K=$('#cvK');
+  B.textContent=ty[0];B.style.color='hsl('+ty[3]+' 65% 58%)';if(T!==document.activeElement)T.value=f.n;T.readOnly=cvLiveF;
+  const sg=cvF.map(g=>g.n).join('\u0001')+'|'+cvA+'|'+cvLiveF;
+  if(F._s!==sg){F._s=sg;F.innerHTML=cvF.map((g,i)=>{const y=TY[ftype(g.n,g.x)];return '<button class="ft'+(i===cvA?' on':'')+'" data-f="'+i+'"><span class="fb" style="color:hsl('+y[3]+' 65% 58%)">'+y[0]+'</span><span class="fn">'+esc(g.n||'untitled')+'</span>'+(cvF.length>1&&!cvLiveF?'<i data-fx="'+i+'" aria-label="Remove file">✕</i>':'')+'</button>'}).join('')+(cvLiveF?'':'<button class="ft" id="cvN" aria-label="New file">＋</button>')}
+  document.querySelectorAll('.seg button').forEach(b=>{const k=b.dataset.m;b.classList.toggle('on',k===m);b.classList.toggle('hide',k==='preview'&&!pv);b.disabled=cvLiveF&&k!=='code'});
+  E.classList.toggle('hide',m!=='edit');V.classList.toggle('hide',m!=='preview');K.classList.toggle('hide',m!=='code');$('#cvR').classList.toggle('hide',m!=='preview'||t!=='html');
+  if(m==='edit'){if(E.value!==f.x&&E!==document.activeElement)E.value=f.x}
+  else if(m==='code'){const k=f.x+'\u0001'+t;if(K._k!==k){K._k=k;K.innerHTML='<div class="cvk"><pre class="gut">'+Array.from({length:f.x.split('\n').length},(_,i)=>i+1).join('\n')+'</pre><pre class="src">'+(['md','text','csv'].includes(t)?esc(f.x):hl(f.x,t))+'</pre></div>';if(cvLiveF)K.scrollTop=K.scrollHeight}}
+  else{const k=t+'\u0001'+cvF.map(g=>g.n+'\u0002'+g.x).join('\u0001');if(V._k!==k){V._k=k;V.classList.toggle('pf',t==='html');
+    if(t==='html'){V.innerHTML='';const fr=document.createElement('iframe');fr.setAttribute('sandbox','allow-scripts allow-forms allow-modals allow-popups');fr.title='Preview';fr.srcdoc=bundle(f.x,cvF);V.appendChild(fr)}
+    else if(t==='svg')V.innerHTML='<div class="svgp"><img alt="" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(f.x)+'"></div>';
+    else if(t==='csv'){const R=csvRows(f.x);V.innerHTML='<div class="tw"><table class="tbl">'+R.map((r,i)=>'<tr>'+r.map(c=>'<'+(i?'td':'th')+'>'+esc(c)+'</'+(i?'td':'th')+'>').join('')+'</tr>').join('')+'</table></div>'}
+    else V.innerHTML=md(f.x)}}
+  $('#cv').classList.toggle('live',cvLiveF);cvStat()}
+function cvFill(files,live){if(cvLiveF&&!live){cvM='';if(files)cvPick(files)}cvLiveF=!!live;cvF=files&&files.length?files:[{n:'',x:''}];if(live)cvA=cvF.length-1;else if(cvA>=cvF.length)cvA=cvF.length-1;cvDraw()}
+function cvSync(){const c=S.chats.find(z=>z.id===S.cur);if(cvId!==(c&&c.id)){cvId=c&&c.id;cvA=0;cvM=''}const k=cvGet(c);cvFill(k?k.files:null,false);if(!k&&!S.cfg.canvas)cvOpen(false)}
+function setCanvas(v,quiet){S.cfg.canvas=!!v;$('#cvt').classList.toggle('on',!!v);$('#cvt').setAttribute('aria-pressed',!!v);save();if(!quiet){if(v){cvSync();if(innerWidth>900)cvOpen(true);toast('ok','Canvas on','Ask for a page, doc or code, or type in the panel')}else{cvOpen(false);toast('ok','Canvas off')}}}
 $('#cvt').onclick=()=>setCanvas(!S.cfg.canvas);setCanvas(S.cfg.canvas,true);
 $('#cvX').onclick=()=>cvOpen(false);
-$('#cv').addEventListener('input',()=>{const c=chat();c.canvas={t:$('#cvT').value,x:$('#cvE').value};$('#cvS').textContent=c.canvas.x.split('\n').length+' lines · '+c.canvas.x.length+' chars';clearTimeout(cvSv);cvSv=setTimeout(save,400)});
-$('#cvP').onclick=()=>{const v=$('#cvV'),on=v.classList.contains('hide');v.classList.toggle('hide',!on);$('#cvE').classList.toggle('hide',on);$('#cvP').textContent=on?'Edit':'Preview';if(on)v.innerHTML=md($('#cvE').value)};
-$('#cvC').onclick=()=>navigator.clipboard.writeText($('#cvE').value).then(()=>toast('ok','Canvas copied'));
-$('#cvD').onclick=()=>{const t=$('#cvT').value.trim()||'canvas',x=$('#cvE').value;if(!x)return toast('err','Canvas is empty');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type:'text/plain'}));a.download=t.replace(/[^\w.-]+/g,'-').toLowerCase()+(/\.[a-z0-9]{1,5}$/i.test(t)?'':'.md');a.click()};
+$('#cvE').addEventListener('input',()=>{cvF[cvA].x=$('#cvE').value;cvSave();cvStat()});
+$('#cvT').addEventListener('input',()=>{cvF[cvA].n=$('#cvT').value;cvSave();cvDraw()});
+$('#cv .seg').onclick=e=>{const b=e.target.closest('[data-m]');if(b&&!cvLiveF){cvM=b.dataset.m;cvDraw()}};
+$('#cvR').onclick=()=>{$('#cvV')._k=null;cvDraw()};
+$('#cvF').onclick=e=>{const x=e.target.closest('[data-fx]'),f=e.target.closest('[data-f]');
+  if(e.target.closest('#cvN')){cvF.push({n:'untitled.md',x:''});cvA=cvF.length-1;cvM='edit';cvSave();cvDraw();$('#cvT').focus();$('#cvT').select();return}
+  if(x){cvF.splice(+x.dataset.fx,1);cvA=Math.min(cvA,cvF.length-1);cvM='';cvSave();cvDraw();return}
+  if(f){cvA=+f.dataset.f;cvM='';cvDraw()}};
+$('#cvC').onclick=()=>navigator.clipboard.writeText(cvF[cvA].x).then(()=>toast('ok','File copied'));
+$('#cvD').onclick=()=>{const f=cvF[cvA];if(!f.x)return toast('err','File is empty');const n=(f.n||'canvas').trim()||'canvas',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([f.x],{type:'text/plain'}));a.download=(/\.[a-z0-9]{1,5}$/i.test(n)?n:n+'.'+TY[ftype(f.n,f.x)][1]).replace(/[^\w.\- ]+/g,'-').replace(/\s+/g,'-');a.click()};
+/* Puter AI (cloud provider, loaded only when used) */
+let PP=null;const puterLoad=()=>window.puter?Promise.resolve():(PP=PP||new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://js.puter.com/v2/';e.onload=ok;e.onerror=()=>{PP=null;no(new Error('Could not load Puter. Check your internet connection.'))};document.head.appendChild(e)}));
+async function puterModels(){try{await puterLoad();const r=await puter.ai.listModels();let a=[];if(Array.isArray(r))a=r.map(x=>typeof x==='string'?x:x&&(x.id||x.name));else if(r&&typeof r==='object')a=Object.values(r).flat().map(x=>typeof x==='string'?x:x&&(x.id||x.name));return [...new Set(a.filter(Boolean))].slice(0,800)}catch(e){return[]}}
+const fillPm=()=>puterModels().then(l=>{$('#pml').innerHTML=l.map(m=>'<option value="'+esc(m)+'">').join('')});
+async function puterStream(a,cm){await puterLoad();
+  const opt={stream:true,signal:AC.signal,fallback:false};if(S.cfg.pmodel)opt.model=S.cfg.pmodel;if(S.cfg.pred)opt.max_tokens=+S.cfg.pred;
+  const msgs=(cm.some(x=>x.role==='system')?[]:[{role:'system',content:S.cfg.sys.trim()||'You are OMNI-I, the assistant for ASAX CLOUD. Be clear, helpful and concise.'}]).concat(cm);
+  try{const st=await puter.ai.chat(msgs,opt);
+    for await(const ch of st){if(ch.type==='error')throw new Error(ch.message||'Puter returned an error');
+      if(ch.type==='text'&&ch.text){a.content+=ch.text;a.n++}
+      else if((ch.type==='reasoning'||ch.type==='thinking')&&(ch.reasoning||ch.text)){a.th=(a.th||'')+(ch.reasoning||ch.text);a.n++}
+      else if(ch.type==='usage'&&ch.finish_reason&&!/^(stop|end_turn)$/.test(ch.finish_reason))a.cut=ch.finish_reason;
+      mark(a);paintLast()}
+    if(AC.signal.aborted)a.stop=true;
+    a.tok=a.n;a.tps=(a.n/(Math.max(1,Date.now()-a.t0-(a.ev.first||0))/1000)).toFixed(1)}
+  catch(e){if(AC.signal.aborted)throw Object.assign(new Error('aborted'),{name:'AbortError'});const f=e&&e.error&&typeof e.error==='object'?e.error:(e||{}),c=f.code;
+    throw new Error(c==='auth_canceled'||f.status===401?'Sign in to Puter to use cloud AI, then retry.':c==='insufficient_funds'?'Your Puter account is out of funds.':c==='subscription_required'?'This model needs a paid Puter plan.':(f.message||String(e))+(c?' ('+c+')':''))}}
+function setProv(v,quiet){S.cfg.prov=v==='puter'?'puter':'ollama';const pu=S.cfg.prov==='puter';
+  document.querySelectorAll('#cProv button').forEach(b=>b.classList.toggle('on',b.dataset.p===S.cfg.prov));$('#gOl').classList.toggle('hide',pu);$('#gPu').classList.toggle('hide',!pu);$('#hn').textContent=pu?'Cloud mode (Puter AI).':'Runs on your own machine.';$('#cSys').placeholder=pu?'Blank = a short default OMNI-I prompt':'Uses the prompt built into asax-omni-i';save();
+  if(quiet)return;ping();
+  if(pu){toast('ok','Puter AI on','Cloud: your messages leave this machine');puterLoad().then(()=>{try{if(!puter.auth.isSignedIn())puter.auth.signIn()}catch(e){}return fillPm()}).catch(e=>toast('err','Puter unavailable',e.message))}else toast('ok','Local mode','Using Ollama on this machine');
+  if(!busy)render()}
+$('#cProv').onclick=e=>{const b=e.target.closest('[data-p]');if(b)setProv(b.dataset.p)};
+$('#bPs').onclick=()=>puterLoad().then(()=>puter.auth.signIn()).then(()=>toast('ok','Signed in to Puter')).catch(e=>toast('err','Sign-in failed',(e&&e.message)||'Try again'));
+$('#cPm').addEventListener('focus',()=>{if(S.cfg.prov==='puter'&&!$('#pml').children.length)fillPm()});
 /* v3: attachments, dictation, shortcuts, search, jump-to-latest */
 const hello=()=>{const h=new Date().getHours();return h<12?'Good morning':h<18?'Good afternoon':'Good evening'};
 let pend=[];const chips=()=>{$('#chips').innerHTML=pend.map((f,i)=>'<span class="fc">'+esc(f.n)+'<button data-rm="'+i+'" aria-label="Remove">✕</button></span>').join('')};
