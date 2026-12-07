@@ -188,6 +188,8 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}button{touch-action:ma
 .svgp{display:grid;place-items:center;min-height:100%;background:#fff;padding:12px}.svgp img{max-width:100%;max-height:100%}
 .tw{overflow:auto}.tbl{border-collapse:collapse;font-size:13px}.tbl th,.tbl td{border:1px solid var(--rim);padding:6px 10px;text-align:left;white-space:nowrap}.tbl th{background:var(--rim)}
 .pseg{display:flex;border:1px solid var(--rim-hi);border-radius:14px;padding:3px;gap:3px}.pseg button{flex:1;background:none;border:0;padding:9px 8px;border-radius:11px;cursor:pointer;color:var(--text-3);font:500 12.5px var(--sans)}.pseg button.on{background:var(--rim-hi);color:var(--text)}
+.pbar{height:8px;border-radius:999px;background:var(--rim);overflow:hidden;margin:10px 0 4px}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lumen),var(--ok));border-radius:inherit;transition:width .3s}
+.lbar{max-width:440px;padding:6px 0}.lbar .lt{font-weight:600;font-size:14px}.lbar .ls{font:11px var(--mono);color:var(--text-3);word-break:break-word;margin-top:2px}
 .pnote{font-size:12px;color:var(--text-3);line-height:1.5;margin:10px 0 0}
 </style>
 </head>
@@ -217,9 +219,9 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}button{touch-action:ma
   <label>Model</label><input id="oaM" list="oal" spellcheck="false" autocomplete="off"><datalist id="oal"></datalist>
   <div id="oaKw"><label id="oaKl">API key</label><input id="oaK" type="password" spellcheck="false" autocomplete="off" placeholder="Saved only in this browser"></div>
   <p class="pnote">Cloud mode: your messages (and attached files) go to this provider.</p></div>
-  <div id="gRo" class="hide"><p class="pnote" style="margin:6px 0 0">Each message starts on the next free model in the list. If one is slow, rate-limited or returns nothing, it moves on to the next automatically, and the reply shows which model answered. Keyless models are always in the pool (Kilo, LLM7, Pollinations as last resort). To add more, pick any of OpenRouter, Groq, Gemini, Cerebras, SambaNova, NVIDIA, Mistral, Zhipu, GitHub, Airforce or Hugging Face once and save its free key; it then joins the rotation.</p></div>
+  <div id="gRo" class="hide"><p class="pnote" style="margin:6px 0 0">Each message starts on the next free model in the list. If one is slow, rate-limited or returns nothing, it moves on to the next automatically, and the reply shows which model answered. Keyless models are always in the pool (Kilo, LLM7, Pollinations as last resort). To add more, pick any of OpenRouter, Groq, Gemini, Cerebras, SambaNova, NVIDIA, Mistral, Zhipu, GitHub, Airforce or Hugging Face once and save its free key; it then joins the rotation. Each provider can add several models. If every cloud model fails and you have loaded an on-device model, rotation falls back to it, even offline.</p></div>
   <div id="gWl" class="hide"><label>On-device model</label><select id="wlM"></select><button class="bt" id="wlGo" type="button" style="margin-top:10px">Download &amp; load now</button>
-  <p class="pnote" id="wlP">Runs inside this browser using WebGPU (recent Chrome or Edge). The first load downloads the model once, then it is cached. Nothing leaves your device. Smaller models are faster but less capable.</p></div>
+  <div class="pbar hide" id="wlBar"><i id="wlB"></i></div><p class="pnote" id="wlP">Runs inside this browser using WebGPU (recent Chrome or Edge). The first load downloads the model once, then it is cached. Nothing leaves your device. Smaller models are faster but less capable.</p></div>
   <label>System prompt (blank = model default)</label><textarea id="cSys" placeholder="Uses the prompt built into asax-omni-i"></textarea>
   <div class="r2"><div><label>Temp</label><input id="cTmp" type="number" step=".1" min="0" max="2"></div><div><label>Max out</label><input id="cPrd" type="number" step="64" min="32" placeholder="auto"></div><div><label>Context</label><input id="cCtx" type="number" step="512" min="512" placeholder="auto"></div></div>
   <div class="row"><span>Thinking mode (slower)</span><button class="tg" id="cThk" role="switch"><i></i></button></div>
@@ -271,6 +273,7 @@ const RING='<i class="ring"></i><i class="core"></i>',ORB={wait:RING,think:RING,
   done:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',err:'<svg class="i" viewBox="0 0 24 24"><path d="M12 7v6M12 17v.5"/></svg>',stop:'<svg class="i" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" style="fill:currentColor"/></svg>'};
 const DOT={done:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',run:'<i class="sp"></i>',wait:'',stop:'<svg class="i" viewBox="0 0 24 24"><path d="M7 12h10"/></svg>'};
 const SKH='<div class="sk"><i></i><i></i><i></i></div>';
+const skh=m=>m.load?'<div class="lbar"><div class="lt">Downloading on-device model… '+(m.lp||0)+'%</div><div class="pbar"><i style="width:'+(m.lp||0)+'%"></i></div><div class="ls">'+esc(m.load)+'</div></div>':SKH;
 function steps(m,live,now){const e=m.ev||{},p=parts(m),end=live?now:(m.dur||now),L=[],mod=m.model||S.cfg.model;
   L.push({s:'done',n:'Read your message',d:'Sent to '+mod,t:fmt(0)});
   if(m.wb)L.push({s:m.web===undefined?(live?'run':'stop'):'done',n:'Searched the web',d:m.web===undefined?'Looking on Wikipedia…':m.web.length?m.web.map(x=>x.t).join(' · '):(m.webErr||'No matching articles found'),t:e.web!==undefined?fmt(e.web):live?fmt(now):''});
@@ -296,7 +299,7 @@ function upd(root,m,live){const a=root.querySelector('.act');if(!a)return;
   const n=m.tok||m.n||0,rate=m.tps||(live&&e.first!==undefined&&now-e.first>600?(m.n/((now-e.first)/1000)).toFixed(1):''),sr=a.querySelectorAll('.sr span');
   sr[0].textContent=n+' tokens';sr[1].textContent=(rate||'—')+' tok/s';sr[2].textContent=m.model||S.cfg.model}
 function msgHtml(m,i,last){if(m.role==='user')return '<div class="m u"><div class="uw"><div class="b">'+(m.att?m.att.map(f=>(f.img?'<img src="'+f.img+'" alt="" style="max-height:120px;max-width:100%;border-radius:10px;display:block;margin:0 0 8px">':'')+'<span class="fc">'+esc(f.n)+'</span>').join('')+'<br>':'')+esc(m.content)+'</div><div class="ma"><button data-cp="'+i+'">Copy</button><button data-ed="'+i+'">Edit</button><button data-dm="'+i+'">Delete</button></div></div></div>';
-  const live=busy&&last,p=parts(m);return '<div class="m a'+(live?' live':'')+'" data-i="'+i+'"><div class="w"><div class="who"><b>OMNI-I</b><i></i>'+(m.prov&&m.prov!=='ollama'?'<span class="fb" style="color:hsl('+(m.prov==='webllm'?150:200)+' 70% 60%)">'+(m.prov==='webllm'?'ON-DEVICE':'CLOUD')+' · '+esc((m.model||m.prov).replace(/-q\d.*$/,''))+'</span>':'')+'</div>'+act(m,i,live,p)+'<div class="b'+(live&&p.out?' cur':'')+'">'+(p.out?mdx(p,i,live):live?SKH:'')+'</div>'+(m.err?'<div class="er">'+esc(m.err)+'</div>':'')+(!live&&m.web&&m.web.length?'<div style="margin-top:8px">'+m.web.map(x=>'<a class="fc" href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a>').join('')+'</div>':'')
+  const live=busy&&last,p=parts(m);return '<div class="m a'+(live?' live':'')+'" data-i="'+i+'"><div class="w"><div class="who"><b>OMNI-I</b><i></i>'+(m.prov&&m.prov!=='ollama'?'<span class="fb" style="color:hsl('+(m.prov==='webllm'?150:200)+' 70% 60%)">'+(m.prov==='webllm'?'ON-DEVICE':'CLOUD')+' · '+esc((m.model||m.prov).replace(/-q\d.*$/,''))+'</span>':'')+'</div>'+act(m,i,live,p)+'<div class="b'+(live&&p.out?' cur':'')+'">'+(p.out?mdx(p,i,live):live?skh(m):'')+'</div>'+(m.err?'<div class="er">'+esc(m.err)+'</div>':'')+(!live&&m.web&&m.web.length?'<div style="margin-top:8px">'+m.web.map(x=>'<a class="fc" href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a>').join('')+'</div>':'')
   +(live?'':'<div class="mf"><button data-cp="'+i+'">Copy</button>'+(window.speechSynthesis?'<button data-tts="'+i+'">Listen</button>':'')+'<button data-rg="'+i+'">Retry</button><button data-dm="'+i+'">Delete</button>'+(m.tps?'<span>'+m.tps+' tok/s · '+m.tok+' tokens</span>':'')+'</div>')+'</div></div>'}
 const SUG=[["Explain simply", "What is a cloud dashboard, in plain words?"], ["Draft a message", "Write a short, polite payment reminder for a customer."], ["Clean up data", "Turn this into JSON: John Otieno, 0712345678, 2 phones, KES 45,000"], ["Plan something", "Give me 5 features a small shop owner would want in a receipt system."], ["M-Pesa reminder", "Write a friendly M-Pesa payment reminder in English and Swahili."], ["Translate", "Translate 'Your order is ready for pickup' into Swahili."], ["Build a page", "Make a one-page website for a phone repair shop. Use the canvas."], ["Fix an error", "Explain this error and how to fix it: TypeError: Cannot read properties of undefined"], ["Receipt layout", "Design a simple receipt layout for a shop with items, total and M-Pesa code."], ["Promote my shop", "Write 3 short WhatsApp status ideas to promote a small shop this weekend."], ["Summarise a file", "Summarise the attached file in 5 bullet points."], ["SQL query", "Write an SQL query to get total sales per day from a table called sales."], ["Apps Script", "Write a Google Apps Script that adds a new row to a sheet from a web form."], ["Study plan", "Make a 7-day study plan for an exam, 2 hours a day."], ["Supplier email", "Write a polite email asking a supplier for a lower price."], ["Name ideas", "Give me 10 name ideas for a Nairobi electronics shop."], ["How fetch works", "Explain how a JavaScript fetch request works, with a small example."], ["Phone regex", "Write a regex that matches Kenyan phone numbers like 0712345678 and +254712345678."], ["Poster text", "Write a catchy poster headline and 3 lines for a weekend sale."], ["Interview practice", "Ask me 5 interview questions for a junior web developer, one at a time."], ["Make a table", "Convert this to a table: apples 5, oranges 3, mangoes 12."], ["Side business", "Give me 5 side-business ideas I can start with KES 10,000."], ["CSS help", "Why does my CSS flexbox not center items vertically? Show the fix."], ["Quiz me", "Quiz me with 5 questions about the basics of HTML."], ["Invoice message", "Write a simple invoice message to send a client on WhatsApp."], ["Sales dashboard", "Make a simple sales dashboard in HTML with sample data. Use the canvas."]];
 let sgOff=0;const sgHtml=()=>[0,1,2,3].map(k=>(sgOff+k)%SUG.length).map(i=>'<button data-sg="'+i+'"><b>'+esc(SUG[i][0])+'</b><span>'+esc(SUG[i][1])+'</span></button>').join('');
@@ -306,7 +309,7 @@ function render(){const c=S.chats.find(x=>x.id===S.cur),L=$('#log');cvSync();
   L.innerHTML=c.msgs.map((m,i)=>msgHtml(m,i,i===c.msgs.length-1)).join('');
   L.querySelectorAll('.m.a').forEach(r=>{const i=+r.dataset.i;upd(r,c.msgs[i],busy&&i===c.msgs.length-1)});scrollEnd()}
 const scrollEnd=()=>{const n=document.documentElement;if(n.scrollHeight-scrollY-innerHeight<260)scrollTo(0,n.scrollHeight)};
-function paint(root,m,live){const b=root.querySelector('.b'),p=parts(m),h=p.out?mdx(p,root.dataset.i,live):live?SKH:'';if(b._h!==h){b._h=h;b.innerHTML=h}b.classList.toggle('cur',live&&!!p.out);upd(root,m,live);if(p.cv){const z=S.chats.find(q=>q.id===S.cur);if(z)z.canvas={files:p.cv.files};if(live){if(cvAuto!==m){cvAuto=m;cvOpen(true)}cvFill(p.cv.files,!p.cv.d)}}}
+function paint(root,m,live){const b=root.querySelector('.b'),p=parts(m),h=p.out?mdx(p,root.dataset.i,live):live?skh(m):'';if(b._h!==h){b._h=h;b.innerHTML=h}b.classList.toggle('cur',live&&!!p.out);upd(root,m,live);if(p.cv){const z=S.chats.find(q=>q.id===S.cur);if(z)z.canvas={files:p.cv.files};if(live){if(cvAuto!==m){cvAuto=m;cvOpen(true)}cvFill(p.cv.files,!p.cv.d)}}}
 function paintLast(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const c=chat(),m=c.msgs[c.msgs.length-1],r=$('#log .m.a:last-child');if(r&&m){paint(r,m,busy);scrollEnd()}})}
 function hist(){const q=$('#hq').value.toLowerCase();$('#hl').innerHTML=S.chats.filter(c=>!q||c.title.toLowerCase().includes(q)||c.msgs.some(m=>m.content.toLowerCase().includes(q))).map(c=>'<div class="hi'+(c.id===S.cur?' on':'')+'" data-id="'+c.id+'"><span>'+esc(c.title)+'</span><button data-cpc="'+c.id+'" aria-label="Copy chat" title="Copy chat">Copy</button><button data-del="'+c.id+'" aria-label="Delete">✕</button></div>').join('')||'<div class="hi">No chats yet</div>'}
 /* talk to Ollama */
@@ -332,7 +335,7 @@ async function ask(){const c=chat(),a={role:'assistant',content:'',t0:Date.now()
   if(!a.err){if(a.stop||!a.content)$('#island').classList.remove('show');else toast('ok','Reply ready',fmt(a.dur)+(a.tps?' · '+a.tps+' tok/s':''))}}
 /* live ticker: timer, status words, island */
 setInterval(()=>{if(!busy)return;const c=S.chats.find(x=>x.id===S.cur),m=c&&c.msgs[c.msgs.length-1],r=$('#log .m.a.live');if(!m||!r)return;upd(r,m,true);
-  const el=$('#island');if(el.classList.contains('run')){const p=parts(m),ph=p.out?'write':p.th?'think':'wait';$('#isT').textContent='OMNI-I · '+PH[ph];$('#isS').textContent=fmt(Date.now()-m.t0)+' · '+(m.n||0)+' tokens'}},120);
+  const el=$('#island');if(el.classList.contains('run')){const p=parts(m),ph=p.out?'write':p.th?'think':'wait';$('#isT').textContent='OMNI-I · '+PH[ph];$('#isS').textContent=m.load?'Downloading model '+(m.lp||0)+'%':fmt(Date.now()-m.t0)+' · '+(m.n||0)+' tokens'}},120);
 function send(t){t=(t||'').trim();if(!t||busy)return;const c=chat();c.msgs.push({role:'user',content:t,att:pend.length?pend:undefined});pend=[];chips();if(c.msgs.length===1)c.title=t.slice(0,42);$('#in').value='';fit();save();hist();ask()}
 function setBtn(){$('.box').classList.toggle('run',busy);$('#sdI').innerHTML=busy?'<rect x="6.5" y="6.5" width="11" height="11" rx="2.5" style="fill:currentColor"/>':'<path d="M12 19V5M5 12l7-7 7 7"/>'}
 const fit=()=>{const t=$('#in');t.style.height='auto';t.style.height=Math.min(160,t.scrollHeight)+'px'};
@@ -347,7 +350,7 @@ function fillModels(){const s=$('#cMod'),l=models.length?models:[S.cfg.model];s.
 const SK=['dark','oled','light','warm'],TC={dark:'#0c0d10',oled:'#000',light:'#f3f4f8',warm:'#f7efe2'};
 function skin(s){document.documentElement.setAttribute('data-skin',s);ls('omni_skin',s);$('meta[name=theme-color]').setAttribute('content',TC[s])}
 const pane=(id,on)=>$(id).classList.toggle('hide',on===undefined?!$(id).classList.contains('hide'):!on);
-function loadCfg(){$('#cVis').classList.toggle('on',!!S.cfg.vision);$('#cUrl').value=S.cfg.url;$('#cSys').value=S.cfg.sys;$('#cTmp').value=S.cfg.temp;$('#cPrd').value=S.cfg.pred;$('#cCtx').value=S.cfg.ctx;setThink(S.cfg.think,true);$('#cPm').value=S.cfg.pmodel||'';setProv(S.cfg.prov,true);fillModels()}
+function loadCfg(){if(S.cfg.prov==='webllm')setTimeout(wlFill,0);$('#cVis').classList.toggle('on',!!S.cfg.vision);$('#cUrl').value=S.cfg.url;$('#cSys').value=S.cfg.sys;$('#cTmp').value=S.cfg.temp;$('#cPrd').value=S.cfg.pred;$('#cCtx').value=S.cfg.ctx;setThink(S.cfg.think,true);$('#cPm').value=S.cfg.pmodel||'';setProv(S.cfg.prov,true);fillModels()}
 function readCfg(){const c=S.cfg,u=$('#cUrl').value.trim()||DEF.url;const ch=u!==c.url;c.url=u;c.model=$('#cMod').value||c.model;c.sys=$('#cSys').value;c.temp=$('#cTmp').value||.7;c.pred=$('#cPrd').value;c.ctx=$('#cCtx').value;c.pmodel=$('#cPm').value.trim();c.pm=c.pm||{};c.pk=c.pk||{};if(!['ollama','puter','webllm','rotate'].includes(c.prov)){c.pm[c.prov]=$('#oaM').value.trim();c.pk[c.prov]=$('#oaK').value.trim();if(c.prov==='custom')c.cu=$('#oaU').value.trim()}save();if(ch||c.prov!=='ollama')ping()}
 $('#set').addEventListener('input',readCfg);$('#cMod').addEventListener('change',()=>{readCfg();ping()});
 function setThink(v,quiet){S.cfg.think=!!v;$('#cThk').classList.toggle('on',!!v);$('#tk').classList.toggle('on',!!v);$('#tk').setAttribute('aria-pressed',!!v);save();if(!quiet)toast('ok',v?'Thinking on':'Thinking off',v?'Better reasoning, slower replies':'Fast replies')}
@@ -480,39 +483,47 @@ async function oaiStream(a,cm,ov){const v=ov?ov.v:S.cfg.prov,P=PV[v],base=oaBase
 /* auto-rotate free models */
 const FL={};
 async function freeList(v){if(FL[v])return FL[v];const P=PV[v],k=((S.cfg.pk||{})[v]||'').trim();try{const r=await fetch(P.url.replace(/\/$/,'')+'/models',{headers:k?{Authorization:'Bearer '+k}:{},signal:AbortSignal.timeout(6000)}),j=await r.json();let l=(j.data||j.models||[]).map(x=>typeof x==='string'?x:x.id||x.name).filter(Boolean);if(P.free)l=l.filter(x=>P.free.test(x));return FL[v]=l.slice(0,40)}catch(e){return[]}}
-async function rotPool(){const out=[];
-  for(const v of ['kilo','llm7','openrouter','groq','gemini','cerebras','sambanova','nvidia','mistral','zhipu','github','airforce','hf','poll']){const P=PV[v],k=((S.cfg.pk||{})[v]||'').trim();if(P.key==='req'&&!k)continue;
-    const own=((S.cfg.pm||{})[v]||'').trim();let ms=[];
-    if(own&&v!=='kilo')ms=[own];else if(v==='kilo'||v==='openrouter')ms=(await freeList(v)).slice(0,v==='kilo'?3:4);else if(P.m)ms=[P.m];else ms=(await freeList(v)).slice(0,1);
-    if(!ms.length&&P.m)ms=[P.m];
-    ms.forEach(m=>out.push({v,model:m,slow:v==='poll'}))}
-  return out}
-async function rotStream(a,cm){const pool=await rotPool();if(!pool.length)throw new Error('No free models found. Check your internet connection.');
+const ROTV=['kilo','llm7','openrouter','groq','gemini','cerebras','sambanova','nvidia','mistral','zhipu','github','airforce','hf','poll'],
+  ROT={kilo:{n:6},llm7:{n:4},openrouter:{n:8},groq:{n:4,skip:/whisper|guard|tts|playai|embed|prompt/i},cerebras:{n:3},sambanova:{n:3,skip:/embed|whisper/i},gemini:{x:['gemini-flash-lite-latest']},mistral:{x:['open-mistral-nemo']},nvidia:{x:['meta/llama-3.1-8b-instruct']}};
+async function rotPool(){const g={};
+  for(const v of ROTV){const P=PV[v],k=((S.cfg.pk||{})[v]||'').trim();if(P.key==='req'&&!k)continue;const R=ROT[v]||{},own=((S.cfg.pm||{})[v]||'').trim();let ms=[];
+    if(own)ms.push(own);if(P.m)ms.push(P.m);
+    if(R.n||!ms.length){const l=(await freeList(v)).filter(x=>!R.skip||!R.skip.test(x));ms.push(...l.slice(0,R.n||1))}
+    ms.push(...(R.x||[]));g[v]=[...new Set(ms.filter(Boolean))].map(m=>({v,model:m,slow:v==='poll'}))}
+  const fast=[],vs=Object.keys(g).filter(v=>v!=='poll');for(let i=0,more=true;more;i++){more=false;for(const v of vs)if(g[v][i]){fast.push(g[v][i]);more=true}}
+  return fast.concat(g.poll||[])}
+async function rotStream(a,cm){const pool=await rotPool(),off=!!(WL&&WLm);if(!pool.length&&!off)throw new Error('No free models found. Check your internet connection.');
   const fast=pool.filter(x=>!x.slow),slow=pool.filter(x=>x.slow),st=(+(lg('omni_rot')||0))%Math.max(1,fast.length);ls('omni_rot',String(st+1));
-  const order=fast.slice(st).concat(fast.slice(0,st),slow),fails=[],w=a.ev.web;
-  for(const c of order){a.prov=c.v;a.model=c.model;a.content='';a.th='';a.n=0;a.cut=undefined;a.ev={};if(w!==undefined)a.ev.web=w;
+  const order=fast.slice(st).concat(fast.slice(0,st),slow),fails=[],dead=new Set(),w=a.ev.web;
+  for(const c of order){if(dead.has(c.v))continue;if(fails.length>=10)break;a.prov=c.v;a.model=c.model;a.content='';a.th='';a.n=0;a.cut=undefined;a.ev={};if(w!==undefined)a.ev.web=w;
     try{await oaiStream(a,cm,c);if(!a.content&&!a.th&&!AC.signal.aborted)throw new Error('Empty reply');return}
-    catch(e){if(AC.signal.aborted||a.content)throw e;fails.push(pName(c.v)+' · '+c.model+': '+String(e.message||'failed').slice(0,80));toast('ok','Switching model',pName(c.v)+' did not answer, trying the next')}}
+    catch(e){if(AC.signal.aborted||a.content)throw e;const msg=String(e.message||'failed');if(/error (401|403|429)|Could not reach|needs an API key/i.test(msg))dead.add(c.v);fails.push(pName(c.v)+' · '+c.model+': '+msg.slice(0,80));toast('ok','Switching model',pName(c.v)+' did not answer, trying the next')}}
+  if(off&&!AC.signal.aborted){a.prov='webllm';a.model=WLm;a.content='';a.th='';a.n=0;a.ev={};if(w!==undefined)a.ev.web=w;toast('ok','Going offline','Using the on-device model');await wlStream(a,cm);if(a.content)return}
   throw new Error('Every free model failed. Last errors: '+fails.slice(-3).join(' | '))}
 /* on-device models (WebLLM, WebGPU) */
 let WLmod=null,WL=null,WLm='';
 const WLR=/(SmolLM2-(360M|1\.7B)|Qwen2\.5-(0\.5B|1\.5B|3B)|Qwen3-(0\.6B|1\.7B|4B)|Llama-3\.2-(1B|3B)|gemma-2-2b|Phi-3\.5-mini).*q4f16_1-MLC$/;
 const wlLib=()=>WLmod||(WLmod=import('https://esm.run/@mlc-ai/web-llm').catch(e=>{WLmod=null;throw new Error('Could not load the on-device engine. Check your internet connection once; it is cached afterwards.')}));
 async function wlList(){const w=await wlLib(),all=w.prebuiltAppConfig.model_list.map(m=>m.model_id),rec=all.filter(m=>WLR.test(m)&&!/low_resource/.test(m)),pref=['Qwen2.5-1.5B','Llama-3.2-1B','SmolLM2-360M'];
-  const def=pref.map(x=>rec.find(m=>m.indexOf(x)===0)).find(Boolean)||rec[0]||all[0];return{all,rec,def}}
-async function wlFill(){try{const L=await wlList(),cur=(S.cfg.pm||{}).webllm;S.cfg.pm=S.cfg.pm||{};if(!cur||!L.all.includes(cur)){S.cfg.pm.webllm=L.def;save()}const c=S.cfg.pm.webllm;
-  $('#wlM').innerHTML='<optgroup label="Recommended (small, fast)">'+L.rec.map(m=>'<option'+(m===c?' selected':'')+'>'+esc(m)+'</option>').join('')+'</optgroup><optgroup label="All models">'+L.all.filter(m=>!L.rec.includes(m)).map(m=>'<option'+(m===c?' selected':'')+'>'+esc(m)+'</option>').join('')+'</optgroup>';ping()}catch(e){$('#wlP').textContent=e.message}}
+  const def=pref.map(x=>rec.find(m=>m.indexOf(x)===0)).find(Boolean)||rec[0]||all[0];return{all,rec,def,vr:Object.fromEntries(w.prebuiltAppConfig.model_list.map(m=>[m.model_id,m.vram_required_MB]))}}
+const wlLab=(L,m)=>m+(L.vr[m]?' · ≈'+(L.vr[m]/1000).toFixed(1)+' GB':'');
+async function wlInfo(){try{const L=await wlList(),w=await wlLib(),m=(S.cfg.pm||{}).webllm;let c=false;try{c=await w.hasModelInCache(m)}catch(e){}const P=$('#wlP'),G=$('#wlGo');$('#wlBar').classList.add('hide');
+  if(WL&&WLm===m){P.textContent='Loaded and ready. Runs fully on this device.';G.textContent='Loaded ✓'}
+  else{P.textContent=(c?'Already downloaded, it loads in a few seconds.':'Not downloaded yet. The first load downloads it once and keeps it on this device. It needs about '+((L.vr[m]||1000)/1000).toFixed(1)+' GB of GPU memory.')+(navigator.gpu?'':' This browser has no WebGPU, use a recent Chrome or Edge.');G.textContent=c?'Load now':'Download & load now'}}catch(e){}}
+async function wlFill(){try{const L=await wlList(),cur=(S.cfg.pm||{}).webllm;S.cfg.pm=S.cfg.pm||{};if(!cur||!L.all.includes(cur)){S.cfg.pm.webllm=L.def;save()}const c=S.cfg.pm.webllm,op=m=>'<option value="'+esc(m)+'"'+(m===c?' selected':'')+'>'+esc(wlLab(L,m))+'</option>';
+  $('#wlM').innerHTML='<optgroup label="Recommended (small, fast)">'+L.rec.map(op).join('')+'</optgroup><optgroup label="All models">'+L.all.filter(m=>!L.rec.includes(m)).map(op).join('')+'</optgroup>';ping();wlInfo()}catch(e){$('#wlP').textContent=e.message}}
 async function wlEngine(onp){if(!navigator.gpu)throw new Error('This browser has no WebGPU. Use a recent Chrome or Edge, or choose another provider.');
   const L=await wlList();let m=(S.cfg.pm||{}).webllm;if(!m||!L.all.includes(m)){m=L.def;S.cfg.pm=S.cfg.pm||{};S.cfg.pm.webllm=m;save()}
   if(WL&&WLm===m)return WL;const w=await wlLib();WL=null;WL=await w.CreateMLCEngine(m,{initProgressCallback:onp});WLm=m;return WL}
-async function wlStream(a,cm){const eng=await wlEngine(p=>{a.load=Math.round((p.progress||0)*100)+'% · '+String(p.text||'').slice(0,70)});a.load=null;
+const wlUI=p=>{const pc=Math.round((p.progress||0)*100);$('#wlBar').classList.remove('hide');$('#wlB').style.width=pc+'%';$('#wlP').textContent=pc+'% · '+String(p.text||'').slice(0,90)};
+async function wlStream(a,cm){const eng=await wlEngine(p=>{a.lp=Math.round((p.progress||0)*100);a.load=String(p.text||'Loading…').slice(0,90);wlUI(p);paintLast()});a.load=null;paintLast();
   const o={messages:noImg(withSys(cm)),stream:true,temperature:+S.cfg.temp||0.7};if(S.cfg.pred)o.max_tokens=+S.cfg.pred;
   const st=await eng.chat.completions.create(o),stop=()=>{try{eng.interruptGenerate()}catch(e){}};AC.signal.addEventListener('abort',stop);
   for await(const c of st){const d=c.choices&&c.choices[0]&&c.choices[0].delta;if(d&&d.content){a.content+=d.content;a.n++}mark(a);paintLast()}
   if(AC.signal.aborted)a.stop=true;a.tok=a.n;a.tps=(a.n/(Math.max(1,Date.now()-a.t0-(a.ev.first||0))/1000)).toFixed(1)}
-$('#wlM').addEventListener('focus',()=>{if(S.cfg.prov==='webllm')wlFill()});
-$('#wlM').onchange=()=>{S.cfg.pm=S.cfg.pm||{};S.cfg.pm.webllm=$('#wlM').value;save();ping()};
-$('#wlGo').onclick=async()=>{const P=$('#wlP');try{await wlEngine(p=>{P.textContent=Math.round((p.progress||0)*100)+'% · '+String(p.text||'').slice(0,80)});P.textContent='Model loaded. It will answer instantly and stays cached on this device.';toast('ok','Model ready','Running on this device')}catch(e){P.textContent=e.message}};
+$('#wlM').addEventListener('focus',()=>{if(S.cfg.prov==='webllm'&&$('#wlM').options.length<2)wlFill()});
+$('#wlM').onchange=()=>{S.cfg.pm=S.cfg.pm||{};S.cfg.pm.webllm=$('#wlM').value;save();ping();wlInfo()};
+$('#wlGo').onclick=async()=>{const P=$('#wlP'),B=$('#wlGo');B.disabled=true;B.textContent='Downloading…';try{await wlEngine(wlUI);$('#wlB').style.width='100%';P.textContent='Model loaded. It answers instantly and stays cached on this device.';B.textContent='Loaded ✓';toast('ok','Model ready','Running on this device');ping()}catch(e){P.textContent=e.message;B.textContent='Download & load now'}B.disabled=false};
 /* Puter AI (cloud provider, loaded only when used) */
 let PP=null;const puterLoad=()=>window.puter?Promise.resolve():(PP=PP||new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://js.puter.com/v2/';e.onload=ok;e.onerror=()=>{PP=null;no(new Error('Could not load Puter. Check your internet connection.'))};document.head.appendChild(e)}));
 async function puterModels(){try{await puterLoad();const r=await puter.ai.listModels();let a=[];if(Array.isArray(r))a=r.map(x=>typeof x==='string'?x:x&&(x.id||x.name));else if(r&&typeof r==='object')a=Object.values(r).flat().map(x=>typeof x==='string'?x:x&&(x.id||x.name));return [...new Set(a.filter(Boolean))].slice(0,800)}catch(e){return[]}}
