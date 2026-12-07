@@ -206,7 +206,7 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}button{touch-action:ma
 <aside id="hist" class="pn card hide"><h3>Chats</h3><input id="hq" placeholder="Search chats…" spellcheck="false"><div id="hl"></div></aside>
 <aside id="set" class="pn card hide">
   <h3>Settings</h3>
-  <label>AI provider</label><select id="cProv"><optgroup label="No sign-in needed"><option value="ollama">Local · Ollama (this machine)</option><option value="webllm">On-device · WebLLM (in this browser)</option><option value="kilo">Kilo free models</option><option value="llm7">LLM7 (free)</option><option value="poll">Pollinations (slow: 1 request / 45s)</option></optgroup><optgroup label="Needs sign-in or a key"><option value="puter">Puter AI</option><option value="openrouter">OpenRouter (free models)</option><option value="groq">Groq (free tier)</option><option value="gemini">Google Gemini (free tier)</option><option value="custom">Custom OpenAI-compatible</option></optgroup></select>
+  <label>AI provider</label><select id="cProv"><optgroup label="No sign-in needed"><option value="ollama">Local · Ollama (this machine)</option><option value="webllm">On-device · WebLLM (in this browser)</option><option value="rotate">Auto-rotate free models ⟳</option><option value="kilo">Kilo free models</option><option value="llm7">LLM7 (free)</option><option value="poll">Pollinations (slow: 1 request / 45s)</option></optgroup><optgroup label="Needs sign-in or a key"><option value="puter">Puter AI</option><option value="openrouter">OpenRouter (free models)</option><option value="groq">Groq (free tier)</option><option value="gemini">Google Gemini (free tier)</option><option value="cerebras">Cerebras (free tier)</option><option value="mistral">Mistral (free tier)</option><option value="hf">Hugging Face (free tier)</option><option value="custom">Custom OpenAI-compatible</option></optgroup></select>
   <div id="gOl"><label>Ollama address</label><input id="cUrl" placeholder="http://127.0.0.1:11434" spellcheck="false">
   <label>Model</label><select id="cMod"></select></div>
   <div id="gPu" class="hide"><label>Puter model (blank = Puter default)</label><input id="cPm" list="pml" placeholder="e.g. gpt-5.4-nano" spellcheck="false" autocomplete="off"><datalist id="pml"></datalist>
@@ -217,6 +217,7 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}button{touch-action:ma
   <label>Model</label><input id="oaM" list="oal" spellcheck="false" autocomplete="off"><datalist id="oal"></datalist>
   <div id="oaKw"><label id="oaKl">API key</label><input id="oaK" type="password" spellcheck="false" autocomplete="off" placeholder="Saved only in this browser"></div>
   <p class="pnote">Cloud mode: your messages (and attached files) go to this provider.</p></div>
+  <div id="gRo" class="hide"><p class="pnote" style="margin:6px 0 0">Each message starts on the next free model in the list. If one is slow, rate-limited or returns nothing, it moves on to the next automatically, and the reply shows which model answered. Keyless models are always in the pool (Kilo, LLM7, Pollinations as last resort). To add more, pick OpenRouter, Groq, Gemini, Cerebras, Mistral or Hugging Face once and save a free key; they then join the rotation.</p></div>
   <div id="gWl" class="hide"><label>On-device model</label><select id="wlM"></select><button class="bt" id="wlGo" type="button" style="margin-top:10px">Download &amp; load now</button>
   <p class="pnote" id="wlP">Runs inside this browser using WebGPU (recent Chrome or Edge). The first load downloads the model once, then it is cached. Nothing leaves your device. Smaller models are faster but less capable.</p></div>
   <label>System prompt (blank = model default)</label><textarea id="cSys" placeholder="Uses the prompt built into asax-omni-i"></textarea>
@@ -224,7 +225,7 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}button{touch-action:ma
   <div class="row"><span>Thinking mode (slower)</span><button class="tg" id="cThk" role="switch"><i></i></button></div>
   <div class="row"><span>Send images to the model (vision models only)</span><button class="tg" id="cVis" role="switch"><i></i></button></div>
   <p class="pnote">Off: text in pictures is read with OCR and works with any model. On: the picture itself is sent, which needs a vision model such as llava or qwen2.5vl (Ollama), or a vision model on Gemini, Groq or OpenRouter. Puter and On-device still use OCR text.</p>
-  <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap"><button class="bt" id="bX">Export chat</button><button class="bt d" id="bC">Clear all chats</button></div>
+  <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap"><a class="bt" href="commands.html" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">Commands</a><button class="bt" id="bX">Export chat</button><button class="bt d" id="bC">Clear all chats</button></div>
 </aside>
 <aside id="cv" class="card hide"><div class="cvh"><span id="cvB" class="fb"></span><input id="cvT" placeholder="filename.ext" spellcheck="false"><div class="cvb"><button class="bt" id="cvC">Copy</button><button class="bt" id="cvD">Download</button><button class="ib" id="cvX" aria-label="Close canvas">✕</button></div></div>
 <div id="cvF" class="cvf2"></div>
@@ -317,7 +318,7 @@ async function ask(){const c=chat(),a={role:'assistant',content:'',t0:Date.now()
   a.wb=!!S.cfg.web;if(a.wb){const t=Date.now();try{a.web=await webCtx(c.msgs[c.msgs.length-2].content.slice(0,200))}catch(e){a.web=[];a.webErr=e.name==='TimeoutError'?'Search timed out':'Couldn\'t reach Wikipedia ('+(e.message||e.name)+')'}a.ev.web=Date.now()-t}
   const cm=ctxMsgs(c.msgs.slice(0,-1));if(a.web&&a.web.length){const lu=cm.slice().reverse().find(x=>x.role==='user');if(lu)lu.content+='\n\n[Web results from Wikipedia. Use them if relevant and mention the article title]\n'+a.web.map(x=>'- '+x.t+': '+x.x).join('\n')}
   const o={temperature:+S.cfg.temp||0.7};if(S.cfg.pred)o.num_predict=+S.cfg.pred;if(S.cfg.ctx)o.num_ctx=+S.cfg.ctx;
-  try{if(S.cfg.prov==='puter')await puterStream(a,cm);else if(S.cfg.prov==='webllm')await wlStream(a,cm);else if(S.cfg.prov!=='ollama')await oaiStream(a,cm);else{const r=await fetch(S.cfg.url.replace(/\/$/,'')+'/api/chat',{method:'POST',signal:AC.signal,body:JSON.stringify({model:S.cfg.model,messages:cm.map(({imgs,...m})=>imgs?Object.assign(m,{images:imgs.map(d=>d.split(',')[1])}):m),stream:true,think:!!S.cfg.think,keep_alive:'30m',options:o})});
+  try{if(S.cfg.prov==='puter')await puterStream(a,cm);else if(S.cfg.prov==='webllm')await wlStream(a,cm);else if(S.cfg.prov==='rotate')await rotStream(a,cm);else if(S.cfg.prov!=='ollama')await oaiStream(a,cm);else{const r=await fetch(S.cfg.url.replace(/\/$/,'')+'/api/chat',{method:'POST',signal:AC.signal,body:JSON.stringify({model:S.cfg.model,messages:cm.map(({imgs,...m})=>imgs?Object.assign(m,{images:imgs.map(d=>d.split(',')[1])}):m),stream:true,think:!!S.cfg.think,keep_alive:'30m',options:o})});
     if(!r.ok)throw new Error((await r.text()).slice(0,200)||('HTTP '+r.status));
     const rd=r.body.getReader(),dc=new TextDecoder();let buf='';
     for(;;){const x=await rd.read();if(x.done)break;buf+=dc.decode(x.value,{stream:true});const ls2=buf.split('\n');buf=ls2.pop();
@@ -345,7 +346,7 @@ const SK=['dark','oled','light','warm'],TC={dark:'#0c0d10',oled:'#000',light:'#f
 function skin(s){document.documentElement.setAttribute('data-skin',s);ls('omni_skin',s);$('meta[name=theme-color]').setAttribute('content',TC[s])}
 const pane=(id,on)=>$(id).classList.toggle('hide',on===undefined?!$(id).classList.contains('hide'):!on);
 function loadCfg(){$('#cVis').classList.toggle('on',!!S.cfg.vision);$('#cUrl').value=S.cfg.url;$('#cSys').value=S.cfg.sys;$('#cTmp').value=S.cfg.temp;$('#cPrd').value=S.cfg.pred;$('#cCtx').value=S.cfg.ctx;setThink(S.cfg.think,true);$('#cPm').value=S.cfg.pmodel||'';setProv(S.cfg.prov,true);fillModels()}
-function readCfg(){const c=S.cfg,u=$('#cUrl').value.trim()||DEF.url;const ch=u!==c.url;c.url=u;c.model=$('#cMod').value||c.model;c.sys=$('#cSys').value;c.temp=$('#cTmp').value||.7;c.pred=$('#cPrd').value;c.ctx=$('#cCtx').value;c.pmodel=$('#cPm').value.trim();c.pm=c.pm||{};c.pk=c.pk||{};if(!['ollama','puter','webllm'].includes(c.prov)){c.pm[c.prov]=$('#oaM').value.trim();c.pk[c.prov]=$('#oaK').value.trim();if(c.prov==='custom')c.cu=$('#oaU').value.trim()}save();if(ch||c.prov!=='ollama')ping()}
+function readCfg(){const c=S.cfg,u=$('#cUrl').value.trim()||DEF.url;const ch=u!==c.url;c.url=u;c.model=$('#cMod').value||c.model;c.sys=$('#cSys').value;c.temp=$('#cTmp').value||.7;c.pred=$('#cPrd').value;c.ctx=$('#cCtx').value;c.pmodel=$('#cPm').value.trim();c.pm=c.pm||{};c.pk=c.pk||{};if(!['ollama','puter','webllm','rotate'].includes(c.prov)){c.pm[c.prov]=$('#oaM').value.trim();c.pk[c.prov]=$('#oaK').value.trim();if(c.prov==='custom')c.cu=$('#oaU').value.trim()}save();if(ch||c.prov!=='ollama')ping()}
 $('#set').addEventListener('input',readCfg);$('#cMod').addEventListener('change',()=>{readCfg();ping()});
 function setThink(v,quiet){S.cfg.think=!!v;$('#cThk').classList.toggle('on',!!v);$('#tk').classList.toggle('on',!!v);$('#tk').setAttribute('aria-pressed',!!v);save();if(!quiet)toast('ok',v?'Thinking on':'Thinking off',v?'Better reasoning, slower replies':'Fast replies')}
 $('#cVis').onclick=()=>{S.cfg.vision=!S.cfg.vision;$('#cVis').classList.toggle('on',S.cfg.vision);save();toast('ok',S.cfg.vision?'Image mode: model sees pictures':'Image mode: OCR text',S.cfg.vision?'Needs a vision model':'Works with any model')};$('#cThk').onclick=()=>setThink(!S.cfg.think);$('#tk').onclick=()=>setThink(!S.cfg.think);
@@ -441,6 +442,10 @@ const PV={ollama:{n:'Ollama'},webllm:{n:'On-device'},puter:{n:'Puter AI'},
   openrouter:{n:'OpenRouter',url:'https://openrouter.ai/api/v1',m:'',key:'req',free:/:free$/,note:'Needs a free OpenRouter key. Pick a model ending in :free.'},
   groq:{n:'Groq',url:'https://api.groq.com/openai/v1',m:'openai/gpt-oss-120b',key:'req',note:'Needs a free Groq key (console.groq.com).'},
   gemini:{n:'Google Gemini',url:'https://generativelanguage.googleapis.com/v1beta/openai',m:'gemini-flash-latest',key:'req',note:'Needs a free Google AI Studio key (aistudio.google.com).'},
+  rotate:{n:'Auto-rotate',m:'rotating',note:''},
+  cerebras:{n:'Cerebras',url:'https://api.cerebras.ai/v1',m:'',key:'req',note:'Needs a free Cerebras key (cloud.cerebras.ai). Pick a model from the list.'},
+  mistral:{n:'Mistral',url:'https://api.mistral.ai/v1',m:'mistral-small-latest',key:'req',note:'Needs a free Mistral key (console.mistral.ai, free plan).'},
+  hf:{n:'Hugging Face',url:'https://router.huggingface.co/v1',m:'',key:'req',note:'Needs a free Hugging Face token (huggingface.co/settings/tokens). Pick a model from the list.'},
   custom:{n:'Custom endpoint',url:'',m:'',key:'opt',note:'Any OpenAI-compatible server, for example LM Studio, vLLM or another Ollama (http://host:11434/v1).'}};
 function isCl(p){return !!p&&p!=='ollama'&&p!=='webllm'}
 function pName(p){return(PV[p]||{}).n||p}
@@ -449,9 +454,9 @@ function heroTxt(){const p=S.cfg.prov;return isCl(p)?'Cloud mode: replies come f
 const noImg=cm=>cm.map(({imgs,...m})=>m);
 const oaMsgs=cm=>withSys(cm).map(({imgs,...m})=>imgs?Object.assign(m,{content:[{type:'text',text:m.content}].concat(imgs.map(u=>({type:'image_url',image_url:{url:u}})))}):m);
 const withSys=cm=>(cm.some(x=>x.role==='system')?[]:[{role:'system',content:S.cfg.sys.trim()||SYS_DEFAULT}]).concat(cm);
-const oaBase=()=>((S.cfg.prov==='custom'?S.cfg.cu:PV[S.cfg.prov].url)||'').replace(/\/$/,'');
+const oaBase=(v=S.cfg.prov)=>((v==='custom'?S.cfg.cu:PV[v].url)||'').replace(/\/$/,'');
 async function oaModels(v){const P=PV[v],b=(v==='custom'?S.cfg.cu:P.url)||'',k=(S.cfg.pk||{})[v];if(!b)return;try{const r=await fetch(b.replace(/\/$/,'')+'/models',{headers:k?{Authorization:'Bearer '+k}:{}}),j=await r.json();let l=(j.data||j.models||[]).map(x=>typeof x==='string'?x:x.id||x.name).filter(Boolean);if(P.free)l=l.filter(x=>P.free.test(x));if(S.cfg.prov===v)$('#oal').innerHTML=l.slice(0,300).map(x=>'<option value="'+esc(x)+'">').join('')}catch(e){}}
-async function oaiStream(a,cm){const v=S.cfg.prov,P=PV[v],base=oaBase(),key=((S.cfg.pk||{})[v]||'').trim(),model=((S.cfg.pm||{})[v]||P.m||'').trim();
+async function oaiStream(a,cm,ov){const v=ov?ov.v:S.cfg.prov,P=PV[v],base=oaBase(v),key=((S.cfg.pk||{})[v]||'').trim(),model=((ov&&ov.model)||(S.cfg.pm||{})[v]||P.m||'').trim();
   if(!base)throw new Error('Add the API address in Settings.');if(!model)throw new Error('Pick a model in Settings.');if(P.key==='req'&&!key)throw new Error(P.n+' needs an API key. Add it in Settings.');
   const body={model,messages:oaMsgs(cm),stream:true};body.max_tokens=+S.cfg.pred||4096;let r;
   try{r=await fetch(base+'/chat/completions',{method:'POST',signal:AC.signal,headers:Object.assign({'Content-Type':'application/json'},key?{Authorization:'Bearer '+key}:{}),body:JSON.stringify(body)})}
@@ -465,6 +470,23 @@ async function oaiStream(a,cm){const v=S.cfg.prov,P=PV[v],base=oaBase(),key=((S.
         if(dl){const rs=dl.reasoning_content||dl.reasoning;if(rs){a.th=(a.th||'')+rs;a.n++}if(dl.content){a.content+=dl.content;a.n++}}if(c&&c.finish_reason&&c.finish_reason!=='stop')a.cut=c.finish_reason}
       mark(a);paintLast()}}
   if(AC.signal.aborted)a.stop=true;a.tok=a.n;a.tps=(a.n/(Math.max(1,Date.now()-a.t0-(a.ev.first||0))/1000)).toFixed(1)}
+/* auto-rotate free models */
+const FL={};
+async function freeList(v){if(FL[v])return FL[v];const P=PV[v],k=((S.cfg.pk||{})[v]||'').trim();try{const r=await fetch(P.url.replace(/\/$/,'')+'/models',{headers:k?{Authorization:'Bearer '+k}:{},signal:AbortSignal.timeout(6000)}),j=await r.json();let l=(j.data||j.models||[]).map(x=>typeof x==='string'?x:x.id||x.name).filter(Boolean);if(P.free)l=l.filter(x=>P.free.test(x));return FL[v]=l.slice(0,40)}catch(e){return[]}}
+async function rotPool(){const out=[];
+  for(const v of ['kilo','llm7','openrouter','groq','gemini','cerebras','mistral','hf','poll']){const P=PV[v],k=((S.cfg.pk||{})[v]||'').trim();if(P.key==='req'&&!k)continue;
+    const own=((S.cfg.pm||{})[v]||'').trim();let ms=[];
+    if(own&&v!=='kilo')ms=[own];else if(v==='kilo'||v==='openrouter')ms=(await freeList(v)).slice(0,v==='kilo'?3:4);else if(P.m)ms=[P.m];else ms=(await freeList(v)).slice(0,1);
+    if(!ms.length&&P.m)ms=[P.m];
+    ms.forEach(m=>out.push({v,model:m,slow:v==='poll'}))}
+  return out}
+async function rotStream(a,cm){const pool=await rotPool();if(!pool.length)throw new Error('No free models found. Check your internet connection.');
+  const fast=pool.filter(x=>!x.slow),slow=pool.filter(x=>x.slow),st=(+(lg('omni_rot')||0))%Math.max(1,fast.length);ls('omni_rot',String(st+1));
+  const order=fast.slice(st).concat(fast.slice(0,st),slow),fails=[],w=a.ev.web;
+  for(const c of order){a.prov=c.v;a.model=c.model;a.content='';a.th='';a.n=0;a.cut=undefined;a.ev={};if(w!==undefined)a.ev.web=w;
+    try{await oaiStream(a,cm,c);if(!a.content&&!a.th&&!AC.signal.aborted)throw new Error('Empty reply');return}
+    catch(e){if(AC.signal.aborted||a.content)throw e;fails.push(pName(c.v)+' · '+c.model+': '+String(e.message||'failed').slice(0,80));toast('ok','Switching model',pName(c.v)+' did not answer, trying the next')}}
+  throw new Error('Every free model failed. Last errors: '+fails.slice(-3).join(' | '))}
 /* on-device models (WebLLM, WebGPU) */
 let WLmod=null,WL=null,WLm='';
 const WLR=/(SmolLM2-(360M|1\.7B)|Qwen2\.5-(0\.5B|1\.5B|3B)|Qwen3-(0\.6B|1\.7B|4B)|Llama-3\.2-(1B|3B)|gemma-2-2b|Phi-3\.5-mini).*q4f16_1-MLC$/;
@@ -501,13 +523,14 @@ async function puterStream(a,cm){await puterLoad();
     a.tok=a.n;a.tps=(a.n/(Math.max(1,Date.now()-a.t0-(a.ev.first||0))/1000)).toFixed(1)}
   catch(e){if(AC.signal.aborted)throw Object.assign(new Error('aborted'),{name:'AbortError'});const f=e&&e.error&&typeof e.error==='object'?e.error:(e||{}),c=f.code;
     throw new Error(c==='auth_canceled'||f.status===401?'Sign in to Puter to use cloud AI, then retry.':c==='insufficient_funds'?'Your Puter account is out of funds.':c==='subscription_required'?'This model needs a paid Puter plan.':(f.message||String(e))+(c?' ('+c+')':''))}}
-function setProv(v,quiet){if(!PV[v])v='ollama';S.cfg.prov=v;const P=PV[v],oa=!['ollama','puter','webllm'].includes(v);$('#cProv').value=v;
-  $('#gOl').classList.toggle('hide',v!=='ollama');$('#gPu').classList.toggle('hide',v!=='puter');$('#gWl').classList.toggle('hide',v!=='webllm');$('#gOa').classList.toggle('hide',!oa);
+function setProv(v,quiet){if(!PV[v])v='ollama';S.cfg.prov=v;const P=PV[v],oa=!['ollama','puter','webllm','rotate'].includes(v);$('#cProv').value=v;
+  $('#gOl').classList.toggle('hide',v!=='ollama');$('#gPu').classList.toggle('hide',v!=='puter');$('#gWl').classList.toggle('hide',v!=='webllm');$('#gOa').classList.toggle('hide',!oa);$('#gRo').classList.toggle('hide',v!=='rotate');
   if(oa){$('#oaNote').textContent=P.note||'';$('#oaM').value=(S.cfg.pm||{})[v]||P.m||'';$('#oaK').value=(S.cfg.pk||{})[v]||'';$('#oaKw').classList.toggle('hide',!P.key);$('#oaUw').classList.toggle('hide',v!=='custom');$('#oaU').value=S.cfg.cu||'';$('#oaKl').textContent=P.key==='req'?'API key (required)':'API key (optional)';$('#oal').innerHTML=''}
   if(v==='webllm')$('#wlM').innerHTML='<option>'+esc((S.cfg.pm||{}).webllm||'Choose a model')+'</option>';
   $('#hn').textContent=v==='ollama'?'Runs on your own machine.':v==='webllm'?'On-device in your browser.':'Cloud mode ('+pName(v)+').';$('#cSys').placeholder=v==='ollama'?'Uses the prompt built into asax-omni-i':'Blank = the built-in OMNI-I prompt';save();
   if(quiet)return;ping();
   if(v==='puter'){toast('ok','Puter AI on','Cloud: your messages leave this machine');puterLoad().then(()=>{try{if(!puter.auth.isSignedIn())puter.auth.signIn()}catch(e){}return fillPm()}).catch(e=>toast('err','Puter unavailable',e.message))}
+  else if(v==='rotate'){toast('ok','Auto-rotate on','Cycles through free models, skips any that fail')}
   else if(oa){toast('ok',P.n,P.key==='req'?'Needs a key. Your messages leave this machine':'No sign-in. Your messages leave this machine');oaModels(v)}
   else if(v==='webllm'){toast('ok','On-device mode','Private. First use downloads a model');wlFill()}
   else toast('ok','Local mode','Using Ollama on this machine');
