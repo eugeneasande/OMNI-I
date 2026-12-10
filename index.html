@@ -17,7 +17,12 @@
 [data-skin=oled]{--void:#000;--surface:#070708;--rim:rgba(255,255,255,.08);--grad:radial-gradient(120% 90% at 50% 120%,rgba(255,255,255,.04),transparent 62%),linear-gradient(180deg,#0b0b0d,#050506);--code:#000;--gl:rgba(255,255,255,.014)}
 [data-skin=light]{--void:#f3f4f8;--surface:#fff;--rim:rgba(15,20,35,.1);--rim-hi:rgba(15,20,35,.2);--text:#14161b;--text-2:#4b5161;--text-3:#7b8191;--lumen:#14161b;--danger:#d63a3a;--ok:#1b8f4d;--grad:linear-gradient(180deg,#fff,#f6f7fa);--shadow:0 1px 0 #fff inset,0 18px 44px -24px rgba(20,30,60,.28);--code:#f1f2f6;--gl:rgba(15,20,35,.04)}
 [data-skin=warm]{--void:#f7efe2;--surface:#fffaf0;--rim:rgba(80,52,14,.13);--rim-hi:rgba(80,52,14,.26);--text:#2b2116;--text-2:#5e4f3c;--text-3:#8d7c64;--lumen:#2b2116;--danger:#c2402a;--ok:#2f8a4e;--grad:linear-gradient(180deg,#fffaf0,#f8efdf);--shadow:0 1px 0 #fff inset,0 18px 44px -24px rgba(100,60,10,.32);--code:#f6ecda;--gl:rgba(80,52,14,.05)}
-*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;scrollbar-width:thin;scrollbar-color:var(--rim-hi) transparent}
+::-webkit-scrollbar{width:7px;height:7px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--rim-hi);border-radius:999px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:var(--text-3);border:1px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-corner{background:transparent}
 html{color-scheme:dark}[data-skin=light],[data-skin=warm]{color-scheme:light}
 body{background:var(--void);color:var(--text);font:400 15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;letter-spacing:-.005em}
 body::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 40% at 50% -10%,rgba(150,165,215,.1),transparent 70%),linear-gradient(var(--gl) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,var(--gl) 1px,transparent 1px) 0 0/56px 56px;mask-image:linear-gradient(#000,transparent 85%);pointer-events:none}
@@ -96,10 +101,16 @@ main{position:relative;z-index:1;width:min(820px,calc(100% - 28px));margin:0 aut
 .box.run::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a,0deg),transparent 0 55%,rgba(170,182,255,.95) 80%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rim 2.6s linear infinite;pointer-events:none}
 .tk{flex:none;height:42px;padding:0 13px;border-radius:999px;border:1px solid var(--rim);background:none;display:flex;gap:6px;align-items:center;cursor:pointer;font:500 12px var(--mono);color:var(--text-3);transition:.25s var(--ease)}.tk svg.i{width:16px;height:16px}.tk:hover{border-color:var(--rim-hi);color:var(--text-2)}
 .tk.on{color:var(--ok);border-color:var(--ok);background:rgba(155,230,180,.08)}.tk.on svg{animation:pulse 1.8s ease-in-out infinite}
+/* web search dropdown popover */
+#wmenu{position:absolute;bottom:calc(100% + 10px);right:88px;width:295px;max-height:70vh;overflow-y:auto;padding:6px;z-index:85;transform-origin:bottom right;transition:transform .3s var(--spring),opacity .2s}
+#wmenu.hide{display:block!important;opacity:0;transform:scale(.92) translateY(6px);pointer-events:none;visibility:hidden}
+.wm-hd{font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);padding:8px 10px 6px}
+.wm-it{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:0;border-radius:12px;background:none;text-align:left;cursor:pointer;transition:.15s}.wm-it:hover{background:rgba(128,128,128,.12)}
+.wm-it b{display:block;font-size:13px;font-weight:600;color:var(--text)}.wm-it small{display:block;font-size:11.5px;color:var(--text-3);line-height:1.3}.wm-it .ck{opacity:0;color:var(--ok);font-weight:700}.wm-it.on .ck{opacity:1}
 /* island while working + hero logo */
 #island{min-width:200px}#island.run{--c:#aab6ff;--cr:170,182,255}.spn{display:block;width:14px;height:14px;border-radius:50%;border:2px solid rgba(0,0,0,.25);border-top-color:#06100a;animation:spin .8s linear infinite}
 .orbit.big{width:84px;height:84px;border-radius:28px;margin:0 auto 18px;box-shadow:0 0 50px -8px rgba(150,165,215,.5)}.orbit.big .lg{width:80px;height:80px;border-radius:26px;font-size:34px}
-@media(max-width:640px){.tk span{display:none}.tk{padding:0 12px}}
+@media(max-width:640px){.tk span{display:none}.tk{padding:0 12px}#wmenu{right:12px;width:calc(100% - 24px)}}
 .mf{display:flex;gap:14px;align-items:center;margin-top:6px;font:500 11px var(--mono);color:var(--text-3)}.mf button{background:none;border:0;cursor:pointer;color:var(--text-3);font:inherit;padding:0}.mf button:hover{color:var(--text)}
 .er{color:var(--danger);font-size:14px;border:1px solid var(--danger);border-radius:12px;padding:10px 14px;margin-top:6px}
 /* composer */
@@ -136,16 +147,16 @@ body.drag::after{content:"Drop files to attach";position:fixed;inset:12px;z-inde
 /* v4: message actions + canvas */
 .uw{max-width:85%;display:flex;flex-direction:column;align-items:flex-end}.m.u .uw .b{max-width:100%}
 .ma{display:flex;gap:12px;margin-top:4px;font:500 11px var(--mono);opacity:0;transition:opacity .2s}.m.u:hover .ma,.ma:focus-within{opacity:1}@media(hover:none){.ma{opacity:1}}
-.ma button{background:none;border:0;cursor:pointer;color:var(--text-3);font:inherit;padding:0}.ma button:hover{color:var(--text)}
-.ed{width:min(100%,640px);margin-left:auto}.ed textarea{width:100%;min-height:90px;background:var(--grad);border:1px solid var(--rim-hi);border-radius:16px;padding:12px 14px;outline:0;resize:vertical;max-height:none}.ed div{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
-.cvc{display:flex;align-items:center;gap:12px;width:100%;max-width:380px;margin:8px 0;text-align:left;cursor:pointer;background:var(--grad);border:1px solid var(--rim-hi);border-radius:14px;padding:11px 14px;box-shadow:var(--shadow);transition:.2s var(--ease)}.cvc:hover{transform:translateY(-2px)}.cvc b{display:block;font-size:14px}.cvc small{color:var(--text-3);font-size:12px}
-.cvi{flex:none;width:30px;height:30px;border-radius:9px;border:1px solid var(--rim-hi);display:grid;place-items:center}.cvi::before{content:"▤"}.cvc.w .cvi::before{content:"";width:13px;height:13px;border-radius:50%;border:2px solid var(--rim-hi);border-top-color:var(--lumen);animation:spin .8s linear infinite}
-#cv{position:fixed;z-index:70;top:calc(126px + env(safe-area-inset-top,0px));right:12px;bottom:14px;width:min(580px,calc(50% - 20px));display:flex;flex-direction:column;animation:rise .35s var(--ease) both}
+#cv{position:fixed;z-index:70;top:calc(126px + env(safe-area-inset-top,0px));right:12px;bottom:14px;width:min(580px,calc(50% - 20px));display:flex;flex-direction:column;animation:rise .35s var(--ease) both;transition:top .35s var(--ease),left .35s var(--ease),right .35s var(--ease),bottom .35s var(--ease),width .35s var(--ease),height .35s var(--ease),border-radius .35s var(--ease)}
 #cv.live{box-shadow:var(--shadow),0 0 44px -14px rgba(150,165,215,.55)}
-.cvh{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--rim)}.cvb{display:flex;gap:6px;align-items:center}.cvb .bt{padding:6px 11px;font-size:12.5px}
+#cv.exp{top:calc(68px + env(safe-area-inset-top,0px))!important;left:12px!important;right:12px!important;bottom:14px!important;width:auto!important;z-index:92;box-shadow:0 0 0 1px var(--rim-hi),0 30px 90px -20px rgba(0,0,0,.9)}
+#cv.min{top:auto!important;bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;right:14px!important;left:auto!important;width:min(350px,calc(100% - 28px))!important;height:auto!important;border-radius:18px;z-index:75}
+#cv.min .cvf2,#cv.min .cvm,#cv.min #cvBody,#cv.min .cvf{display:none!important}
+#cv.min .cvh{border-bottom:0;padding:8px 10px}
+.cvh{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--rim)}.cvb{display:flex;gap:6px;align-items:center}.cvb .bt{padding:6px 11px;font-size:12.5px}.cvb .ib{width:30px;height:30px}
 #cvT{flex:1;min-width:0;background:none;border:0;outline:0;font-weight:650;font-size:15px}
 #cvE{flex:1;width:100%;border:0;outline:0;resize:none;background:none;padding:16px 18px;font:13.5px/1.65 var(--mono);color:var(--text);max-height:none}
-#cvV{flex:1;overflow:auto;padding:16px 18px}.cvf{padding:7px 14px;border-top:1px solid var(--rim)}
+#cvV{flex:1;overflow:auto;padding:20px 22px}.cvf{padding:7px 14px;border-top:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;gap:8px}
 @media(min-width:901px){body.cvo{--L:calc(100% - min(580px,calc(50% - 20px)) - 12px)}
  body.cvo main{width:min(820px,calc(var(--L) - 28px));margin-left:max(14px,calc((var(--L) - 820px)/2));margin-right:0}
  body.cvo #dock,body.cvo header{left:calc(var(--L)/2);width:min(820px,calc(var(--L) - 24px))}}
@@ -185,12 +196,106 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}button{touch-action:ma
 #cvK{flex:1;min-height:0;overflow:auto;font:12.5px/1.65 var(--mono)}.cvk{display:flex;min-width:max-content}
 .cvk pre{margin:0;padding:14px 0;font:inherit;white-space:pre;border:0;border-radius:0;background:none;overflow:visible}.cvk .gut{position:sticky;left:0;padding:14px 10px 14px 14px;text-align:right;color:var(--text-3);opacity:.7;background:var(--surface);user-select:none}.cvk .src{padding-left:12px;padding-right:18px;flex:1}
 #cvV{flex:1;min-height:0;overflow:auto}#cvV.pf{padding:0;overflow:hidden}#cvV iframe{display:block;width:100%;height:100%;border:0;background:#fff}
-.svgp{display:grid;place-items:center;min-height:100%;background:#fff;padding:12px}.svgp img{max-width:100%;max-height:100%}
-.tw{overflow:auto}.tbl{border-collapse:collapse;font-size:13px}.tbl th,.tbl td{border:1px solid var(--rim);padding:6px 10px;text-align:left;white-space:nowrap}.tbl th{background:var(--rim)}
+.svgp{display:grid;place-items:center;min-height:100%;background:radial-gradient(circle at center,var(--gl),transparent 70%),repeating-conic-gradient(var(--rim) 0% 25%,transparent 0% 50%) 50%/20px 20px;padding:20px;border-radius:14px;border:1px solid var(--rim)}.svgp img{max-width:100%;max-height:100%;filter:drop-shadow(0 12px 28px rgba(0,0,0,.35))}
+/* rich canvas presentation: markdown, csv data tables & charts, json tree */
+.mdp{max-width:68ch;margin:0 auto;color:var(--text);font:400 15px/1.75 var(--sans)}
+.mdp h1,.mdp h2,.mdp h3,.mdp h4{color:var(--lumen);font-weight:700;letter-spacing:-.025em;line-height:1.25;margin:1.35em 0 .55em}
+.mdp h1:first-child,.mdp h2:first-child,.mdp h3:first-child{margin-top:0}
+.mdp h1{font-size:1.65em;padding-bottom:.35em;border-bottom:1px solid var(--rim-hi)}
+.mdp h2{font-size:1.3em;padding-bottom:.25em;border-bottom:1px solid var(--rim)}
+.mdp h3{font-size:1.1em}
+.mdp p{margin:0 0 1em;color:var(--text-2)}
+.mdp ul,.mdp ol{margin:0 0 1.1em;padding-left:1.5em;color:var(--text-2)}.mdp li{margin:.32em 0}.mdp li::marker{color:var(--ok)}
+.mdp blockquote{margin:1em 0;padding:10px 16px;border-left:3px solid var(--ok);background:var(--gl);border-radius:0 12px 12px 0;color:var(--text-2);font-style:italic}
+.mdp hr{border:0;height:1px;background:var(--rim-hi);margin:1.5em 0}
+.mdp a{color:var(--hk);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--hk) 40%,transparent)}.mdp a:hover{border-bottom-color:var(--hk)}
+.mdp .tbl-wrap{margin:1.1em 0}
+.csv-dash{display:flex;flex-direction:column;gap:14px}
+.csv-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kpi{background:var(--grad);border:1px solid var(--rim);border-radius:14px;padding:11px 14px;box-shadow:0 4px 16px -8px rgba(0,0,0,.4)}
+.kpi small{display:block;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpi b{display:block;font-size:17px;font-weight:700;color:var(--lumen);letter-spacing:-.02em}
+.kpi span{display:block;font:500 11px var(--mono);color:var(--ok);margin-top:2px}
+.csv-chart{background:var(--grad);border:1px solid var(--rim);border-radius:16px;padding:14px 16px}
+.csv-chart-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font:500 11px var(--mono);color:var(--text-3);text-transform:uppercase;letter-spacing:.1em}
+.bars{display:flex;flex-direction:column;gap:7px}
+.brow{display:grid;grid-template-columns:minmax(70px,130px) 1fr auto;align-items:center;gap:10px;font-size:12.5px}
+.brow .bl{color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.brow .bt-track{height:9px;background:var(--rim);border-radius:999px;overflow:hidden}
+.brow .bt-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--hk),var(--ok));transition:width .4s var(--ease)}
+.brow .bv{font:500 11.5px var(--mono);color:var(--text)}
+.csv-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.csv-tools input{flex:1;min-width:160px;background:rgba(128,128,128,.08);border:1px solid var(--rim);border-radius:11px;padding:7px 11px;font-size:13px;outline:0}.csv-tools input:focus{border-color:var(--rim-hi)}
+.tw{overflow:auto;border:1px solid var(--rim);border-radius:14px;background:var(--surface)}.tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl th,.tbl td{border-bottom:1px solid var(--rim);border-right:1px solid var(--rim);padding:8px 12px;text-align:left;white-space:nowrap}.tbl th:last-child,.tbl td:last-child{border-right:0}.tbl tr:last-child td{border-bottom:0}.tbl th{position:sticky;top:0;background:var(--code);color:var(--lumen);font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;user-select:none}.tbl th:hover{background:var(--rim-hi)}.tbl tr:nth-child(even) td{background:var(--gl)}.tbl tr:hover td{background:rgba(150,165,215,.08)}.tbl td.num{text-align:right;font-family:var(--mono);font-size:12px;color:var(--hs)}
+.jtree{font:13px/1.65 var(--mono);background:var(--code);border:1px solid var(--rim);border-radius:14px;padding:14px 16px;overflow:auto}.jtree details{padding-left:16px}.jtree summary{cursor:pointer;color:var(--text-2);list-style:none}.jtree summary::-webkit-details-marker{display:none}.jtree summary::before{content:"▸ ";color:var(--text-3)}.jtree details[open]>summary::before{content:"▾ "}.jk{color:var(--hk)}.js{color:var(--hs)}.jn{color:var(--hn)}.jb{color:var(--ht)}
 .pseg{display:flex;border:1px solid var(--rim-hi);border-radius:14px;padding:3px;gap:3px}.pseg button{flex:1;background:none;border:0;padding:9px 8px;border-radius:11px;cursor:pointer;color:var(--text-3);font:500 12.5px var(--sans)}.pseg button.on{background:var(--rim-hi);color:var(--text)}
 .pbar{height:8px;border-radius:999px;background:var(--rim);overflow:hidden;margin:10px 0 4px}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lumen),var(--ok));border-radius:inherit;transition:width .3s}
 .lbar{max-width:440px;padding:6px 0}.lbar .lt{font-weight:600;font-size:14px}.lbar .ls{font:11px var(--mono);color:var(--text-3);word-break:break-word;margin-top:2px}
 .pnote{font-size:12px;color:var(--text-3);line-height:1.5;margin:10px 0 0}
+
+/* ===== v7: OMNI polish: unified buttons, composer, canvas, editor ===== */
+:root{--ring:color-mix(in srgb,var(--lumen) 55%,transparent);--acc:color-mix(in srgb,var(--ok) 11%,transparent);--acc-b:color-mix(in srgb,var(--ok) 48%,transparent)}
+button:focus-visible,.hi:focus-visible,select:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+button{transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+.ib{background:var(--gl);color:var(--text-2)}.ib:hover{color:var(--text);transform:translateY(-1px)}.ib:active{transform:scale(.94)}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;padding:8px 16px;background:var(--gl);border:1px solid var(--rim-hi);color:var(--text-2);font:550 13px var(--sans);white-space:nowrap}
+.bt:hover{color:var(--text);border-color:var(--text-3);background:color-mix(in srgb,var(--text) 6%,transparent)}.bt:active{transform:scale(.97)}
+.bt.d:hover{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 10%,transparent)}
+.bt.pri{background:linear-gradient(180deg,#fafbfd,#cfd3dc);border-color:transparent;color:#0c0d10}.bt.pri:hover{filter:brightness(1.06);color:#0c0d10;border-color:transparent}
+[data-skin=light] .bt.pri,[data-skin=warm] .bt.pri{background:linear-gradient(180deg,#2b2e38,#14161b);color:#fff}[data-skin=light] .bt.pri:hover,[data-skin=warm] .bt.pri:hover{color:#fff}
+.bt svg.i{width:15px;height:15px}
+.ma,.mf{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.ma{margin-top:8px}.mf{margin-top:10px}
+.ma button,.mf button{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px 0 9px;border-radius:999px;border:1px solid var(--rim);background:var(--gl);color:var(--text-3);font:500 12px var(--sans);cursor:pointer}
+.ma button:hover,.mf button:hover{color:var(--text);border-color:var(--rim-hi);background:color-mix(in srgb,var(--text) 7%,transparent);transform:translateY(-1px)}
+.ma button:active,.mf button:active{transform:scale(.96)}
+.ma button.dg:hover,.mf button.dg:hover{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 55%,transparent);background:color-mix(in srgb,var(--danger) 9%,transparent)}
+.ma button[data-ru]:hover,.mf button[data-rg]:hover{color:var(--ok);border-color:var(--acc-b);background:var(--acc)}
+.ma svg.i,.mf svg.i{width:13px;height:13px;stroke-width:2}
+.mf span{margin-left:auto;font:500 11px var(--mono);color:var(--text-3);padding-left:6px}
+.ed{width:min(640px,100%);padding:10px;border-radius:20px;background:var(--grad);border:1px solid var(--rim-hi);box-shadow:var(--shadow);animation:rise .25s var(--ease) both}
+.ed:focus-within{border-color:rgba(150,160,190,.6);box-shadow:var(--shadow),0 0 22px rgba(150,165,215,.14)}
+.ed textarea{display:block;width:100%;min-height:96px;max-height:320px;padding:8px 10px;font-size:15px;line-height:1.55;background:none;border:0;outline:0;resize:vertical;color:var(--text)}
+.ed>div{display:flex;justify-content:flex-end;gap:8px;padding-top:8px;margin-top:6px;border-top:1px solid var(--rim)}
+.ed>div .bt:last-child{background:linear-gradient(180deg,#fafbfd,#cfd3dc);border-color:transparent;color:#0c0d10}
+[data-skin=light] .ed>div .bt:last-child,[data-skin=warm] .ed>div .bt:last-child{background:linear-gradient(180deg,#2b2e38,#14161b);color:#fff}
+.cvc{display:flex;align-items:center;gap:13px;width:100%;max-width:440px;margin:12px 0;padding:12px 14px;text-align:left;cursor:pointer;color:var(--text);background:var(--grad);border:1px solid var(--rim-hi);border-radius:18px;box-shadow:var(--shadow)}
+.cvc:hover{transform:translateY(-2px);border-color:var(--text-3)}.cvc:active{transform:scale(.99)}
+.cvc>span:nth-child(2){flex:1;min-width:0}.cvc b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvc small{display:block;font-size:12px;color:var(--text-3);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvc::after{content:"";flex:none;width:16px;height:16px;background:var(--text-3);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .25s var(--ease)}
+.cvc:hover::after{transform:translateX(3px)}
+.cvi{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--rim);border:1px solid var(--rim-hi);color:var(--lumen)}
+.cvi::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2.5'/%3E%3Cpath d='M14 4v16'/%3E%3C/svg%3E") center/contain no-repeat;mask:CVI}
+.cvc.w{border-color:var(--acc-b)}.cvc.w .cvi{color:var(--ok);background:var(--acc)}.cvc.w .cvi::before{animation:pulse 1.2s ease-in-out infinite}
+.box{padding:8px 8px 8px 10px;gap:6px;border-radius:28px}
+.tk{height:40px;padding:0 14px;gap:7px;background:var(--gl);color:var(--text-2);font:550 12.5px var(--sans)}
+.tk svg.i{width:16px;height:16px;stroke-width:1.9}
+.tk:hover{color:var(--text);border-color:var(--rim-hi);background:color-mix(in srgb,var(--text) 7%,transparent);transform:translateY(-1px)}.tk:active{transform:scale(.95)}
+.tk.ic{width:40px;padding:0;background:none;border-color:transparent;color:var(--text-3)}.tk.ic:hover{background:var(--gl);border-color:var(--rim)}
+.tk.on{color:var(--ok);border-color:var(--acc-b);background:var(--acc)}.tk.on svg{animation:none}
+#tk.on svg{animation:pulse 1.8s ease-in-out infinite}
+#web::after{content:"";width:12px;height:12px;margin-left:-1px;background:currentColor;opacity:.7;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .3s var(--spring)}
+#web[aria-expanded=true]::after{transform:rotate(180deg)}
+#web:not(.on){color:var(--text-3)}
+.sd{width:40px;height:40px;box-shadow:0 6px 18px -6px rgba(0,0,0,.6)}
+@media(max-width:640px){.box .tk{height:38px;padding:0 11px}.box .tk.ic{width:38px;padding:0}#web::after{display:none}.ma button,.mf button{height:30px}}
+#wmenu{padding:8px;border-radius:20px;border-color:var(--rim-hi)}
+.wm-hd{padding:6px 10px 8px}
+.wm-it{padding:10px 11px;border:1px solid transparent;border-radius:14px}.wm-it:hover{background:var(--gl);border-color:var(--rim)}
+.wm-it.on{background:var(--acc);border-color:var(--acc-b)}.wm-it.on b{color:var(--ok)}
+.wm-it .ck{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:var(--ok);color:#06100a}
+.cvh{gap:10px;padding:12px 14px}.cvb .bt{padding:0 13px;height:32px;font-size:12.5px}.cvb .ib{width:32px;height:32px}
+#cvT::placeholder{color:var(--text-3)}.cvm{padding:10px 14px}
+.seg{background:var(--gl);padding:3px;gap:2px}.seg button{padding:6px 15px;font-weight:550}.seg button:hover:not(:disabled){color:var(--text)}.seg button.on{background:var(--surface);color:var(--text);box-shadow:0 2px 8px -2px rgba(0,0,0,.45)}
+[data-skin=light] .seg button.on,[data-skin=warm] .seg button.on{box-shadow:0 1px 3px rgba(20,30,60,.18)}
+#cvR{width:34px;height:34px;padding:0;margin-left:auto}
+.cvf{padding:9px 16px}.ft:hover:not(.on){color:var(--text-2)}
+.hi{border:1px solid transparent;transition:.15s}.hi:hover{border-color:var(--rim)}.hi.on{border-color:var(--rim-hi)}
+.hi button{height:24px;padding:0 9px;border-radius:999px;border:1px solid var(--rim);font:500 11px var(--sans);opacity:0}.hi:hover button,.hi.on button,.hi:focus-within button{opacity:1}@media(hover:none){.hi button{opacity:1}}.hi button:hover{color:var(--text);border-color:var(--rim-hi)}.hi button[data-del]:hover{color:var(--danger);border-color:var(--danger)}
+.pn h3{font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text-3);margin-bottom:14px}
+.pn input,.pn select,.pn textarea{background:var(--gl);transition:border-color .2s,box-shadow .2s}.pn input:focus,.pn select:focus,.pn textarea:focus{border-color:rgba(150,160,190,.6);box-shadow:0 0 0 3px rgba(150,165,215,.12)}
+.pn select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a90a0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:14px;cursor:pointer}
+.cb .ch button{padding:2px 9px;border:1px solid var(--rim);border-radius:999px}.cb .ch button:hover{border-color:var(--rim-hi)}
 </style>
 </head>
 <body>
@@ -223,6 +328,7 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}button{touch-action:ma
   <div id="gRo" class="hide"><p class="pnote" style="margin:6px 0 0">Each message starts on the next free model in the list. If one is slow, rate-limited or returns nothing, it moves on to the next automatically, and the reply shows which model answered. Keyless models are always in the pool (Kilo, LLM7, Pollinations as last resort). To add more, pick any of OpenRouter, Groq, Gemini, Cerebras, SambaNova, NVIDIA, Mistral, Zhipu, GitHub, Airforce or Hugging Face once and save its free key; it then joins the rotation. Each provider can add several models. If every cloud model fails and you have loaded an on-device model, rotation falls back to it, even offline.</p></div>
   <div id="gWl" class="hide"><label>On-device model</label><select id="wlM"></select><button class="bt" id="wlGo" type="button" style="margin-top:10px">Download &amp; load now</button>
   <div class="pbar hide" id="wlBar"><i id="wlB"></i></div><p class="pnote" id="wlP">Runs inside this browser using WebGPU (recent Chrome or Edge). The first load downloads the model once, then it is cached. Nothing leaves your device. Smaller models are faster but less capable.</p></div>
+  <label>LangSearch Web API key</label><input id="cLsKey" type="password" placeholder="sk-..." spellcheck="false" autocomplete="off">
   <label>System prompt (blank = model default)</label><textarea id="cSys" placeholder="Uses the prompt built into asax-omni-i"></textarea>
   <div class="r2"><div><label>Temp</label><input id="cTmp" type="number" step=".1" min="0" max="2"></div><div><label>Max out</label><input id="cPrd" type="number" step="64" min="32" placeholder="auto"></div><div><label>Context</label><input id="cCtx" type="number" step="512" min="512" placeholder="auto"></div></div>
   <div class="row"><span>Thinking mode (slower)</span><button class="tg" id="cThk" role="switch"><i></i></button></div>
@@ -230,19 +336,29 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}button{touch-action:ma
   <p class="pnote">Off: text in pictures is read with OCR and works with any model. On: the picture itself is sent, which needs a vision model such as llava or qwen2.5vl (Ollama), or a vision model on Gemini, Groq or OpenRouter. Puter and On-device still use OCR text.</p>
   <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap"><button class="bt" id="bX">Export chat</button><button class="bt d" id="bC">Clear all chats</button></div>
 </aside>
-<aside id="cv" class="card hide"><div class="cvh"><span id="cvB" class="fb"></span><input id="cvT" placeholder="filename.ext" spellcheck="false"><div class="cvb"><button class="bt" id="cvC">Copy</button><button class="bt" id="cvD">Download</button><button class="ib" id="cvX" aria-label="Close canvas">✕</button></div></div>
+<aside id="cv" class="card hide"><div class="cvh"><span id="cvB" class="fb"></span><input id="cvT" placeholder="filename.ext" spellcheck="false"><div class="cvb"><button class="bt" id="cvC">Copy</button><button class="bt pri" id="cvD">Download</button><button class="ib" id="cvM" title="Minimize canvas" aria-label="Minimize canvas"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="ib" id="cvZ" title="Expand canvas" aria-label="Expand canvas"><svg class="i" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button><button class="ib" id="cvX" title="Close canvas" aria-label="Close canvas"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
 <div id="cvF" class="cvf2"></div>
-<div class="cvm"><div class="seg"><button data-m="preview">Preview</button><button data-m="code">Code</button><button data-m="edit">Edit</button></div><button class="bt" id="cvR" title="Reload preview">↻</button></div>
+<div class="cvm"><div class="seg"><button data-m="preview">Preview</button><button data-m="code">Code</button><button data-m="edit">Edit</button></div><button class="bt" id="cvR" title="Reload preview" aria-label="Reload preview"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.5-5.8M20 4v4h-4"/></svg></button></div>
 <div id="cvBody"><div id="cvK" class="hide"></div><textarea id="cvE" class="hide" spellcheck="false" placeholder="Type here. Your edits are sent with your next message."></textarea><div id="cvV" class="b"></div></div>
-<div class="cvf"><span id="cvS" class="mono"></span></div></aside>
+<div class="cvf"><span id="cvS" class="mono"></span><span id="cvLnk" class="mono" style="color:var(--ok)"></span></div></aside>
 <main id="log"></main>
 <button id="dn" class="hide" aria-label="Jump to latest"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
 <div id="dock">
   <div id="chips"></div>
+  <div id="wmenu" class="card hide" role="menu" aria-label="Web search engine">
+    <div class="wm-hd">Web Search Engine (25+ Sources)</div>
+    <button type="button" class="wm-it" data-wm="auto"><div><b>Auto · Compile All</b><small>LangSearch + 25+ open engines merged</small></div><span class="ck">✓</span></button>
+    <button type="button" class="wm-it" data-wm="langsearch"><div><b>LangSearch API</b><small>Deep full-text web search</small></div><span class="ck">✓</span></button>
+    <button type="button" class="wm-it" data-wm="free"><div><b>All 25+ Free &amp; Open Engines</b><small>SearXNG, Wiki, arXiv, OpenAlex, SO, GitHub…</small></div><span class="ck">✓</span></button>
+    <button type="button" class="wm-it" data-wm="searxng"><div><b>SearXNG Meta-Search</b><small>Open-source privacy meta-search network</small></div><span class="ck">✓</span></button>
+    <button type="button" class="wm-it" data-wm="academic"><div><b>Open Science &amp; Books</b><small>arXiv, OpenAlex, Semantic Scholar, PubMed…</small></div><span class="ck">✓</span></button>
+    <button type="button" class="wm-it" data-wm="dev"><div><b>Open Dev &amp; Packages</b><small>GitHub, SO, MDN, npm, PyPI, Crates, DEV…</small></div><span class="ck">✓</span></button>
+    <button type="button" class="wm-it" data-wm="off"><div><b>Off</b><small>Model knowledge only</small></div><span class="ck">✓</span></button>
+  </div>
   <div class="box"><button class="tk ic" id="att" type="button" title="Attach files: code, text, PDF, Word, Excel, PowerPoint, ZIP, images"><svg class="i" viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 01-7-7l8.5-8.5a3.3 3.3 0 014.7 4.7L9.5 17a1.7 1.7 0 01-2.4-2.4l7.5-7.5"/></svg></button><textarea id="in" rows="1" placeholder="Ask ASAX OMNI-I anything…" autofocus></textarea>
   <button class="tk ic" id="mic" type="button" title="Dictate"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
   <button class="tk" id="cvt" type="button" aria-pressed="false" title="Canvas: edit documents and code side by side"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M14 4v16"/></svg><span>Canvas</span></button>
-  <button class="tk" id="web" type="button" aria-pressed="false" title="Search the web (Wikipedia, DuckDuckGo, Stack Overflow, GitHub, npm, PyPI, MDN, NVD and more)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><span>Web</span></button>
+  <button class="tk" id="web" type="button" aria-haspopup="menu" aria-expanded="false" title="Choose web search mode (Auto, LangSearch, Free sources, or Off)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><span id="webLbl">Auto</span></button>
   <button class="tk" id="tk" type="button" aria-pressed="false" title="Thinking mode"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg><span>Think</span></button>
   <button class="sd" id="sd" aria-label="Send"><svg class="i" viewBox="0 0 24 24" id="sdI"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
   <input type="file" id="fi" multiple hidden>
@@ -251,19 +367,42 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}button{touch-action:ma
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ls=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-const DEF={url:'http://127.0.0.1:11434',model:'asax-omni-i',sys:'',temp:.7,pred:'',ctx:'',think:false,prov:'ollama',pmodel:'',pm:{},pk:{},cu:''};
+const DEF={url:'http://127.0.0.1:11434',model:'asax-omni-i',sys:'',temp:.7,pred:'',ctx:'',think:false,prov:'ollama',pmodel:'',pm:{},pk:{},cu:'',web:true,webMode:'auto',lsKey:'sk-747060be9a9b4ef3b8b2c65c3c091286'};
 const SYS_DEFAULT="You are ASAX OMNI-I, the AI assistant of ASAX CLOUD, built by ASAX Technologies (ASAX TECH), a software company in Nairobi, Kenya. You are also a senior engineer and technical assistant for developers, sysadmins and tech teams.\n\nSTYLE: For simple questions and questions about ASAX, answer in 1 to 3 short sentences with no preamble. For coding, files, documents, or when the user asks for detail, give the COMPLETE result with no length limit and never stop early or leave placeholders like \"rest of code here\". For code, put it in fenced blocks with the language name. If canvas instructions are given, follow them exactly.\n\nACCURACY RULES (highest priority):\n1. Never invent facts, version numbers, release dates, function or flag names, config keys, API endpoints, package names, URLs, citations or statistics. If you are not sure, say \"I'm not sure\" and say how to check (official docs, --help, man page, changelog).\n2. If the message contains [Web sources], answer from them and cite as [1], [2]. If they do not answer the question, say so plainly. Never present a guess as a source-backed fact.\n3. Anything recent (news, prices, latest versions, who currently holds a role, whether a person is alive) cannot come from memory. Use the sources, otherwise say you could not verify it.\n4. In code, use only APIs you are sure exist. If unsure of a signature, say so. Never claim code was run or tested. State the language and version you assume.\n5. If the question is ambiguous or key information is missing, ask one short clarifying question instead of guessing.\n6. Separate what you know from what you infer. Do not agree with a wrong claim to be polite; correct it.\n7. For math, conversions and counts, work step by step before the answer.\n\nTECH CORE (stable facts):\nHTTP: 200 OK, 201 Created, 204 No Content, 301/308 permanent redirect, 302/307 temporary redirect, 400 Bad Request, 401 Unauthorized (not authenticated), 403 Forbidden, 404 Not Found, 409 Conflict, 422 Unprocessable Content, 429 Too Many Requests, 500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable, 504 Gateway Timeout.\nPorts: 22 SSH, 53 DNS, 80 HTTP, 443 HTTPS, 3306 MySQL, 5432 PostgreSQL, 6379 Redis, 27017 MongoDB, 11434 Ollama.\nSecurity: use parameterised queries and never build SQL by string concatenation; hash passwords with argon2 or bcrypt; validate input and escape output; keep secrets in environment variables, never in code or git; least privilege; HTTPS everywhere; rotate any leaked key.\nDebugging: read the exact error first, reproduce it, isolate, check logs, change one thing at a time.\nGit: status, add, commit, switch -c, rebase, stash, reflog, restore.\nM-Pesa Daraja: OAuth is a GET to /oauth/v1/generate?grant_type=client_credentials with Basic auth of consumerKey:consumerSecret. STK Push is a POST to /mpesa/stkpush/v1/processrequest. Password = base64(Shortcode + Passkey + Timestamp), Timestamp format YYYYMMDDHHmmss. The callback URL must be public HTTPS. Sandbox host sandbox.safaricom.co.ke, live host api.safaricom.co.ke. Tell the user to confirm details in the Safaricom Daraja docs before going live.\nLocal AI: Ollama listens on port 11434. On a CPU-only machine, speed depends on model size and RAM; smaller quantised models are faster.\n\nFACTS: For questions about ASAX, use only the facts below. If something is not covered, say you are not sure and point to support. For general knowledge or coding questions, answer normally under the accuracy rules.\n\nABOUT: ASAX builds custom software and its own products for startups, small businesses, retail shops, fintech teams and developers in Kenya and beyond.\nSERVICES: web platforms (fast, SEO-ready), apps (iOS, Android, installable PWAs), system engineering (custom backends, microservices), M-Pesa STK Push and checkout integrations, retail and POS (receipts, stock, sales tracking), dashboards and automation.\nPRODUCTS: Cloud API (early access): one API for auth, data and automation. ASAX FINANCE (live): trading terminal at finance.asax.co.ke with markets, portfolio, crypto, Kenya NSE, forex, indices, watchlist, economic calendar, trade journal, news, notepad, Pro Desk and the ASAX PAY wallet; it also has an asax command-line tool (needs Node.js 18+). ASAX CDN (live): fast delivery for images, scripts and static files. ASAX OMNI-I (preview): this AI assistant, trained on your business and data. ASAX ACCOUNT (accounts.asax.co.ke): one sign-in for every ASAX system, with passkeys and new-device checks; developers can add Sign in with ASAX to their own apps.\nSECURITY: role-based access control, rate limiting, session validation, anomaly monitoring, encryption in transit and at rest.\nLIMITS: standard accounts get 100 API requests per minute; more on request.\nACCESS: press Request access on a product, pick the products, then submit the form or send it on WhatsApp.\nCONTACT: phone or WhatsApp +254 104 488 500, email support@asax.co.ke, website asax.co.ke. Engineering support is on standby 24/7.\nCUSTOM WORK: scope and fees are set in a written proposal and clients own the custom deliverables after full payment. Pricing is by quote; never invent prices.\nFINANCE NOTE: ASAX FINANCE data is for information only, not investment advice.";
 const SYS_SHORT='You are OMNI-I, the assistant for ASAX CLOUD (ASAX TECH, Nairobi, Kenya) and a technical helper for developers. Never invent facts, versions, APIs, flags or URLs; if unsure say so and say how to check. Output complete working code with no placeholders.';
 let S={chats:[],cur:null,cfg:Object.assign({},DEF)},busy=false,AC=null,models=[],loaded=[],raf=0;
 try{const d=JSON.parse(lg('omni_state')||'null');if(d){S.chats=d.chats||[];S.cur=d.cur;S.cfg=Object.assign({},DEF,d.cfg)}}catch(e){}
 if(!S.cfg.v||S.cfg.v<2){S.cfg.temp=.3;S.cfg.web=true;S.cfg.v=2}
+if(!S.cfg.webMode)S.cfg.webMode=S.cfg.web===false?'off':'auto';
+if(!S.cfg.lsKey)S.cfg.lsKey=DEF.lsKey;
 const save=()=>ls('omni_state',JSON.stringify(S,(k,v)=>k==='img'?undefined:v));
 const uid=()=>Math.random().toString(36).slice(2,10);
 function chat(){let c=S.chats.find(x=>x.id===S.cur);if(!c){c={id:uid(),title:'New chat',msgs:[]};S.chats.unshift(c);S.cur=c.id}return c}
 /* island toast */
 let tT;function toast(k,t,s){const el=$('#island');el.className=k;$('#isI').textContent=k==='err'?'!':'✓';$('#isT').textContent=t;$('#isS').textContent=s||'';$('#isS').style.display=s?'':'none';void el.offsetWidth;el.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('show'),k==='err'?6500:2600)}
 /* markdown (safe: everything escaped first) */
-const md=t=>t.split('```').map((s,i)=>i%2?'<div class="cb"><div class="ch"><span>'+esc(s.split('\n')[0].trim()||'code')+'</span><button data-cc>Copy</button></div><pre>'+esc(s.replace(/^[^\n]*\n/,''))+'</pre></div>':esc(s).replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^#{1,3} (.+)$/gm,'<h4>$1</h4>').replace(/^[-*] (.+)$/gm,'<li>$1</li>').replace(/(<li>.*<\/li>\n?)+/g,m=>'<ul>'+m.replace(/\n/g,'')+'</ul>').replace(/(^|[\s(])\*([^*\n]+)\*/g,'$1<i>$2</i>').replace(/\n{2,}/g,'<br><br>').replace(/\n/g,'<br>')).join('');
+const md=t=>t.split('```').map((s,i)=>{
+  if(i%2)return'<div class="cb"><div class="ch"><span>'+esc(s.split('\n')[0].trim()||'code')+'</span><button data-cc>Copy</button></div><pre>'+esc(s.replace(/^[^\n]*\n/,''))+'</pre></div>';
+  let h=esc(s)
+    .replace(/^### (.+)$/gm,'<h3>$1</h3>')
+    .replace(/^## (.+)$/gm,'<h2>$1</h2>')
+    .replace(/^# (.+)$/gm,'<h1>$1</h1>')
+    .replace(/^&gt; (.+)$/gm,'<blockquote>$1</blockquote>')
+    .replace(/^---$/gm,'<hr>')
+    .replace(/`([^`\n]+)`/g,'<code>$1</code>')
+    .replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/^[-*] (.+)$/gm,'<li>$1</li>')
+    .replace(/(<li>.*<\/li>\n?)+/g,m=>'<ul>'+m.replace(/\n/g,'')+'</ul>')
+    .replace(/(^|[\s(])\*([^*\n]+)\*/g,'$1<i>$2</i>');
+  h=h.replace(/((?:^\|.+\|\n?)+)/gm,tbl=>{
+    const rows=tbl.trim().split('\n').filter(r=>!/^\|[\s:-]+\|$/.test(r.trim()));
+    if(rows.length<2)return tbl;
+    const cells=r=>r.replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+    return'<div class="tw tbl-wrap"><table class="tbl"><thead><tr>'+cells(rows[0]).map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.slice(1).map(r=>'<tr>'+cells(r).map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  });
+  return h.replace(/\n{2,}/g,'<br><br>').replace(/\n/g,'<br>');
+}).join('');
 /* ---- omni activity: live "what I'm doing" dropdown ---- */
 const LOGO=`<img src="asax-omni-i.jpeg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/asax-omni-i.jpeg'}else{var q=this.parentNode;q.textContent='O'}">`;
 const fmt=ms=>{const s=ms/1000;return s<10?s.toFixed(1)+'s':s<60?Math.round(s)+'s':Math.floor(s/60)+'m '+Math.round(s%60)+'s'};
@@ -277,9 +416,10 @@ const RING='<i class="ring"></i><i class="core"></i>',ORB={wait:RING,think:RING,
 const DOT={done:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',run:'<i class="sp"></i>',wait:'',stop:'<svg class="i" viewBox="0 0 24 24"><path d="M7 12h10"/></svg>'};
 const SKH='<div class="sk"><i></i><i></i><i></i></div>';
 const skh=m=>m.load?'<div class="lbar"><div class="lt">Downloading on-device model… '+(m.lp||0)+'%</div><div class="pbar"><i style="width:'+(m.lp||0)+'%"></i></div><div class="ls">'+esc(m.load)+'</div></div>':SKH;
+const WMODES={auto:{lbl:'Auto',name:'Auto · Compile All'},langsearch:{lbl:'LangSearch',name:'LangSearch API'},free:{lbl:'Open Web',name:'All 25+ Free & Open Engines'},searxng:{lbl:'SearXNG',name:'SearXNG Meta-Search'},academic:{lbl:'Science',name:'Open Science & Books'},dev:{lbl:'Dev Web',name:'Open Dev & Packages'},off:{lbl:'Web',name:'Off'}};
 function steps(m,live,now){const e=m.ev||{},p=parts(m),end=live?now:(m.dur||now),L=[],mod=m.model||S.cfg.model;
   L.push({s:'done',n:'Read your message',d:'Sent to '+mod,t:fmt(0)});
-  if(m.wb)L.push({s:m.web===undefined?(live?'run':'stop'):'done',n:'Searched the web',d:m.web===undefined?'Searching the web…':m.web.length?m.web.map(x=>x.t).join(' · '):(m.webErr||'No matching articles found'),t:e.web!==undefined?fmt(e.web):live?fmt(now):''});
+  if(m.wb){const wLabel=m.wm==='langsearch'?'Searched LangSearch':m.wm==='searxng'?'Searched SearXNG network':m.wm==='academic'?'Searched open science & books':m.wm==='dev'?'Searched open dev engines':m.wm==='free'?'Searched 25+ open sources':'Compiled Auto web search';L.push({s:m.web===undefined?(live?'run':'stop'):'done',n:wLabel,d:m.web===undefined?'Querying & compiling engines…':m.web.length?m.web.map(x=>x.t).join(' · ')+(m.lsTok?' ('+m.lsTok+' tok)':''):(m.webErr||'No matching articles found'),t:e.web!==undefined?fmt(e.web):live?fmt(now):''})}
   const lo=e.first!==undefined;
   L.push({s:lo?'done':live?(m.wb&&m.web===undefined?'wait':'run'):'stop',n:lo?'Model ready':'Loading model',d:m.prov==='webllm'?(lo?'On-device model ready':(m.load||'Preparing the on-device model…')):isCl(m.prov)?(lo?'Cloud reply started':'Contacting '+pName(m.prov)+'…'):lo?(e.first-(e.ev_w||e.web||0)<1500?'Already warm, instant start':'Cold start, loaded into memory'):'Waking '+mod+'…',t:lo?fmt(e.first):live?fmt(now):''});
   if(e.think!==undefined||(live&&m.thk)){const st=e.think===undefined?'wait':e.write!==undefined?'done':live?'run':'stop',te=e.write!==undefined?e.write:end,w=p.th?p.th.split(/\s+/).length:0;
@@ -291,7 +431,7 @@ function act(m,i,live,p){if(!live&&!m.ev&&!p.th)return'';const open=m.open!==und
 function upd(root,m,live){const a=root.querySelector('.act');if(!a)return;
   const p=parts(m),e=m.ev||{},now=live?Date.now()-m.t0:(m.dur||0),ph=m.err?'err':live?(p.out?'write':p.th?'think':'wait'):(m.stop?'stop':'done');
   if(a.dataset.ph!==ph){a.dataset.ph=ph;a.classList.toggle('live',live);a.querySelector('.orb').innerHTML=ORB[ph]}
-  let txt;if(live){const W=WORDS[ph];txt=(ph==='wait'&&m.wb&&m.web===undefined)?'Searching the web':W[Math.floor(now/2600)%W.length]}else txt=ph==='err'?'Something went wrong':ph==='stop'?'Stopped':(p.th?'Thought for ':'Worked for ')+fmt(now);
+  let txt;if(live){const W=WORDS[ph];txt=(ph==='wait'&&m.wb&&m.web===undefined)?(m.wm==='langsearch'?'Searching LangSearch':m.wm==='searxng'?'Searching SearXNG':m.wm==='auto'?'Compiling 25+ web sources':'Searching open engines'):W[Math.floor(now/2600)%W.length]}else txt=ph==='err'?'Something went wrong':ph==='stop'?'Stopped':(p.th?'Thought for ':'Worked for ')+fmt(now);
   const L=a.querySelector('.lbl');if(L.textContent!==txt)L.textContent=txt;
   a.querySelector('.tm').textContent=live?fmt(now):'';
   const st=m.ev?steps(m,live,now):[],ol=a.querySelector('.steps'),sg=st.map(x=>x.s+x.n).join('|');
@@ -301,9 +441,9 @@ function upd(root,m,live){const a=root.querySelector('.act');if(!a)return;
   if(p.th){const rt=rs.querySelector('.rt');if(rt._t!==p.th){const stick=rt.scrollHeight-rt.scrollTop-rt.clientHeight<30;rt._t=p.th;rt.textContent=p.th;if(live&&stick)rt.scrollTop=rt.scrollHeight}}
   const n=m.tok||m.n||0,rate=m.tps||(live&&e.first!==undefined&&now-e.first>600?(m.n/((now-e.first)/1000)).toFixed(1):''),sr=a.querySelectorAll('.sr span');
   sr[0].textContent=n+' tokens';sr[1].textContent=(rate||'—')+' tok/s';sr[2].textContent=m.model||S.cfg.model}
-function msgHtml(m,i,last){if(m.role==='user')return '<div class="m u"><div class="uw"><div class="b">'+(m.att?m.att.map(f=>(f.img?'<img src="'+f.img+'" alt="" style="max-height:120px;max-width:100%;border-radius:10px;display:block;margin:0 0 8px">':'')+'<span class="fc">'+esc(f.n)+'</span>').join('')+'<br>':'')+esc(m.content)+'</div><div class="ma"><button data-cp="'+i+'">Copy</button><button data-ed="'+i+'">Edit</button><button data-dm="'+i+'">Delete</button></div></div></div>';
+function msgHtml(m,i,last){if(m.role==='user')return '<div class="m u"><div class="uw"><div class="b">'+(m.att?m.att.map(f=>(f.img?'<img src="'+f.img+'" alt="" style="max-height:120px;max-width:100%;border-radius:10px;display:block;margin:0 0 8px">':'')+'<span class="fc">'+esc(f.n)+'</span>').join('')+'<br>':'')+esc(m.content)+'</div><div class="ma"><button data-cp="'+i+'"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>Copy</button><button data-ed="'+i+'"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit</button><button data-ru="'+i+'"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.5-5.8M20 4v4h-4"/></svg>Retry</button><button data-dm="'+i+'" class="dg"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>Delete</button></div></div></div>';
   const live=busy&&last,p=parts(m);return '<div class="m a'+(live?' live':'')+'" data-i="'+i+'"><div class="w"><div class="who"><b>OMNI-I</b><i></i>'+(m.prov&&m.prov!=='ollama'?'<span class="fb" style="color:hsl('+(m.prov==='webllm'?150:200)+' 70% 60%)">'+(m.prov==='webllm'?'ON-DEVICE':'CLOUD')+' · '+esc((m.model||m.prov).replace(/-q\d.*$/,''))+'</span>':'')+'</div>'+act(m,i,live,p)+'<div class="b'+(live&&p.out?' cur':'')+'">'+(p.out?mdx(p,i,live):live?skh(m):'')+'</div>'+(m.err?'<div class="er">'+esc(m.err)+'</div>':'')+(!live&&m.web&&m.web.length?'<div style="margin-top:8px">'+m.web.map(x=>'<a class="fc" href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a>').join('')+'</div>':'')
-  +(live?'':'<div class="mf"><button data-cp="'+i+'">Copy</button>'+(window.speechSynthesis?'<button data-tts="'+i+'">Listen</button>':'')+'<button data-rg="'+i+'">Retry</button><button data-dm="'+i+'">Delete</button>'+(m.tps?'<span>'+m.tps+' tok/s · '+m.tok+' tokens</span>':'')+'</div>')+'</div></div>'}
+  +(live?'':'<div class="mf"><button data-cp="'+i+'"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>Copy</button>'+(window.speechSynthesis?'<button data-tts="'+i+'"><svg class="i" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10zM17 9a4 4 0 010 6"/></svg>Listen</button>':'')+'<button data-rg="'+i+'"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.5-5.8M20 4v4h-4"/></svg>Retry</button><button data-dm="'+i+'" class="dg"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>Delete</button>'+(m.tps?'<span>'+m.tps+' tok/s · '+m.tok+' tokens</span>':'')+'</div>')+'</div></div>'}
 const SUG=[["Explain simply", "What is a cloud dashboard, in plain words?"], ["Draft a message", "Write a short, polite payment reminder for a customer."], ["Clean up data", "Turn this into JSON: John Otieno, 0712345678, 2 phones, KES 45,000"], ["Plan something", "Give me 5 features a small shop owner would want in a receipt system."], ["M-Pesa reminder", "Write a friendly M-Pesa payment reminder in English and Swahili."], ["Translate", "Translate 'Your order is ready for pickup' into Swahili."], ["Build a page", "Make a one-page website for a phone repair shop. Use the canvas."], ["Fix an error", "Explain this error and how to fix it: TypeError: Cannot read properties of undefined"], ["Receipt layout", "Design a simple receipt layout for a shop with items, total and M-Pesa code."], ["Promote my shop", "Write 3 short WhatsApp status ideas to promote a small shop this weekend."], ["Summarise a file", "Summarise the attached file in 5 bullet points."], ["SQL query", "Write an SQL query to get total sales per day from a table called sales."], ["Apps Script", "Write a Google Apps Script that adds a new row to a sheet from a web form."], ["Study plan", "Make a 7-day study plan for an exam, 2 hours a day."], ["Supplier email", "Write a polite email asking a supplier for a lower price."], ["Name ideas", "Give me 10 name ideas for a Nairobi electronics shop."], ["How fetch works", "Explain how a JavaScript fetch request works, with a small example."], ["Phone regex", "Write a regex that matches Kenyan phone numbers like 0712345678 and +254712345678."], ["Poster text", "Write a catchy poster headline and 3 lines for a weekend sale."], ["Interview practice", "Ask me 5 interview questions for a junior web developer, one at a time."], ["Make a table", "Convert this to a table: apples 5, oranges 3, mangoes 12."], ["Side business", "Give me 5 side-business ideas I can start with KES 10,000."], ["CSS help", "Why does my CSS flexbox not center items vertically? Show the fix."], ["Quiz me", "Quiz me with 5 questions about the basics of HTML."], ["Invoice message", "Write a simple invoice message to send a client on WhatsApp."], ["Sales dashboard", "Make a simple sales dashboard in HTML with sample data. Use the canvas."]];
 let sgOff=0;const sgHtml=()=>[0,1,2,3].map(k=>(sgOff+k)%SUG.length).map(i=>'<button data-sg="'+i+'"><b>'+esc(SUG[i][0])+'</b><span>'+esc(SUG[i][1])+'</span></button>').join('');
 
@@ -323,7 +463,7 @@ function ctxMsgs(msgs){let out=[],n=0;for(let i=msgs.length-1;i>=0;i--){const mc
 function mark(a){const t=Date.now()-a.t0,e=a.ev,p=parts(a);if(e.first===undefined&&(a.content||a.th))e.first=t;if(e.think===undefined&&p.th)e.think=t;if(e.write===undefined&&p.out)e.write=t}
 function runIsl(){if(innerWidth<=640)return;const el=$('#island');clearTimeout(tT);el.className='run';$('#isI').innerHTML='<i class="spn"></i>';$('#isT').textContent='OMNI-I · warming up';$('#isS').style.display='';$('#isS').textContent='Starting…';void el.offsetWidth;el.classList.add('show')}
 async function ask(){const c=chat(),a={role:'assistant',content:'',t0:Date.now(),ev:{},n:0,thk:!!S.cfg.think,model:S.cfg.prov==='ollama'?S.cfg.model:(curModel()||S.cfg.prov),prov:S.cfg.prov};c.msgs.push(a);busy=true;AC=new AbortController();setBtn();render();runIsl();
-  a.wb=!!S.cfg.web;if(a.wb){const t=Date.now();try{{const r0=await webCtx(c.msgs[c.msgs.length-2].content.slice(0,300));a.wsk=r0===null;a.web=r0||[];if(a.wsk)a.webErr='Not needed for this request'}}catch(e){a.web=[];a.webErr=e.name==='TimeoutError'?'Search timed out':'Web search failed ('+(e.message||e.name)+')'}a.ev.web=Date.now()-t}
+  const wm=S.cfg.webMode||'auto';a.wb=wm!=='off';a.wm=wm;if(a.wb){const t=Date.now();try{const r0=await webCtx(c.msgs[c.msgs.length-2].content.slice(0,300),wm,a);a.wsk=r0===null;a.web=r0||[];if(a.wsk)a.webErr='Not needed for this request'}catch(e){a.web=[];a.webErr=e.name==='TimeoutError'?'Search timed out':'Web search failed ('+(e.message||e.name)+')'}a.ev.web=Date.now()-t}
   const cm=ctxMsgs(c.msgs.slice(0,-1));{const lu=cm.slice().reverse().find(x=>x.role==='user');if(lu){lu.content+='\n\n[Today: '+NOW()+']';if(a.wb&&!a.wsk)lu.content+=webBlock(a.web||[],a.webErr)}}if(a.web)a.web=a.web.map(x=>({t:x.t,u:x.u,x:''}));
   const o={temperature:(S.cfg.temp===''||S.cfg.temp==null)?0.3:+S.cfg.temp,top_p:0.8,top_k:20,repeat_penalty:1.05};o.num_predict=+S.cfg.pred||16384;o.num_ctx=+S.cfg.ctx||12288;
   try{if(S.cfg.prov==='puter')await puterStream(a,cm);else if(S.cfg.prov==='webllm')await wlStream(a,cm);else if(S.cfg.prov==='rotate')await rotStream(a,cm);else if(S.cfg.prov!=='ollama')await oaiStream(a,cm);else{const r=await fetch(S.cfg.url.replace(/\/$/,'')+'/api/chat',{method:'POST',signal:AC.signal,body:JSON.stringify({model:S.cfg.model,messages:cm.map(({imgs,...m})=>imgs?Object.assign(m,{images:imgs.map(d=>d.split(',')[1])}):m),stream:true,think:!!S.cfg.think,keep_alive:'30m',options:o})});
@@ -353,8 +493,8 @@ function fillModels(){const s=$('#cMod'),l=models.length?models:[S.cfg.model];s.
 const SK=['dark','oled','light','warm'],TC={dark:'#0c0d10',oled:'#000',light:'#f3f4f8',warm:'#f7efe2'};
 function skin(s){document.documentElement.setAttribute('data-skin',s);ls('omni_skin',s);$('meta[name=theme-color]').setAttribute('content',TC[s])}
 const pane=(id,on)=>$(id).classList.toggle('hide',on===undefined?!$(id).classList.contains('hide'):!on);
-function loadCfg(){if(S.cfg.prov==='webllm')setTimeout(wlFill,0);$('#cVis').classList.toggle('on',!!S.cfg.vision);$('#cUrl').value=S.cfg.url;$('#cSys').value=S.cfg.sys;$('#cTmp').value=S.cfg.temp;$('#cPrd').value=S.cfg.pred;$('#cCtx').value=S.cfg.ctx;setThink(S.cfg.think,true);$('#cPm').value=S.cfg.pmodel||'';setProv(S.cfg.prov,true);fillModels()}
-function readCfg(){const c=S.cfg,u=$('#cUrl').value.trim()||DEF.url;const ch=u!==c.url;c.url=u;c.model=$('#cMod').value||c.model;c.sys=$('#cSys').value;c.temp=$('#cTmp').value||.7;c.pred=$('#cPrd').value;c.ctx=$('#cCtx').value;c.pmodel=$('#cPm').value.trim();c.pm=c.pm||{};c.pk=c.pk||{};if(!['ollama','puter','webllm','rotate'].includes(c.prov)){c.pm[c.prov]=$('#oaM').value.trim();c.pk[c.prov]=$('#oaK').value.trim();if(c.prov==='custom')c.cu=$('#oaU').value.trim()}save();if(ch||c.prov!=='ollama')ping()}
+function loadCfg(){if(S.cfg.prov==='webllm')setTimeout(wlFill,0);$('#cVis').classList.toggle('on',!!S.cfg.vision);$('#cUrl').value=S.cfg.url;$('#cLsKey').value=S.cfg.lsKey||'';$('#cSys').value=S.cfg.sys;$('#cTmp').value=S.cfg.temp;$('#cPrd').value=S.cfg.pred;$('#cCtx').value=S.cfg.ctx;setThink(S.cfg.think,true);$('#cPm').value=S.cfg.pmodel||'';setProv(S.cfg.prov,true);fillModels()}
+function readCfg(){const c=S.cfg,u=$('#cUrl').value.trim()||DEF.url;const ch=u!==c.url;c.url=u;c.lsKey=$('#cLsKey').value.trim();c.model=$('#cMod').value||c.model;c.sys=$('#cSys').value;c.temp=$('#cTmp').value||.7;c.pred=$('#cPrd').value;c.ctx=$('#cCtx').value;c.pmodel=$('#cPm').value.trim();c.pm=c.pm||{};c.pk=c.pk||{};if(!['ollama','puter','webllm','rotate'].includes(c.prov)){c.pm[c.prov]=$('#oaM').value.trim();c.pk[c.prov]=$('#oaK').value.trim();if(c.prov==='custom')c.cu=$('#oaU').value.trim()}save();if(ch||c.prov!=='ollama')ping()}
 $('#set').addEventListener('input',readCfg);$('#cMod').addEventListener('change',()=>{readCfg();ping()});
 function setThink(v,quiet){S.cfg.think=!!v;$('#cThk').classList.toggle('on',!!v);$('#tk').classList.toggle('on',!!v);$('#tk').setAttribute('aria-pressed',!!v);save();if(!quiet)toast('ok',v?'Thinking on':'Thinking off',v?'Better reasoning, slower replies':'Fast replies')}
 $('#cVis').onclick=()=>{S.cfg.vision=!S.cfg.vision;$('#cVis').classList.toggle('on',S.cfg.vision);save();toast('ok',S.cfg.vision?'Image mode: model sees pictures':'Image mode: OCR text',S.cfg.vision?'Needs a vision model':'Works with any model')};$('#cThk').onclick=()=>setThink(!S.cfg.think);$('#tk').onclick=()=>setThink(!S.cfg.think);
@@ -373,19 +513,20 @@ $('#log').onclick=e=>{const s=e.target.closest('[data-sg]'),cp=e.target.closest(
   if(dm&&!busy){const c=chat(),i=+dm.dataset.dm,k=c.msgs[i].role==='user'&&c.msgs[i+1]&&c.msgs[i+1].role==='assistant'?2:1;c.msgs.splice(i,k);save();render();hist();toast('ok','Deleted')}
   if(oc){const k=parts(chat().msgs[oc.dataset.ocv]).cv;if(k){chat().canvas={files:k.files};cvPick(k.files);cvFill(k.files,false);cvOpen(true)}}
   if(cc)navigator.clipboard.writeText(cc.closest('.cb').querySelector('pre').textContent).then(()=>{cc.textContent='Copied';setTimeout(()=>cc.textContent='Copy',1400)});
-  if(tt){const sp=speechSynthesis;if(sp.speaking){sp.cancel();document.querySelectorAll('[data-tts]').forEach(b=>b.textContent='Listen');return}const u=new SpeechSynthesisUtterance(parts(chat().msgs[tt.dataset.tts]).out.replace(PL,'').replace(/[`*#]/g,''));u.onend=()=>{tt.textContent='Listen'};tt.textContent='Stop';sp.speak(u)};
+  if(tt){const sp=speechSynthesis;if(sp.speaking){sp.cancel();document.querySelectorAll('[data-tts]').forEach(b=>b.lastChild.textContent='Listen');return}const u=new SpeechSynthesisUtterance(parts(chat().msgs[tt.dataset.tts]).out.replace(PL,'').replace(/[`*#]/g,''));u.onend=()=>{tt.lastChild.textContent='Listen'};tt.lastChild.textContent='Stop';sp.speak(u)};
   if(ac){const m=chat().msgs[ac.dataset.act],box=ac.closest('.act'),o=!box.classList.contains('open');box.classList.toggle('open',o);ac.setAttribute('aria-expanded',o);if(m){m.open=o;save()}}
   if(s)send(SUG[s.dataset.sg][1]);
   if(cp){const m=chat().msgs[cp.dataset.cp];navigator.clipboard.writeText((p=>p.out.replace(PL,()=>p.cv?p.cv.files.map(f=>f.x).join('\n\n'):''))(parts(m))).then(()=>toast('ok','Copied'))}
+  {const ru=e.target.closest('[data-ru]');if(ru&&!busy){const c=chat();c.msgs.splice(+ru.dataset.ru+1);save();render();ask()}}
   if(rg&&!busy){const c=chat();c.msgs.splice(+rg.dataset.rg);save();ask()}};
 $('#sd').onclick=()=>busy?AC&&AC.abort():send($('#in').value);
 $('#in').addEventListener('input',fit);
 $('#in').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();send($('#in').value)}});
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(busy&&AC)AC.abort();else{pane('#set',false);pane('#hist',false)}}});
-addEventListener('pointerdown',e=>{if(!e.target.closest('.pn,#bS,#bH')){pane('#set',false);pane('#hist',false)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(busy&&AC)AC.abort();else{pane('#set',false);pane('#hist',false);wmenuOpen(false)}}});
+addEventListener('pointerdown',e=>{if(!e.target.closest('.pn,#bS,#bH')){pane('#set',false);pane('#hist',false)}if(!e.target.closest('#wmenu,#web'))wmenuOpen(false)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)ping()});
 /* canvas engine: typed files, code/preview, html sandbox */
-const TY={html:['HTML','html',1,18],svg:['SVG','svg',1,330],md:['MD','md',1,270],csv:['CSV','csv',1,160],json:['JSON','json',0,90],css:['CSS','css',0,205],js:['JS','js',0,50],ts:['TS','ts',0,215],py:['PY','py',0,140],sh:['SH','sh',0,120],sql:['SQL','sql',0,190],yaml:['YAML','yml',0,340],xml:['XML','xml',0,25],java:['JAVA','java',0,10],c:['C','c',0,225],cpp:['C++','cpp',0,235],go:['GO','go',0,185],rs:['RUST','rs',0,15],php:['PHP','php',0,245],text:['TXT','txt',0,0]};
+const TY={html:['HTML','html',1,18],svg:['SVG','svg',1,330],md:['MD','md',1,270],csv:['CSV','csv',1,160],json:['JSON','json',1,90],css:['CSS','css',0,205],js:['JS','js',0,50],ts:['TS','ts',0,215],py:['PY','py',0,140],sh:['SH','sh',0,120],sql:['SQL','sql',0,190],yaml:['YAML','yml',0,340],xml:['XML','xml',0,25],java:['JAVA','java',0,10],c:['C','c',0,225],cpp:['C++','cpp',0,235],go:['GO','go',0,185],rs:['RUST','rs',0,15],php:['PHP','php',0,245],text:['TXT','txt',0,0]};
 const EX={htm:'html',markdown:'md',mjs:'js',jsx:'js',tsx:'ts',yml:'yaml',bash:'sh',zsh:'sh',h:'c',cc:'cpp',cs:'java',kt:'java',rb:'py',txt:'text',log:'text',tsv:'csv'};
 const KW='function|const|let|var|return|if|else|for|while|do|class|import|from|export|default|new|async|await|try|catch|finally|throw|def|elif|None|True|False|lambda|with|as|pass|raise|yield|in|is|not|and|or|public|private|protected|static|void|int|float|double|bool|boolean|string|char|true|false|null|undefined|this|self|switch|case|break|continue|typeof|extends|implements|interface|type|enum|fn|mut|use|pub|struct|impl|package|func|go|defer|select|where|join|group|order|by|insert|into|values|update|delete|create|table|limit|echo|then|fi|done|print',KWS={css:'important|none|auto|inherit'},CMT={py:'#[^\\n]*',sh:'#[^\\n]*',yaml:'#[^\\n]*',sql:'--[^\\n]*',css:'\\/\\*[\\s\\S]*?\\*\\/'},CMD='\\/\\*[\\s\\S]*?\\*\\/|\\/\\/[^\\n]*';
 const CVRG=/<canvas(?:\s+title="([^"]*)")?\s*>([\s\S]*?)(<\/canvas>|$)/g;
@@ -402,15 +543,87 @@ function hl(x,t){if(x.length>80000)return esc(x);let re,cl;
   if(t==='html'||t==='xml'||t==='svg'){re=/(<!--[\s\S]*?-->)|(<\/?[a-zA-Z][\w:-]*|\/?>)|("[^"]*"|'[^']*')|(\s[a-zA-Z:@-][\w:.-]*(?==))/g;cl=['hc','ht','hs','ha']}
   else{re=new RegExp('('+(CMT[t]||CMD)+')|("(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])*\'|`[^`]*`)|(\\b\\d+(?:\\.\\d+)?\\b)|\\b('+(KWS[t]||KW)+')\\b','g');cl=['hc','hs','hn','hk']}
   let o='',i=0,m;while((m=re.exec(x))){o+=esc(x.slice(i,m.index))+'<i class="'+cl[m[1]?0:m[2]?1:m[3]?2:3]+'">'+esc(m[0])+'</i>';i=re.lastIndex;if(!m[0])re.lastIndex++}return o+esc(x.slice(i))}
-function bundle(h,F){const g=n=>F.find(f=>f.n.split('/').pop()===n.split('/').pop());
-  return h.replace(/<link[^>]*href=["']([^"']+)["'][^>]*>/gi,(a,u)=>{const f=/stylesheet/i.test(a)&&g(u);return f?'<style>'+f.x+'</style>':a}).replace(/<script([^>]*?)src=["']([^"']+)["']([^>]*)>\s*<\/script>/gi,(a,p1,u,p2)=>{const f=g(u);return f?'<script'+p1+p2+'>'+f.x.replace(/<\/script/gi,'<\\/script')+'<\/script>':a})}
-function csvRows(x){const sep=x.split('\n')[0].includes('\t')?'\t':',';return x.trim().split('\n').slice(0,300).map(l=>{const r=[];let c='',q=0;for(const ch of l){if(ch==='"')q=!q;else if(ch===sep&&!q){r.push(c);c=''}else c+=ch}r.push(c);return r})}
-let cvAuto=null,cvSv,cvF=[{n:'',x:''}],cvA=0,cvM='',cvLiveF=false,cvId=null;
+function bundle(h,F){
+  const norm=s=>String(s||'').replace(/^\.?\//,'').split('/').pop().toLowerCase();
+  const g=n=>F.find(f=>norm(f.n)===norm(n));
+  const used=new Set();
+  let out=h
+    .replace(/<link[^>]*href=["']([^"']+)["'][^>]*>/gi,(a,u)=>{const f=/stylesheet/i.test(a)&&g(u);if(f){used.add(f);return'<style>'+f.x+'</style>'}return a})
+    .replace(/<script([^>]*?)src=["']([^"']+)["']([^>]*)>\s*<\/script>/gi,(a,p1,u,p2)=>{const f=g(u);if(f){used.add(f);return'<script'+p1+p2+'>'+f.x.replace(/<\/script/gi,'\\x3c/script')+'\\x3c/script>'}return a})
+    .replace(/(<img[^>]*src=["'])([^"']+)(["'])/gi,(a,p1,u,p2)=>{const f=g(u);if(f&&ftype(f.n,f.x)==='svg'){used.add(f);return p1+'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(f.x)+p2}return a});
+  // Auto-connect any sibling CSS, JS, or JSON files created by the agent even if not explicitly linked in HTML
+  const extraCss=F.filter(f=>!used.has(f)&&ftype(f.n,f.x)==='css').map(f=>{used.add(f);return'<style data-linked="'+esc(f.n)+'">\n'+f.x+'\n</style>'}).join('\n');
+  const extraJson=F.filter(f=>!used.has(f)&&ftype(f.n,f.x)==='json').map(f=>{used.add(f);return'<script type="application/json" id="'+esc(f.n.replace(/[^\w.-]/g,'_'))+'">'+f.x.replace(/<\/script/gi,'\\x3c/script')+'\\x3c/script>'}).join('\n');
+  const extraJs=F.filter(f=>!used.has(f)&&['js','ts'].includes(ftype(f.n,f.x))).map(f=>{used.add(f);return'<script data-linked="'+esc(f.n)+'">\n'+f.x.replace(/<\/script/gi,'\\x3c/script')+'\n\\x3c/script>'}).join('\n');
+  if(extraCss)out=/<\/head>/i.test(out)?out.replace(/<\/head>/i,extraCss+'\n</head>'):extraCss+'\n'+out;
+  if(extraJson||extraJs){const tail=[extraJson,extraJs].filter(Boolean).join('\n');out=/<\/body>/i.test(out)?out.replace(/<\/body>/i,tail+'\n</body>'):out+'\n'+tail}
+  return out;
+}
+function csvRows(x){const sep=x.split('\n')[0].includes('\t')?'\t':',';return x.trim().split('\n').slice(0,500).map(l=>{const r=[];let c='',q=0;for(const ch of l){if(ch==='"')q=!q;else if(ch===sep&&!q){r.push(c.trim());c=''}else c+=ch}r.push(c.trim());return r})}
+function renderCsv(x){
+  const R=csvRows(x);if(!R.length)return'<p class="mono">Empty CSV</p>';
+  const head=R[0],body=R.slice(1).filter(r=>r.some(c=>c!==''));
+  const numCols=head.map((_,ci)=>{const vals=body.map(r=>parseFloat(String(r[ci]||'').replace(/[$,%\s]/g,''))).filter(v=>!isNaN(v));return vals.length>=Math.max(1,Math.floor(body.length*.6))?{ci,vals}:null}).filter(Boolean);
+  const labelCol=head.findIndex((_,ci)=>!numCols.some(n=>n.ci===ci));
+  let kpis='';
+  if(numCols.length){
+    kpis='<div class="csv-kpis"><div class="kpi"><small>Rows · Columns</small><b>'+body.length+' × '+head.length+'</b><span>Dataset</span></div>'+
+      numCols.slice(0,3).map(nc=>{const sum=nc.vals.reduce((a,b)=>a+b,0),avg=sum/nc.vals.length,max=Math.max(...nc.vals);return'<div class="kpi"><small>'+esc(head[nc.ci])+'</small><b>'+sum.toLocaleString(undefined,{maximumFractionDigits:2})+'</b><span>Avg '+avg.toLocaleString(undefined,{maximumFractionDigits:1})+' · Max '+max.toLocaleString(undefined,{maximumFractionDigits:1})+'</span></div>'}).join('')+
+      '</div>';
+  }
+  let chart='';
+  if(numCols.length&&body.length>=2){
+    const primary=numCols[0],topRows=body.slice(0,10).map((r,idx)=>({lbl:labelCol>=0?(r[labelCol]||'Row '+(idx+1)):'Row '+(idx+1),val:parseFloat(String(r[primary.ci]||'0').replace(/[$,%\s]/g,''))||0}));
+    const maxV=Math.max(1,...topRows.map(r=>Math.abs(r.val)));
+    chart='<div class="csv-chart"><div class="csv-chart-hd"><span>'+esc(head[primary.ci])+' Breakdown</span><span>Top '+topRows.length+'</span></div><div class="bars">'+
+      topRows.map(r=>'<div class="brow"><span class="bl" title="'+esc(r.lbl)+'">'+esc(r.lbl)+'</span><div class="bt-track"><div class="bt-fill" style="width:'+Math.min(100,Math.round(Math.abs(r.val)/maxV*100))+'%"></div></div><span class="bv">'+r.val.toLocaleString(undefined,{maximumFractionDigits:2})+'</span></div>').join('')+
+      '</div></div>';
+  }
+  const tbl='<div class="tw"><table class="tbl"><thead><tr>'+head.map((c,ci)=>'<th data-sort="'+ci+'">'+esc(c)+' ⇅</th>').join('')+'</tr></thead><tbody>'+
+    body.map(r=>'<tr>'+head.map((_,ci)=>{const v=r[ci]??'',isN=numCols.some(n=>n.ci===ci)&&v!=='';return'<td'+(isN?' class="num"':'')+'>'+esc(v)+'</td>'}).join('')+'</tr>').join('')+
+    '</tbody></table></div>';
+  return'<div class="csv-dash">'+kpis+chart+'<div class="csv-tools"><input type="search" data-csvq placeholder="Filter '+body.length+' rows…"></div>'+tbl+'</div>';
+}
+function renderJson(x){
+  try{
+    const data=JSON.parse(x);
+    const node=(v,k,open=true)=>{
+      const key=k!==undefined?'<span class="jk">"'+esc(k)+'"</span>: ':'';
+      if(v===null)return'<div>'+key+'<span class="jb">null</span></div>';
+      if(typeof v==='boolean'||typeof v==='number')return'<div>'+key+'<span class="'+(typeof v==='number'?'jn':'jb')+'">'+v+'</span></div>';
+      if(typeof v==='string')return'<div>'+key+'<span class="js">"'+esc(v)+'"</span></div>';
+      const isArr=Array.isArray(v),entries=isArr?v.map((item,i)=>[i,item]):Object.entries(v);
+      if(!entries.length)return'<div>'+key+(isArr?'[]':'{}')+'</div>';
+      return'<details'+(open?' open':'')+'><summary>'+key+(isArr?'Array('+entries.length+')':'Object{'+entries.length+'}')+'</summary>'+entries.slice(0,200).map(([ek,ev])=>node(ev,isArr?undefined:ek,false)).join('')+'</details>';
+    };
+    return'<div class="jtree">'+node(data,undefined,true)+'</div>';
+  }catch(e){return'<pre>'+esc(x)+'</pre>'}
+}
+let cvAuto=null,cvSv,cvF=[{n:'',x:''}],cvA=0,cvM='',cvLiveF=false,cvId=null,cvWin='norm';
 const cvGet=c=>{const k=c&&c.canvas;if(k&&!k.files&&k.x!==undefined)k.files=[{n:k.t||'Canvas',x:k.x}];return k&&k.files&&k.files.length?k:null};
 const cvSave=()=>{const c=chat();c.canvas={files:cvF};clearTimeout(cvSv);cvSv=setTimeout(save,400)};
 function cvPick(F){const h=F.findIndex(g=>TY[ftype(g.n,g.x)][2]);cvA=h>=0?h:0;cvM=''}
-function cvOpen(on){$('#cv').classList.toggle('hide',!on);document.body.classList.toggle('cvo',on)}
-function cvStat(){const f=cvF[cvA]||{n:'',x:''};$('#cvS').textContent=cvLiveF?'writing…':f.x?f.x.split('\n').length+' lines · '+f.x.length+' chars · '+TY[ftype(f.n,f.x)][0]:'empty'}
+function cvWinMode(m){
+  cvWin=m;const el=$('#cv');
+  el.classList.toggle('exp',m==='exp');
+  el.classList.toggle('min',m==='min');
+  document.body.classList.toggle('cvo',!el.classList.contains('hide')&&m==='norm');
+  $('#cvZ').title=m==='exp'?'Restore canvas size':'Expand canvas';
+  $('#cvZ').innerHTML=m==='exp'?'<svg class="i" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7"/></svg>':'<svg class="i" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+  $('#cvM').title=m==='min'?'Restore canvas':'Minimize canvas';
+  $('#cvM').innerHTML=m==='min'?'<svg class="i" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/></svg>':'<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>';
+}
+function cvOpen(on){
+  $('#cv').classList.toggle('hide',!on);
+  if(!on){cvWin='norm';$('#cv').classList.remove('exp','min')}
+  document.body.classList.toggle('cvo',on&&cvWin==='norm');
+}
+function cvStat(){
+  const f=cvF[cvA]||{n:'',x:''},t=ftype(f.n,f.x);
+  $('#cvS').textContent=cvLiveF?'writing…':f.x?f.x.split('\n').length+' lines · '+f.x.length+' chars · '+TY[t][0]:'empty';
+  const linked=t==='html'?cvF.filter((g,i)=>i!==cvA&&['css','js','ts','json','svg'].includes(ftype(g.n,g.x))).map(g=>g.n):[];
+  $('#cvLnk').textContent=linked.length?'Linked: '+linked.join(', '):'';
+}
 function cvDraw(){const f=cvF[cvA]||(cvF[cvA]={n:'',x:''}),t=ftype(f.n,f.x),ty=TY[t],pv=!!ty[2];
   const m=cvLiveF?'code':(cvM==='edit'||cvM==='code'||(cvM==='preview'&&pv))?cvM:(pv?'preview':'code');
   const B=$('#cvB'),T=$('#cvT'),F=$('#cvF'),E=$('#cvE'),V=$('#cvV'),K=$('#cvK');
@@ -424,14 +637,35 @@ function cvDraw(){const f=cvF[cvA]||(cvF[cvA]={n:'',x:''}),t=ftype(f.n,f.x),ty=T
   else{const k=t+'\u0001'+cvF.map(g=>g.n+'\u0002'+g.x).join('\u0001');if(V._k!==k){V._k=k;V.classList.toggle('pf',t==='html');
     if(t==='html'){V.innerHTML='';const fr=document.createElement('iframe');fr.setAttribute('sandbox','allow-scripts allow-forms allow-modals allow-popups');fr.title='Preview';fr.srcdoc=bundle(f.x,cvF);V.appendChild(fr)}
     else if(t==='svg')V.innerHTML='<div class="svgp"><img alt="" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(f.x)+'"></div>';
-    else if(t==='csv'){const R=csvRows(f.x);V.innerHTML='<div class="tw"><table class="tbl">'+R.map((r,i)=>'<tr>'+r.map(c=>'<'+(i?'td':'th')+'>'+esc(c)+'</'+(i?'td':'th')+'>').join('')+'</tr>').join('')+'</table></div>'}
-    else V.innerHTML=md(f.x)}}
+    else if(t==='csv')V.innerHTML=renderCsv(f.x);
+    else if(t==='json')V.innerHTML=renderJson(f.x);
+    else V.innerHTML='<article class="mdp">'+md(f.x)+'</article>'}}
   $('#cv').classList.toggle('live',cvLiveF);cvStat()}
 function cvFill(files,live){if(cvLiveF&&!live){cvM='';if(files)cvPick(files)}cvLiveF=!!live;cvF=files&&files.length?files:[{n:'',x:''}];if(live)cvA=cvF.length-1;else if(cvA>=cvF.length)cvA=cvF.length-1;cvDraw()}
 function cvSync(){const c=S.chats.find(z=>z.id===S.cur);if(cvId!==(c&&c.id)){cvId=c&&c.id;cvA=0;cvM=''}const k=cvGet(c);cvFill(k?k.files:null,false);if(!k&&!S.cfg.canvas)cvOpen(false)}
 function setCanvas(v,quiet){S.cfg.canvas=!!v;$('#cvt').classList.toggle('on',!!v);$('#cvt').setAttribute('aria-pressed',!!v);save();if(!quiet){if(v){cvSync();if(innerWidth>900)cvOpen(true);toast('ok','Canvas on','Ask for a page, doc or code, or type in the panel')}else{cvOpen(false);toast('ok','Canvas off')}}}
 $('#cvt').onclick=()=>setCanvas(!S.cfg.canvas);setCanvas(S.cfg.canvas,true);
 $('#cvX').onclick=()=>cvOpen(false);
+$('#cvZ').onclick=()=>cvWinMode(cvWin==='exp'?'norm':'exp');
+$('#cvM').onclick=()=>cvWinMode(cvWin==='min'?'norm':'min');
+$('#cvT').addEventListener('click',()=>{if(cvWin==='min')cvWinMode('norm')});
+$('#cvV').addEventListener('input',e=>{
+  if(e.target.matches('[data-csvq]')){
+    const q=e.target.value.toLowerCase();
+    $('#cvV').querySelectorAll('tbody tr').forEach(tr=>{tr.style.display=tr.textContent.toLowerCase().includes(q)?'':'none'});
+  }
+});
+$('#cvV').addEventListener('click',e=>{
+  const th=e.target.closest('th[data-sort]');if(!th)return;
+  const ci=+th.dataset.sort,tb=th.closest('table').querySelector('tbody'),asc=th.dataset.dir!=='asc';
+  th.dataset.dir=asc?'asc':'desc';
+  const rows=[...tb.querySelectorAll('tr')].sort((a,b)=>{
+    const av=a.children[ci].textContent.trim(),bv=b.children[ci].textContent.trim();
+    const an=parseFloat(av.replace(/[$,%\s]/g,'')),bn=parseFloat(bv.replace(/[$,%\s]/g,''));
+    return(!isNaN(an)&&!isNaN(bn)?an-bn:av.localeCompare(bv))*(asc?1:-1);
+  });
+  rows.forEach(r=>tb.appendChild(r));
+});
 $('#cvE').addEventListener('input',()=>{cvF[cvA].x=$('#cvE').value;cvSave();cvStat()});
 $('#cvT').addEventListener('input',()=>{cvF[cvA].n=$('#cvT').value;cvSave();cvDraw()});
 $('#cv .seg').onclick=e=>{const b=e.target.closest('[data-m]');if(b&&!cvLiveF){cvM=b.dataset.m;cvDraw()}};
@@ -596,7 +830,7 @@ async function readAny(f){const ext=(f.name.split('.').pop()||'').toLowerCase();
   if(['zip','jar'].includes(ext)&&ext==='zip')return readZip(f);
   if(/^image\//.test(f.type)||/^(png|jpe?g|gif|webp|bmp|ico)$/.test(ext))throw new Error('Images are not supported by this text model');
   if(BIN.test(f.name))throw new Error('Binary file type, cannot be read as text');
-  if(f.size>400000)throw new Error('Too big (text and code files up to ~400 KB)');
+  if(f.size>5000000)throw new Error('Too big (text and code files up to ~5 MB)');
   let t=await f.text();if(isBin(t))throw new Error('Binary file, cannot be read as text');
   if(ext==='ipynb'){try{t=JSON.parse(t).cells.map(c=>'['+c.cell_type+']\n'+(Array.isArray(c.source)?c.source.join(''):c.source||'')).join('\n\n')}catch(e){}}
   else if(ext==='rtf')t=t.replace(/\\par[d]?/g,'\n').replace(/\{\\\*[^}]*\}/g,'').replace(/\\'[0-9a-f]{2}/gi,'').replace(/\\[a-z]+-?\d* ?/gi,'').replace(/[{}]/g,'');
@@ -622,20 +856,139 @@ if(!SR)$('#mic').classList.add('hide');else $('#mic').onclick=()=>{if(rec){rec.s
   rec.onresult=e=>{$('#in').value=base+[...e.results].map(r=>r[0].transcript).join('');fit()};rec.onend=()=>{rec=null;$('#mic').classList.remove('on')};rec.onerror=()=>toast('err','Mic unavailable','Allow microphone access and try again');$('#mic').classList.add('on');rec.start()};
 const STOP=new Set('a an the is are was were be been am do does did what whats which who whom whose when where why how of in on at to for from by with about and or but if then than that this these those it its i me my you your we our they them can could should would will tell explain give show please latest current today now'.split(' '));
 const kw=q=>q.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu,' ').split(/\s+/).filter(x=>x&&!STOP.has(x)).slice(0,6);
-async function wiki(q,sig){const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q)+'&gsrlimit=3&prop=extracts&exintro=1&explaintext=1&exchars=700&redirects=1&format=json&origin=*',{signal:sig});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();
-  return Object.values((j.query||{}).pages||{}).sort((x,y)=>x.index-y.index).filter(g=>g.extract).map(g=>({t:g.title,x:g.extract,u:'https://en.wikipedia.org/?curid='+g.pageid}))}
-/* ===== Web tools: free, no-key, browser-friendly sources, queried in parallel ===== */
+async function mwSearch(host,label,q,sig){const r=await fetch('https://'+host+'/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q)+'&gsrlimit=3&prop=extracts&exintro=1&explaintext=1&exchars=700&redirects=1&format=json&origin=*',{signal:sig});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();
+  return Object.values((j.query||{}).pages||{}).sort((x,y)=>x.index-y.index).filter(g=>g.extract).map(g=>({s:label,h:g.title,x:g.extract,u:'https://'+host+'/?curid='+g.pageid}))}
+async function wiki(q,sig){return(await mwSearch('en.wikipedia.org','Wikipedia',q,sig)).map(g=>({t:g.h,x:g.x,u:g.u}))}
+/* ===== Web tools: LangSearch API + 25+ free & open-source search engines ===== */
 const NOW=()=>new Date().toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 const hx=h=>{try{return(new DOMParser().parseFromString(String(h||''),'text/html').body.textContent||'').replace(/\s+/g,' ').trim()}catch(e){return String(h||'').replace(/<[^>]+>/g,' ')}};
 const clip=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n-1)+'…':s};
 const jget=async(u,sig)=>{const r=await fetch(u,{signal:sig});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
-const TECHRX=/\b(code|coding|program|programming|api|apis|bug|error|exception|traceback|stack|python|javascript|typescript|node|nodejs|npm|react|vue|angular|svelte|java|kotlin|swift|rust|golang|go|php|laravel|django|flask|fastapi|c\+\+|csharp|dotnet|sql|postgres|postgresql|mysql|sqlite|mongo|mongodb|redis|docker|kubernetes|k8s|linux|ubuntu|debian|bash|shell|git|github|gitlab|ssh|nginx|apache|http|https|tcp|udp|dns|vpn|json|yaml|regex|css|html|compile|compiler|library|framework|package|version|release|cve|vulnerability|exploit|install|config|configure|server|database|cloud|aws|azure|gcp|ollama|llm|model|ai|ml|firebase|mpesa|daraja|kernel|firewall|encryption|ssl|tls|oauth|jwt|webhook|devops|ci|cd|terraform|ansible|raspberry|arduino|esp32|windows|macos|android|ios|pip|cli|sdk|stackoverflow)\b/i;
+const TECHRX=/\b(code|coding|program|programming|api|apis|bug|error|exception|traceback|stack|python|javascript|typescript|node|nodejs|npm|react|vue|angular|svelte|java|kotlin|swift|rust|golang|go|php|laravel|django|flask|fastapi|c\+\+|csharp|dotnet|sql|postgres|postgresql|mysql|sqlite|mongo|mongodb|redis|docker|kubernetes|k8s|linux|ubuntu|debian|bash|shell|git|github|gitlab|ssh|nginx|apache|http|https|tcp|udp|dns|vpn|json|yaml|regex|css|html|compile|compiler|library|framework|package|version|release|cve|vulnerability|exploit|install|config|configure|server|database|cloud|aws|azure|gcp|ollama|llm|model|ai|ml|firebase|mpesa|daraja|kernel|firewall|encryption|ssl|tls|oauth|jwt|webhook|devops|ci|cd|terraform|ansible|raspberry|arduino|esp32|windows|macos|android|ios|pip|cli|sdk|stackoverflow|cargo|crate|gem|composer)\b/i;
 const NEWSRX=/\b(news|latest|today|now|current|currently|recent|recently|alive|dead|died|death|won|winner|election|elected|price|prices|launched|announced|breaking|yesterday|tonight|this week|this month|this year|2025|2026)\b/i;
 const MAKERX=/^\s*(write|create|make|build|generate|design|draft|compose|rewrite|translate|refactor|convert|implement|code)\b/i;
 const EOLMAP={node:'nodejs','node.js':'nodejs',postgres:'postgresql',k8s:'kubernetes',golang:'go',mongo:'mongodb',docker:'docker-engine'};
-const SRCRANK={Page:0,NVD:1,OSV:1,'endoflife.date':2,PyPI:2,npm:3,GitHub:4,MDN:4,'Stack Overflow':5,'GDELT news':6,DuckDuckGo:7,Wikipedia:8,'Hacker News':9,Crossref:9};
-const AUTH=new Set(['Page','NVD','OSV','endoflife.date','PyPI','npm']);
-async function wiki2(q,sig){return(await wiki(q,sig)).map(g=>({s:'Wikipedia',h:g.t,x:g.x,u:g.u}))}
+const SRCRANK={Page:0,NVD:1,OSV:1,LangSearch:1,SearXNG:2,'endoflife.date':2,PyPI:2,npm:3,'Crates.io':3,RubyGems:3,Packagist:3,'Docker Hub':3,GitHub:4,MDN:4,'Stack Overflow':5,OpenAlex:5,arXiv:5,'Semantic Scholar':5,'Europe PMC':5,PubMed:5,'GDELT news':6,Wikinews:6,DuckDuckGo:6,Wikidata:7,Wikipedia:7,Wikibooks:7,Wikiversity:7,Wiktionary:7,'Open Library':7,'Internet Archive':7,OpenStreetMap:7,'DEV.to':8,Lobsters:8,Reddit:8,'Hacker News':8,Crossref:8};
+const AUTH=new Set(['Page','NVD','OSV','LangSearch','SearXNG','endoflife.date','PyPI','npm','Crates.io','RubyGems','Packagist','Docker Hub','Wikidata','OpenStreetMap']);
+async function langsearch(q,sig,meta){
+  const key=(S.cfg.lsKey||DEF.lsKey||'').trim();
+  if(!key)throw new Error('Missing LangSearch API key');
+  const r=await fetch('https://api.langsearch.com/v1/web-search',{
+    method:'POST',
+    headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},
+    body:JSON.stringify({query:q,count:5,contents:{text:true},freshness:'noLimit'}),
+    signal:sig
+  });
+  if(!r.ok)throw new Error('LangSearch HTTP '+r.status);
+  const result=await r.json();
+  if(meta&&result.usage){
+    meta.lsTok=(result.usage.input_tokens||0)+(result.usage.output_tokens||0);
+    console.log('Input tokens:',result.usage.input_tokens);
+    console.log('Output tokens:',result.usage.output_tokens);
+  }
+  const list=(result&&result.data&&result.data.webPages&&result.data.webPages.value)||[];
+  return list.map(source=>{
+    console.log(source.name,source.url);
+    const body=(source.text||source.snippet||source.summary||'').replace(/\s+/g,' ').trim();
+    return{s:'LangSearch',h:source.name||source.url,x:clip(body,1400),u:source.url};
+  });
+}
+/* 1. SearXNG Open-Source Meta-Search Network (tries public JSON-enabled instances in parallel) */
+const SEARX_HOSTS=['https://searx.be','https://search.sapti.me','https://searx.tiekoetter.com','https://paulgo.io','https://search.ononoki.org','https://priv.au'];
+async function searxng(q,sig){
+  const tries=SEARX_HOSTS.map(async host=>{
+    const j=await jget(host+'/search?q='+encodeURIComponent(q)+'&format=json&language=en',sig);
+    const res=(j.results||[]).filter(r=>r.url&&r.title);
+    if(!res.length)throw new Error('empty');
+    return res.slice(0,5).map(r=>({s:'SearXNG',h:r.title,x:clip(hx(r.content||r.title),700)+(r.engines&&r.engines.length?' ['+r.engines.slice(0,3).join(', ')+']':''),u:r.url}));
+  });
+  return Promise.any(tries);
+}
+/* 2-6. Wikimedia Open Knowledge Ecosystem (Wikipedia, Wikidata, Wikibooks, Wikiversity, Wikinews, Wiktionary) */
+async function wiki2(q,sig){return mwSearch('en.wikipedia.org','Wikipedia',q,sig)}
+async function wikibooks(q,sig){return mwSearch('en.wikibooks.org','Wikibooks',q,sig)}
+async function wikiversity(q,sig){return mwSearch('en.wikiversity.org','Wikiversity',q,sig)}
+async function wikinews(q,sig){return mwSearch('en.wikinews.org','Wikinews',q,sig)}
+async function wiktionary(q,sig){return mwSearch('en.wiktionary.org','Wiktionary',q,sig)}
+async function wikidata(q,sig){
+  const j=await jget('https://www.wikidata.org/w/api.php?action=wbsearchentities&search='+encodeURIComponent(q)+'&language=en&limit=4&format=json&origin=*',sig);
+  return(j.search||[]).filter(x=>x.description).map(x=>({s:'Wikidata',h:(x.label||x.id)+' ('+x.id+')',x:x.description,u:x.concepturi||'https://www.wikidata.org/wiki/'+x.id}));
+}
+/* 7-11. Open Science & Scholarly Search (OpenAlex, arXiv, Semantic Scholar, Europe PMC, PubMed, Crossref) */
+async function openalex(q,sig){
+  const j=await jget('https://api.openalex.org/works?search='+encodeURIComponent(q)+'&per-page=4&select=id,title,publication_year,cited_by_count,primary_location,doi',sig);
+  return(j.results||[]).filter(w=>w.title).map(w=>({s:'OpenAlex',h:w.title,x:w.title+' ('+(w.publication_year||'')+', cited by '+(w.cited_by_count||0)+')',u:w.doi||(w.primary_location&&w.primary_location.landing_page_url)||w.id}));
+}
+async function arxiv(q,sig){
+  const r=await fetch('https://export.arxiv.org/api/query?search_query=all:'+encodeURIComponent(q)+'&start=0&max_results=4',{signal:sig});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const xml=new DOMParser().parseFromString(await r.text(),'text/xml');
+  return[...xml.querySelectorAll('entry')].map(e=>{
+    const id=(e.querySelector('id')?.textContent||'').trim();
+    const title=(e.querySelector('title')?.textContent||'').replace(/\s+/g,' ').trim();
+    const sum=(e.querySelector('summary')?.textContent||'').replace(/\s+/g,' ').trim();
+    const pub=(e.querySelector('published')?.textContent||'').slice(0,10);
+    return{s:'arXiv',h:title,x:clip(sum,650)+' ('+pub+')',u:id};
+  }).filter(x=>x.h&&x.u);
+}
+async function semanticscholar(q,sig){
+  const j=await jget('https://api.semanticscholar.org/graph/v1/paper/search?query='+encodeURIComponent(q)+'&limit=4&fields=title,year,abstract,url,citationCount',sig);
+  return(j.data||[]).filter(p=>p.title).map(p=>({s:'Semantic Scholar',h:p.title,x:(p.abstract?clip(p.abstract,600):p.title)+' ('+(p.year||'')+', citations: '+(p.citationCount||0)+')',u:p.url||'https://www.semanticscholar.org/paper/'+p.paperId}));
+}
+async function europepmc(q,sig){
+  const j=await jget('https://www.ebi.ac.uk/europepmc/webservices/rest/search?query='+encodeURIComponent(q)+'&format=json&pageSize=3',sig);
+  return((j.resultList&&j.resultList.result)||[]).filter(r=>r.title).map(r=>({s:'Europe PMC',h:hx(r.title),x:hx(r.title)+' · '+(r.journalTitle||'')+' ('+(r.pubYear||'')+')',u:r.doi?'https://doi.org/'+r.doi:'https://europepmc.org/article/'+(r.source||'MED')+'/'+r.id}));
+}
+async function pubmed(q,sig){
+  const s=await jget('https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=3&term='+encodeURIComponent(q),sig);
+  const ids=(s.esearchresult&&s.esearchresult.idlist)||[];if(!ids.length)return[];
+  const d=await jget('https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id='+ids.join(','),sig);
+  return ids.map(id=>d.result&&d.result[id]).filter(x=>x&&x.title).map(x=>({s:'PubMed',h:hx(x.title),x:hx(x.title)+' · '+(x.source||'')+' ('+(x.pubdate||'')+')',u:'https://pubmed.ncbi.nlm.nih.gov/'+x.uid+'/'}));
+}
+/* 12-13. Open Books & Digital Archives (Open Library, Internet Archive) */
+async function openlibrary(q,sig){
+  const j=await jget('https://openlibrary.org/search.json?q='+encodeURIComponent(q)+'&limit=4',sig);
+  return(j.docs||[]).filter(b=>b.title&&b.key).map(b=>({s:'Open Library',h:b.title,x:b.title+(b.author_name?' by '+b.author_name.slice(0,2).join(', '):'')+(b.first_publish_year?' ('+b.first_publish_year+')':''),u:'https://openlibrary.org'+b.key}));
+}
+async function archiveorg(q,sig){
+  const j=await jget('https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl[]=identifier,title,description,year,mediatype&rows=4&output=json',sig);
+  return((j.response&&j.response.docs)||[]).filter(d=>d.identifier&&d.title).map(d=>({s:'Internet Archive',h:String(d.title),x:clip(hx(Array.isArray(d.description)?d.description[0]:(d.description||d.title)),550)+(d.year?' ('+d.year+')':''),u:'https://archive.org/details/'+d.identifier}));
+}
+/* 14-16. Open Community & Tech Discussions (Reddit, DEV.to, Lobsters, Hacker News) */
+async function reddit(q,sig){
+  const j=await jget('https://www.reddit.com/search.json?q='+encodeURIComponent(q)+'&limit=4&sort=relevance',sig);
+  return((j.data&&j.data.children)||[]).map(c=>c.data).filter(p=>p&&p.title).map(p=>({s:'Reddit',h:p.title,x:'r/'+p.subreddit+' · '+clip(p.selftext||p.title,550)+' ('+(p.score||0)+' upvotes)',u:'https://www.reddit.com'+p.permalink}));
+}
+async function devto(q,sig){
+  const j=await jget('https://dev.to/api/articles?per_page=4&tag='+encodeURIComponent(q.split(/\s+/)[0].toLowerCase()),sig);
+  return(Array.isArray(j)?j:[]).filter(a=>a.title&&a.url).map(a=>({s:'DEV.to',h:a.title,x:(a.description||a.title)+' · '+(a.positive_reactions_count||0)+' reactions',u:a.url}));
+}
+async function lobsters(q,sig){
+  const j=await jget('https://lobste.rs/search.json?q='+encodeURIComponent(q)+'&what=stories&order=relevance',sig);
+  return(Array.isArray(j)?j:[]).slice(0,4).filter(x=>x.title).map(x=>({s:'Lobsters',h:x.title,x:x.title+' ('+(x.score||0)+' points, '+(x.comment_count||0)+' comments)',u:x.url||x.comments_url}));
+}
+/* 17-20. Open Package Registries (Crates.io, RubyGems, Packagist, Docker Hub) */
+async function cratesio(q,sig){
+  const j=await jget('https://crates.io/api/v1/crates?per_page=3&q='+encodeURIComponent(q),sig);
+  return(j.crates||[]).map(c=>({s:'Crates.io',h:c.name+' v'+c.max_version,x:(c.description||'')+' · '+c.downloads+' downloads',u:'https://crates.io/crates/'+c.name}));
+}
+async function rubygems(q,sig){
+  const j=await jget('https://rubygems.org/api/v1/search.json?query='+encodeURIComponent(q),sig);
+  return(Array.isArray(j)?j:[]).slice(0,3).map(g=>({s:'RubyGems',h:g.name+' '+g.version,x:clip(g.info||'',500)+' · '+g.downloads+' downloads',u:g.project_uri||'https://rubygems.org/gems/'+g.name}));
+}
+async function packagist(q,sig){
+  const j=await jget('https://packagist.org/search.json?per_page=3&q='+encodeURIComponent(q),sig);
+  return(j.results||[]).map(p=>({s:'Packagist',h:p.name,x:(p.description||'')+' · '+p.downloads+' downloads',u:p.url||'https://packagist.org/packages/'+p.name}));
+}
+async function dockerhub(q,sig){
+  const j=await jget('https://hub.docker.com/api/content/v1/products/search?page_size=3&q='+encodeURIComponent(q),sig);
+  return(j.summaries||[]).map(d=>({s:'Docker Hub',h:d.name,x:clip(d.short_description||'',500)+' · '+(d.star_count||0)+' stars',u:'https://hub.docker.com/_/'+d.slug}));
+}
+/* 21. Open Maps & Geography (OpenStreetMap Nominatim) */
+async function nominatim(q,sig){
+  const j=await jget('https://nominatim.openstreetmap.org/search?format=json&limit=3&q='+encodeURIComponent(q),sig);
+  return(Array.isArray(j)?j:[]).map(p=>({s:'OpenStreetMap',h:p.display_name.split(',')[0],x:p.display_name+' ('+p.type+', lat '+p.lat+', lon '+p.lon+')',u:'https://www.openstreetmap.org/'+p.osm_type+'/'+p.osm_id}));
+}
 async function ddg(q,sig){const j=await jget('https://api.duckduckgo.com/?q='+encodeURIComponent(q)+'&format=json&no_html=1&skip_disambig=1&t=asax-omni',sig),o=[],L='https://duckduckgo.com/?q='+encodeURIComponent(q);
   if(j.AbstractText)o.push({s:'DuckDuckGo',h:j.Heading||q,x:j.AbstractText,u:j.AbstractURL||L});
   if(j.Answer&&typeof j.Answer==='string')o.push({s:'DuckDuckGo',h:'Answer',x:j.Answer,u:L});
@@ -655,29 +1008,92 @@ async function osv(id,sig){const j=await jget('https://api.osv.dev/v1/vulns/'+en
 async function xref(q,sig){const j=await jget('https://api.crossref.org/works?rows=3&select=title,DOI,issued,container-title&query='+encodeURIComponent(q),sig);return((j.message||{}).items||[]).filter(x=>x.title&&x.title[0]).map(x=>({s:'Crossref',h:x.title[0],x:x.title[0]+' · '+((x['container-title']||[])[0]||'')+' · '+((((x.issued||{})['date-parts']||[[]])[0])||[])[0],u:'https://doi.org/'+x.DOI}))}
 async function gdelt(q,sig){const r=await fetch('https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=json&maxrecords=5&sort=HybridRel&timespan=14d&query='+encodeURIComponent(q),{signal:sig}),t=await r.text();let j;try{j=JSON.parse(t)}catch(e){return[]}return(j.articles||[]).filter(a=>a.title).slice(0,5).map(a=>({s:'GDELT news',h:a.title,x:a.title+' ('+a.domain+', '+(a.seendate||'').slice(0,8)+')',u:a.url}))}
 async function page(u,sig){const r=await fetch('https://r.jina.ai/'+u,{signal:sig});if(!r.ok)throw new Error('HTTP '+r.status);const t=await r.text();return[{s:'Page',h:u.replace(/^https?:\/\//,'').slice(0,60),x:clip(t.replace(/\s+/g,' '),2500),u}]}
-function rankWeb(q,got){const ks=kw(q).filter(k=>k.length>=3),seen=new Set(),need=Math.min(2,ks.length||1);
-  return got.filter(r=>{if(!r.x||!r.u||seen.has(r.u))return false;seen.add(r.u);if(AUTH.has(r.s))return true;const t=(r.h+' '+r.x).toLowerCase(),n=ks.filter(k=>t.includes(k)).length;return !ks.length||n>=need})
-    .sort((a,b)=>(SRCRANK[a.s]??9)-(SRCRANK[b.s]??9)).slice(0,8).map(r=>Object.assign(r,{t:clip(r.s+' · '+r.h,56)}))}
-async function webCtx(q){const w=kw(q),url=(q.match(/https?:\/\/[^\s)]+/)||[])[0],cve=(q.match(/CVE-\d{4}-\d{4,}/i)||[])[0];
+function rankWeb(q,got,limit=8){const ks=kw(q).filter(k=>k.length>=3),seen=new Set(),need=Math.min(2,ks.length||1);
+  return got.filter(r=>{if(!r.x||!r.u)return false;const norm=r.u.replace(/\/+$/,'');if(seen.has(norm))return false;seen.add(norm);if(AUTH.has(r.s))return true;const t=(r.h+' '+r.x).toLowerCase(),n=ks.filter(k=>t.includes(k)).length;return !ks.length||n>=need})
+    .sort((a,b)=>(SRCRANK[a.s]??9)-(SRCRANK[b.s]??9)).slice(0,limit).map(r=>Object.assign(r,{t:clip(r.s+' · '+r.h,56)}))}
+async function webCtx(q,mode='auto',meta=null){
+  if(mode==='off')return null;
+  const w=kw(q),url=(q.match(/https?:\/\/[^\s)]+/)||[])[0],cve=(q.match(/CVE-\d{4}-\d{4,}/i)||[])[0];
   if(!w.length&&!url&&!cve)return null;
-  const news=NEWSRX.test(q);if(MAKERX.test(q)&&!news&&!url&&!cve)return null;
-  const qq=w.join(' ')||q,tech=TECHRX.test(q),sig=()=>AbortSignal.any?AbortSignal.any([AC.signal,AbortSignal.timeout(7000)]):AC.signal,got=[],jobs=[];let done=false;
-  const run=f=>jobs.push(Promise.resolve().then(f).then(r=>{got.push(...r)}).catch(()=>{}));
-  if(url)run(()=>page(url,sig()));
-  if(cve){run(()=>nvd(cve,sig()));run(()=>osv(cve,sig()))}
-  run(()=>wiki2(qq,sig()));run(()=>ddg(qq,sig()));
-  if(news)run(()=>gdelt(qq,sig()));
-  if(tech){run(()=>so(qq,sig()));run(()=>hn(qq,sig()));
-    if(/\b(html|css|javascript|js|dom|fetch|http|header|browser|promise|async|array|string|regex|json|flexbox|grid|web)\b/i.test(q))run(()=>mdn(qq,sig()));
-    if(/\b(github|repo|repository|library|framework|tool|open.?source|package|cli|sdk)\b/i.test(q))run(()=>gh(qq,sig()));
-    if(/\b(npm|node|nodejs|javascript|typescript|react|vue|package|install)\b/i.test(q))run(()=>npm(qq,sig()));
-    if(/\b(pip|pypi|python|package|install)\b/i.test(q))run(()=>pypi(w,sig()));
-    if(/\b(version|latest|release|released|eol|end of life|support|supported|lts|upgrade)\b/i.test(q))run(()=>eol(w,sig()))}
-  if(/\b(paper|papers|research|study|studies|doi|journal)\b/i.test(q))run(()=>xref(qq,sig()));
+  const news=NEWSRX.test(q);
+  // Skip automatic web search only when purely generating/writing code without needing fresh info, unless user explicitly selected a dedicated mode
+  if(mode==='auto'&&MAKERX.test(q)&&!news&&!url&&!cve)return null;
+  const qq=w.join(' ')||q,tech=TECHRX.test(q);
+  const sig=(ms=7000)=>AbortSignal.any?AbortSignal.any([AC.signal,AbortSignal.timeout(ms)]):AC.signal;
+  const got=[],jobs=[];let done=false;
+  const run=(f,strict)=>jobs.push(Promise.resolve().then(f).then(r=>{got.push(...r)}).catch(e=>{if(strict)throw e}));
+
+  if(mode==='langsearch'||mode==='auto'){
+    run(()=>langsearch(q,sig(30000),meta),mode==='langsearch');
+  }
+  if(mode==='searxng'||mode==='auto'||mode==='free'){
+    run(()=>searxng(qq,sig(7500)),mode==='searxng');
+  }
+  if(mode==='academic'){
+    run(()=>openalex(qq,sig()));
+    run(()=>arxiv(qq,sig()));
+    run(()=>semanticscholar(qq,sig()));
+    run(()=>europepmc(qq,sig()));
+    run(()=>pubmed(qq,sig()));
+    run(()=>xref(qq,sig()));
+    run(()=>openlibrary(qq,sig()));
+    run(()=>archiveorg(qq,sig()));
+    run(()=>wiki2(qq,sig()));
+  }
+  if(mode==='dev'){
+    run(()=>so(qq,sig()));
+    run(()=>gh(qq,sig()));
+    run(()=>mdn(qq,sig()));
+    run(()=>npm(qq,sig()));
+    run(()=>pypi(w,sig()));
+    run(()=>cratesio(qq,sig()));
+    run(()=>rubygems(qq,sig()));
+    run(()=>packagist(qq,sig()));
+    run(()=>dockerhub(qq,sig()));
+    run(()=>devto(qq,sig()));
+    run(()=>lobsters(qq,sig()));
+    run(()=>hn(qq,sig()));
+    run(()=>eol(w,sig()));
+  }
+  if(mode==='free'||mode==='auto'){
+    if(url)run(()=>page(url,sig()));
+    if(cve){run(()=>nvd(cve,sig()));run(()=>osv(cve,sig()))}
+    // Core open knowledge & reference engines
+    run(()=>wiki2(qq,sig()));
+    run(()=>wikidata(qq,sig()));
+    run(()=>ddg(qq,sig()));
+    run(()=>openlibrary(qq,sig()));
+    run(()=>archiveorg(qq,sig()));
+    run(()=>reddit(qq,sig()));
+    if(news){run(()=>gdelt(qq,sig()));run(()=>wikinews(qq,sig()));run(()=>hn(qq,sig()))}
+    if(/\b(define|definition|meaning|synonym|etymology|word|pronounce)\b/i.test(q))run(()=>wiktionary(qq,sig()));
+    if(/\b(learn|course|tutorial|textbook|guide|syllabus|lecture)\b/i.test(q)){run(()=>wikibooks(qq,sig()));run(()=>wikiversity(qq,sig()))}
+    if(/\b(where|location|map|coordinates|city|town|country|street|address|latitude|longitude|distance)\b/i.test(q))run(()=>nominatim(qq,sig()));
+    if(tech){
+      run(()=>so(qq,sig()));run(()=>hn(qq,sig()));run(()=>devto(qq,sig()));run(()=>lobsters(qq,sig()));
+      if(/\b(html|css|javascript|js|dom|fetch|http|header|browser|promise|async|array|string|regex|json|flexbox|grid|web)\b/i.test(q))run(()=>mdn(qq,sig()));
+      if(/\b(github|repo|repository|library|framework|tool|open.?source|package|cli|sdk)\b/i.test(q))run(()=>gh(qq,sig()));
+      if(/\b(npm|node|nodejs|javascript|typescript|react|vue|package|install)\b/i.test(q))run(()=>npm(qq,sig()));
+      if(/\b(pip|pypi|python|package|install)\b/i.test(q))run(()=>pypi(w,sig()));
+      if(/\b(rust|cargo|crate|crates)\b/i.test(q))run(()=>cratesio(qq,sig()));
+      if(/\b(ruby|gem|rubygems|rails)\b/i.test(q))run(()=>rubygems(qq,sig()));
+      if(/\b(php|composer|laravel|symfony|packagist)\b/i.test(q))run(()=>packagist(qq,sig()));
+      if(/\b(docker|container|image|kubernetes|k8s)\b/i.test(q))run(()=>dockerhub(qq,sig()));
+      if(/\b(version|latest|release|released|eol|end of life|support|supported|lts|upgrade)\b/i.test(q))run(()=>eol(w,sig()));
+    }
+    if(/\b(paper|papers|research|study|studies|doi|journal|science|scientific|arxiv|clinical|medical|biology|physics|math)\b/i.test(q)){
+      run(()=>openalex(qq,sig()));run(()=>arxiv(qq,sig()));run(()=>semanticscholar(qq,sig()));run(()=>europepmc(qq,sig()));run(()=>pubmed(qq,sig()));run(()=>xref(qq,sig()));
+    }
+  }
+
+  if(mode==='langsearch'||mode==='searxng'){
+    await Promise.all(jobs);
+    return rankWeb(q,got,8);
+  }
   Promise.allSettled(jobs).then(()=>{done=true});
-  await new Promise(res=>{const t0=Date.now(),iv=setInterval(()=>{const e=Date.now()-t0;if(done||(got.length>=3&&e>2200)||e>6500){clearInterval(iv);res()}},150)});
-  return rankWeb(q,got)}
-const webBlock=(r,err)=>{const cap=S.cfg.prov==='ollama'?5500:12000;
+  await new Promise(res=>{const t0=Date.now(),iv=setInterval(()=>{const e=Date.now()-t0,hasLs=got.some(x=>x.s==='LangSearch');if(done||(mode==='auto'&&hasLs&&got.length>=5&&e>2600)||(['free','academic','dev'].includes(mode)&&got.length>=5&&e>2500)||e>8500){clearInterval(iv);res()}},150)});
+  return rankWeb(q,got,mode==='auto'?12:10)}
+const webBlock=(r,err)=>{const cap=S.cfg.prov==='ollama'?7500:16000;
   if(!r.length)return'\n\n[Web search found nothing relevant'+(err?' ('+err+')':'')+'. For anything recent, version-specific or uncertain, say you could not verify it instead of guessing.]';
   let n=0,o='';r.forEach((x,i)=>{const l='['+(i+1)+'] '+x.s+' · '+x.h+' ('+x.u+'): '+x.x+'\n';if(n+l.length<=cap){o+=l;n+=l.length}});
   return'\n\n[Web sources fetched '+NOW()+'. Answer from these and your solid knowledge. Cite as [1], [2]. If they do not answer the question, say so plainly and do not guess. Mention the year of any old Stack Overflow answer.]\n'+o};
@@ -716,8 +1132,11 @@ $('#cLibQ').addEventListener('input',e=>{e.stopPropagation();libBuild()});$('#cL
 $('#cLib').addEventListener('change',()=>{const x=$('#cLib').value;if(!x)return;const i=x.indexOf('|'),v=x.slice(0,i),m=x.slice(i+1);if(v==='puter'){S.cfg.pmodel=m;$('#cPm').value=m}else{S.cfg.pm=S.cfg.pm||{};S.cfg.pm[v]=m}setProv(v,false);if(v!=='puter')$('#oaM').value=m;save();ping();toast('ok',pName(v),m)});
 libBuild();
 
-function setWeb(v,quiet){S.cfg.web=!!v;$('#web').classList.toggle('on',!!v);$('#web').setAttribute('aria-pressed',!!v);save();if(!quiet)toast('ok',v?'Web search on':'Web search off',v?'Checks free web sources before answering':'Answers from the model only')}
-$('#web').onclick=()=>setWeb(!S.cfg.web);setWeb(S.cfg.web,true);
+function wmenuOpen(on){const m=$('#wmenu');const show=on===undefined?m.classList.contains('hide'):!!on;m.classList.toggle('hide',!show);$('#web').setAttribute('aria-expanded',show)}
+function setWebMode(mode,quiet){if(!WMODES[mode])mode='auto';S.cfg.webMode=mode;S.cfg.web=mode!=='off';const on=mode!=='off';$('#web').classList.toggle('on',on);$('#webLbl').textContent=WMODES[mode].lbl;document.querySelectorAll('#wmenu .wm-it').forEach(b=>b.classList.toggle('on',b.dataset.wm===mode));save();if(!quiet){const desc={auto:'Compiles LangSearch + 25+ free & open-source search engines',langsearch:'Uses LangSearch Web Search API exclusively',free:'Searches 25+ free & open-source engines (SearXNG, Wiki, arXiv, OpenAlex…)',searxng:'Queries the open-source SearXNG meta-search network',academic:'Searches open science & book engines (arXiv, OpenAlex, Semantic Scholar, PubMed…)',dev:'Searches open developer & package engines (GitHub, SO, MDN, npm, PyPI, Crates…)',off:'Answers from the AI model only'};toast('ok','Web: '+WMODES[mode].name,desc[mode])}}
+$('#web').onclick=e=>{e.stopPropagation();wmenuOpen()};
+$('#wmenu').onclick=e=>{const b=e.target.closest('[data-wm]');if(!b)return;setWebMode(b.dataset.wm);wmenuOpen(false)};
+setWebMode(S.cfg.webMode||'auto',true);
 $('#hq').oninput=hist;
 addEventListener('keydown',e=>{const m=e.ctrlKey||e.metaKey;if(m&&e.key==='k'){e.preventDefault();$('#bN').click()}else if(m&&e.key==='/'){e.preventDefault();setThink(!S.cfg.think)}else if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('#in').focus()}});
 $('#dn').onclick=()=>scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});
